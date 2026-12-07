@@ -4,12 +4,14 @@ import path from 'node:path';
 import { salesforceConfig, validateSalesforceConfig } from '../config.js';
 
 function getPrivateKey() {
-    // GitHub Actions: key comes from the SF_PRIVATE_KEY secret
-    if (salesforceConfig.privateKey) {
-        return salesforceConfig.privateKey.replace(/\\n/g, '\n');
+    const value = salesforceConfig.privateKey || salesforceConfig.privateKeyPath;
+
+    // Key text (GitHub Actions secret)
+    if (value.includes('BEGIN')) {
+        return value.replace(/\\n/g, '\n');
     }
-    // Local: key comes from a file
-    return fs.readFileSync(path.resolve(process.cwd(), salesforceConfig.privateKeyPath), 'utf8');
+    // File path (local .env)
+    return fs.readFileSync(path.resolve(process.cwd(), value), 'utf8');
 }
 
 export async function getSalesforceAccessToken() {
