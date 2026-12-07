@@ -13,13 +13,14 @@ export const NODE_ENV = (process.env.NODE_ENV || 'dev').trim().toLowerCase();
 // Environment Details
 // ==========================================
 
+// Local .env uses SF_DEV_*; GitHub Actions secrets use the plain SF_* names
 const environments = {
     dev: {
-        username: process.env.SF_DEV_USERNAME,
-        clientId: process.env.SF_DEV_CLIENT_ID,
-        loginUrl: process.env.SF_DEV_LOGIN_URL,
-        privateKeyPath: process.env.SF_DEV_PRIVATE_KEY_PATH,
-        appUrl: process.env.SF_DEV_URL
+        username: process.env.SF_DEV_USERNAME || process.env.SF_USERNAME,
+        clientId: process.env.SF_DEV_CLIENT_ID || process.env.SF_CLIENT_ID,
+        loginUrl: process.env.SF_DEV_LOGIN_URL || process.env.SF_LOGIN_URL,
+        privateKeyPath: process.env.SF_DEV_PRIVATE_KEY_PATH || process.env.SF_PRIVATE_KEY_PATH,
+        appUrl: process.env.SF_DEV_URL || process.env.SF_URL
     },
     /*
     stage: {
@@ -45,7 +46,7 @@ const environments = {
  const activeEnvironment = environments[NODE_ENV];
 
 if (!activeEnvironment) {
-    throw new Error(`Invalid NODE_ENV: ${NODE_ENV}. Use dev, stage, or prod.`);
+    throw new Error(`Invalid NODE_ENV: ${NODE_ENV}. Use: ${Object.keys(environments).join(', ')}.`);
 }
 
 // ==========================================
@@ -82,10 +83,13 @@ export const salesforceConfig = {
 
 export function validateSalesforceConfig() {
 
-    const missing = Object.entries(salesforceConfig)
-        .filter(([key, value]) => !value)
-        .map(([key]) => key);
+    const required = ['username', 'clientId', 'loginUrl', 'appUrl'];
+    const missing = Object.entries(salesforceConfig).filter(([key, value]) => !value).map(([key]) => key);
 
+    if (!salesforceConfig.privateKey && !salesforceConfig.privateKeyPath) {
+        missing.push('privateKey (SF_PRIVATE_KEY) or privateKeyPath');
+    }
+    
     if (missing.length > 0) {
         throw new Error(`Missing Salesforce configuration: ${missing.join(', ')}`);
     }
