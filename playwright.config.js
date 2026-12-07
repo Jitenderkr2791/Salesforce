@@ -1,88 +1,100 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+import path from 'node:path';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
- * @see https://playwright.dev/docs/test-configuration
- */
+dotenv.config({path: path.resolve(process.cwd(), '.env')});
 
 const isCI = !!process.env.CI;
-const isHeadless = process.env.HEADLESS === 'true'; // ONLY true = headless
+const isHeadless = process.env.HEADLESS === 'true';
 
-export default defineConfig
-({
-      testDir: './tests',
-      fullyParallel: true,                           
-      forbidOnly: !!process.env.CI,                 
-      retries: process.env.CI ? 2 : 0,               
-      workers: process.env.CI ? 1 : undefined,       
-     
-      reporter:[ ['html'],['junit', { outputFile: 'results.xml' }], ['allure-playwright'] ],   
+// Select browser dynamically from .env
+const selectedBrowser = (process.env.BROWSER || 'chrome').toLowerCase();
 
-      use: {
-              headless: isCI ? true : isHeadless,   // ✅ FIXED LOGIC
-              viewport: isHeadless? { width: 1920, height: 1080 }: null,    // ✅ VIEWPORT LOGIC
-              browserName: 'chromium',
-              launchOptions: { args: ['--start-maximized']}, 
-            
-              trace: 'on-first-retry',
-              slowMo: isHeadless ? 0 : 100,                  
-              screenshot: 'only-on-failure',      
-              video: 'retain-on-failure', 
-          }, 
-          
-
-  /* Configure projects for major browsers */
-    projects:
-    [
-          {
-            name: 'chrome',
-            use: {
-              browserName: 'chromium'
+// Define all supported browsers
+const allProjects = [
+    {
+        name: 'chrome',
+        use: {
+             browserName: 'chromium',
+            channel: 'chrome',
+            viewport: null,
+            launchOptions: {
+                args: ['--start-maximized'],
+                slowMo: 1000
             },
-          },
-    
-        //{
-        //  name: 'firefox',
-        //  use: { ...devices['Desktop Firefox'] },
-       // },
+        }
+    },
+    {
+        name: 'edge',
+        use: {
+             browserName: 'chromium',
+            channel: 'msedge',
+            viewport: null,
+            launchOptions: {
+                args: ['--start-maximized'],
+                slowMo: 1000
+            },
+            
+        }
+    },
+    {
+        name: 'firefox',
+        use: {...devices['Desktop Firefox'],}
+    },
+    {
+        name: 'chromium',
+        use: {...devices['Desktop Chrome'],
+            launchOptions: {
+                slowMo: 1000
+            }
+        }
+    },
+    {
+        name: 'webkit',
+        use: {...devices['Desktop Safari'],}
+    }
+];
 
-       // {
-       //   name: 'webkit',
-       //   use: { ...devices['Desktop Safari'] },
-       // },
-        
-       // Test against mobile viewports. 
-        // {
-        //   name: 'Mobile Chrome',
-        //   use: { ...devices['Pixel 5'] },
-        // },
-        // {
-        //   name: 'Mobile Safari',
-        //   use: { ...devices['iPhone 12'] },
-        // },
+// Select browser or run all browsers
+const projects = selectedBrowser === 'all'? allProjects : allProjects.filter(project => project.name === selectedBrowser);
 
-        /* Test against branded browsers. */
-        // {
-        //   name: 'Microsoft Edge',
-        //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-        // },
-        // {
-        //   name: 'Google Chrome',
-        //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-        // },
-      ],
+if (projects.length === 0) {
+    throw new Error(`Invalid BROWSER="${selectedBrowser}". Use chrome, edge, firefox, chromium, webkit or all.`);
+}
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+console.log(`Selected Browser: ${selectedBrowser}`);
+console.log( `Executing Projects: ${projects.map(p => p.name).join(', ')}`);
+
+export default defineConfig({
+
+    testDir: './tests',
+    timeout: 120000,
+    expect: {
+        timeout: 30000
+    },
+
+    fullyParallel: false,
+    forbidOnly: isCI,
+    retries: isCI ? 2 : 0,
+    workers: 1,
+
+    reporter: [
+        ['list'],
+        ['html', { open: 'never' }],
+        ['junit', { outputFile: 'results.xml' }],
+        ['allure-playwright']
+    ],
+
+    use: {
+        headless: isCI ? true : isHeadless,
+        actionTimeout: 30000,
+        navigationTimeout: 120000,
+        trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure',
+        slowMo: isHeadless ? 0 : 100
+    },
+
+    projects: projects
+
 });

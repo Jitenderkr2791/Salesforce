@@ -1,193 +1,38 @@
-<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="1" time="97.61004799999999">
-<testsuite name="TC_Login.spec.js" timestamp="2026-06-12T13:09:25.321Z" hostname="chrome" tests="5" failures="0" skipped="0" time="61.126" errors="1">
-<testcase name="Login to Salesforce › Step 1 - create new account via Standard Process" classname="TC_Login.spec.js" time="6.934">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="38.341809999999995">
+<testsuite name="TC_Opportunity_Creation.spec.js" timestamp="2026-12-07T05:11:19.121Z" hostname="chrome" tests="1" failures="0" skipped="0" time="21.675" errors="1">
+<testcase name="Salesforce Opportunity Tests › Step 2 - create new opportunity via Standard Process" classname="TC_Opportunity_Creation.spec.js" time="21.675">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
 <system-out>
-<![CDATA[ Starting Salesforce Login...
-Entered value: jk885827@resourceful-impala-ehughf.com
-Entered value: Test@1234
-🕒 6:39:39 pm
- Title: Check Your Mobile Device | Salesforce
- Page Type: auth
----------------------------
- Waiting for mobile approval...
-Approved via mobile but redirected to Page: https://resourceful-impala-ehughf-dev-ed.trailblaze.file.force.com/secur/contentDoor?startURL=https%3A%2F%2Fresourceful-impala-ehughf-dev-ed.trailblaze.lightning.force.com%2Flightning%2F_classic%2F%252Fapp%252Fmgmt%252Fapplauncher%252FappLauncher.apexp&sid=00DdL00000h1DVX%21AQEAQCzvGMqbPty2Sg0pfW0VQa9Bh__pEKGkPoI3xoR6aGtI2pu7N.8FG4vQ.s73ogwOH63Sq6EsrAX6dAevp9et9gJaLjtS&skipRedirect=1&lm=eyJlbmMiOiJBMjU2R0NNIiwiYXVkIjoiMDBEZEwwMDAwMGgxRFZYIiwia2lkIjoie1widFwiOlwiMDBEZEwwMDAwMGgxRFZYXCIsXCJ2XCI6XCIwMkdkTDAwMDAwNVZZSWZcIixcImFcIjpcImNvbnRlbnRkb29ydXNlcnRyYW5zaWVudGtleWVuY3J5cHRcIixcInVcIjpcIjAwNWRMMDAwMDFhWU5TblwifSIsImNyaXQiOlsiaWF0Il0sImlhdCI6MTc4MTI2OTc4NzI1NSwiZXhwIjowfQ%3D%3D..U1XEK140hCIw8YPi.wEhFmeN53Hif8AFGOtfsfA%3D%3D.bAcKE3kQPxgv1t6vsuWOnA%3D%3D
- Waiting for correct page...
-🕒 6:39:59 pm
- Title: App Launcher | Salesforce
- Page Type: app
----------------------------
- Navigating to Home Page...
-
-🧪 ===== Browser Details (Headless) =====
-🖥️ Playwright Viewport: { width: [33m1920[39m, height: [33m1080[39m }
-🌐 Browser Size + Zoom: {
-  innerWidth: [33m1920[39m,
-  innerHeight: [33m1080[39m,
-  outerWidth: [33m1920[39m,
-  outerHeight: [33m1080[39m,
-  devicePixelRatio: [33m1[39m,
-  zoom: [32m'100%'[39m
-}
- Login successfully.
-Account Data Generated
- Navigating to: Accounts
-Total visible nav items Found: 29
-Nav Item 1: Home
-Nav Item 2: Opportunities
-Nav Item 3: Opportunities List
-Nav Item 4: Leads
-Nav Item 5: Leads List
-Nav Item 6: Tasks
-Nav Item 7: Tasks List
-Nav Item 8: Files
-Nav Item 9: Files List
-Nav Item 10: Accounts
- Found Accounts → Clicking
-
- Searching Header Action: New
- Total header items: 27
-Item 1: Accounts
-Item 2: data-provider
-Item 3: picker-data-provider
-Item 4: picker-data-provider
-Item 5: Select a List View: Accounts
-Item 6: This list is pinned.
-Item 7: New
-Clicking: New
-Entered value: Account_Rico_36187
- Actual Toast Message: Account "Account_Rico_36187" was created.
- Toast verified: Account "Account_Rico_36187" was created.
- Closing toast message...
- Close button clicked
- Toast closed successfully
-]]>
-</system-out>
-</testcase>
-<testcase name="Login to Salesforce › Step 2 - create new opportunity via Standard Process" classname="TC_Login.spec.js" time="7.938">
-<system-out>
-<![CDATA[Opportunity Data Generated
- Navigating to: Opportunities
-Total visible nav items Found: 29
-Nav Item 1: Home
-Nav Item 2: Opportunities
- Found Opportunities → Clicking
-
- Searching Header Action: New
- Total header items: 27
-Item 1: Accounts
-Item 2: data-provider
-Item 3: picker-data-provider
-Item 4: picker-data-provider
-Item 5: Select a List View: Accounts
-Item 6: This list is pinned.
-Item 7: New
-Clicking: New
-Entered value: Opportunity_Brittany_40957
-Entered value: Account_Rico_36187
-Entered value: 16/06/2026
-Clicked dropdown: button[aria-label='Stage']
-Total options found: 11
-Option 1: --None--
-Option 2: Prospecting
-Selected: Prospecting
- Actual Toast Message: Opportunity "Opportunity_Brittany_40957" was created.
- Toast verified: Opportunity "Opportunity_Brittany_40957" was created.
- Closing toast message...
- Close button clicked
- Toast closed successfully
-]]>
-</system-out>
-</testcase>
-<testcase name="Login to Salesforce › Step 3 - create Opportunity via Account related tab" classname="TC_Login.spec.js" time="6.423">
-<system-out>
-<![CDATA[ Navigating to: Accounts
-Total visible nav items Found: 29
-Nav Item 1: Home
-Nav Item 2: Opportunities
-Nav Item 3: Opportunities List
-Nav Item 4: Leads
-Nav Item 5: Leads List
-Nav Item 6: Tasks
-Nav Item 7: Tasks List
-Nav Item 8: Files
-Nav Item 9: Files List
-Nav Item 10: Accounts
- Found Accounts → Clicking
-Entered value: Account_Rico_36187
-Entered value: Opportunity_Brittany_40957
-Entered value: 16/06/2026
-Clicked dropdown: button[aria-label='Stage']
-Total options found: 11
-Option 1: --None--
-Option 2: Prospecting
-Selected: Prospecting
- Actual Toast Message: Opportunity "Opportunity_Brittany_40957" was created.
- Toast verified: Opportunity "Opportunity_Brittany_40957" was created.
- Closing toast message...
- Close button clicked
- Toast closed successfully
-]]>
-</system-out>
-</testcase>
-<testcase name="Login to Salesforce › Step 4 - create Account Created Via Opportunity" classname="TC_Login.spec.js" time="9.58">
-<system-out>
-<![CDATA[Account Data Generated
+<![CDATA[Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+Instance URL: https://curious-raccoon-h473hs-dev-ed.trailblaze.my.salesforce.com
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Waiting for Salesforce Lightning
 Opportunity Data Generated
+Generated Opportunity Test Data: {
+  account: { accountName: [32m'Account_Elisabeth_47624'[39m },
+  opportunity: {
+    opportunityName: [32m'Opportunity_River_83785'[39m,
+    accountName: [32m'Account_Elisabeth_47624'[39m,
+    closeDate: [32m'25/12/2026'[39m,
+    stageName: [32m'Prospecting'[39m
+  }
+}
  Navigating to: Opportunities
-Total visible nav items Found: 29
+Total visible nav items Found: 30
 Nav Item 1: Home
 Nav Item 2: Opportunities
  Found Opportunities → Clicking
-
- Searching Header Action: New
- Total header items: 27
-Item 1: Accounts
-Item 2: data-provider
-Item 3: picker-data-provider
-Item 4: picker-data-provider
-Item 5: Select a List View: Accounts
-Item 6: This list is pinned.
-Item 7: New
-Clicking: New
-Entered value: Opportunity_Quinten_13443
-Entered value: Account_Ayana_50895
- Actual Toast Message: Account "Account_Ayana_50895" was created.
- Toast verified: Account "Account_Ayana_50895" was created.
- Closing toast message...
- Close button clicked
- Toast closed successfully
-Entered value: 16/06/2026
-Clicked dropdown: button[aria-label='Stage']
-Total options found: 11
-Option 1: --None--
-Option 2: Prospecting
-Selected: Prospecting
- Actual Toast Message: Opportunity "Opportunity_Quinten_13443" was created.
- Toast verified: Opportunity "Opportunity_Quinten_13443" was created.
- Closing toast message...
- Close button clicked
- Toast closed successfully
-]]>
-</system-out>
-</testcase>
-<testcase name="Login to Salesforce › Step 5 - create Contact via Standard Process" classname="TC_Login.spec.js" time="30.251">
-<system-out>
-<![CDATA[Contact Data Generated
- Navigating to: Contacts
-Total visible nav items Found: 29
-Nav Item 1: Home
-Nav Item 2: Opportunities
-Nav Item 3: Opportunities List
-Nav Item 4: Leads
-Nav Item 5: Leads List
-Nav Item 6: Tasks
-Nav Item 7: Tasks List
-Nav Item 8: Files
-Nav Item 9: Files List
-Nav Item 10: Accounts
-Nav Item 11: Accounts List
-Nav Item 12: Contacts
- Found Contacts → Clicking
 
  Searching Header Action: New
  Total header items: 25
@@ -199,46 +44,56 @@ Item 5: Select a List View: Opportunities
 Item 6: This list is pinned.
 Item 7: New
 Clicking: New
+Entered value: Opportunity_River_83785
+Entered value: Account_Elisabeth_47624
+Entered value: 25/12/2026
+Clicked dropdown: button[aria-label='Stage']
+Total options found: 11
+Option 1: --None--
+Option 2: Prospecting
+Option 3: Qualification
+Option 4: Needs Analysis
+Option 5: Value Proposition
+Option 6: Id. Decision Makers
+Option 7: Perception Analysis
+Option 8: Proposal/Price Quote
+Option 9: Negotiation/Review
+Option 10: Closed Won
+Option 11: Closed Lost
 
-[[ATTACHMENT|test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\test-failed-1.png]]
+[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\test-failed-1.png]]
 
-[[ATTACHMENT|test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\error-context.md]]
+[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md]]
 
-[[ATTACHMENT|test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\error-context.md]]
+[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md]]
 ]]>
 </system-out>
-<error message="Test timeout of 30000ms exceeded." type="Error">
-<![CDATA[  [chrome] › TC_Login.spec.js:65:5 › Login to Salesforce › Step 5 - create Contact via Standard Process 
+<error message="Value &quot;undefined&quot; not found in dropdown" type="Error">
+<![CDATA[  [chrome] › TC_Opportunity_Creation.spec.js:30:5 › Salesforce Opportunity Tests › Step 2 - create new opportunity via Standard Process 
 
-    Test timeout of 30000ms exceeded.
+    Error: Value "undefined" not found in dropdown
 
-    Error: locator.waitFor: Target page, context or browser has been closed
-    Call log:
-      - waiting for locator('//input[@name=\'lastName\']') to be visible
+       at ..\pages\commonmethods.js:173
 
-
-       at ..\pages\base.page.js:71
-
-      69 |         await this.waitForPageStable();
-      70 |         const element = this.page.locator(selector);
-    > 71 |         await element.waitFor({ state: 'visible', timeout: 30000 });
-         |                       ^
-      72 |         await element.scrollIntoViewIfNeeded();
-      73 |         await element.click();
-      74 |         await element.fill(text);
-        at ContactPageMethods.waitAndFill (C:\Users\Jitender.Kumar\OneDrive - MIND RUBY TECHNOLOGIES LLP\Desktop\Salesforce\pages\base.page.js:71:23)
-        at ContactPageMethods.waitAndType (C:\Users\Jitender.Kumar\OneDrive - MIND RUBY TECHNOLOGIES LLP\Desktop\Salesforce\pages\base.page.js:80:9)
-        at ContactPageMethods.enterLastName (C:\Users\Jitender.Kumar\OneDrive - MIND RUBY TECHNOLOGIES LLP\Desktop\Salesforce\pages\contact.page.js:16:9)
-        at ContactPageMethods.createNewContact (C:\Users\Jitender.Kumar\OneDrive - MIND RUBY TECHNOLOGIES LLP\Desktop\Salesforce\pages\contact.page.js:28:9)
-        at C:\Users\Jitender.Kumar\OneDrive - MIND RUBY TECHNOLOGIES LLP\Desktop\Salesforce\tests\TC_Login.spec.js:70:13
+      171 |                 }
+      172 |         }
+    > 173 |     throw new Error(`Value "${value}" not found in dropdown`);
+          |           ^
+      174 |     }
+      175 |
+      176 |     async enterAndSelectFromValueDropDown(placeholderClick,dropdownOptions,valueToSelect)
+        at OpportunityPageMethods.selectValueFromDropdown (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\commonmethods.js:173:11)
+        at OpportunityPageMethods.selectStage (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\opportunity.page.js:32:7)
+        at OpportunityPageMethods.createNewOpportunity (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\opportunity.page.js:49:7)
+        at C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\tests\TC_Opportunity_Creation.spec.js:37:13
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ..\test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\test-failed-1.png
+    ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ..\test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\error-context.md
+    Error Context: ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md
 
-    Error Context: ..\test-results\TC_Login-Login-to-Salesfor-f23ae-ontact-via-Standard-Process-chrome\error-context.md
+    Error Context: ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md
 ]]>
 </error>
 </testcase>

@@ -1,8 +1,4 @@
-import BasePage from './base.page.js';
-import commonLocators from '../pageobjects/commonLocators.js';
 import accountPageLocators from '../pageobjects/accountPageLocators.js';
-import opportunityPageLocators from '../pageobjects/opportunityPageLocators.js';
-import OpportunityPageMethods from './opportunity.page.js';
 import CommonMethods from './commonmethods.js';
 
 export default class AccountPageMethods extends CommonMethods
@@ -32,7 +28,7 @@ export default class AccountPageMethods extends CommonMethods
         await this.closeToastMessage();
     }   
 
-    async clickOppoPagenewAccount()
+     async clickOppoPagenewAccount()
     {
         await this.waitAndClick(accountPageLocators.OppoPagenewAccount);
     }
@@ -65,5 +61,4 @@ export default class AccountPageMethods extends CommonMethods
         await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
         await this.closeToastMessage();
     }
-    
 }

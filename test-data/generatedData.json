@@ -1,16 +1,11 @@
 {
   "account": {
-    "accountName": "Account_Ayana_50895"
+    "accountName": "Account_Elisabeth_47624"
   },
   "opportunity": {
-    "opportunityName": "Opportunity_Quinten_13443",
-    "accountName": "Account_Ayana_50895",
-    "closeDate": "16/06/2026",
-    "stage": "Prospecting"
-  },
-  "contact": {
-    "firstName": "Kristy",
-    "accountName": "Account_Ayana_50895",
-    "lastName": "Kihn"
+    "opportunityName": "Opportunity_River_83785",
+    "accountName": "Account_Elisabeth_47624",
+    "closeDate": "25/12/2026",
+    "stageName": "Prospecting"
   }
 }

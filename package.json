@@ -4,7 +4,9 @@
   "description": "salesforce automation framework using playwright",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test && npm run allure:open",
+    "test account" : "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed",
+    "test Opp" : "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
+    "test": "playwright test",
     "test:dev": "cross-env NODE_ENV=dev playwright test",
     "test:stage": "cross-env NODE_ENV=stage playwright test",
     "test:prod": "cross-env NODE_ENV=prod playwright test",
@@ -27,7 +29,10 @@
     "allure:clean": "rm -rf allure-results",
     "allure:generate": "allure generate allure-results --clean -o allure-report && npx allure open allure-report",
     "allure:report": "npm run allure-generate && allure serve",
-    "allure:open": "npm run allure:generate && npx allure open allure-report"
+    "allure:open": "npm run allure:generate && npx allure open allure-report",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
   },
   "keywords": [
     "Plawright",
@@ -38,6 +43,9 @@
   "license": "ISC",
   "dependencies": {
     "@faker-js/faker": "^10.4.0",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "jsonwebtoken": "^9.0.3",
     "prettier": "^2.6.2"
   },
   "directories": {
@@ -45,10 +53,18 @@
   },
   "type": "module",
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^25.6.2",
-    "allure-commandline": "^2.40.0",
-    "allure-playwright": "^3.7.2",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0",
     "cross-env": "^10.1.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jitenderkr2791/Salesforce.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jitenderkr2791/Salesforce/issues"
+  },
+  "homepage": "https://github.com/Jitenderkr2791/Salesforce#readme"
 }

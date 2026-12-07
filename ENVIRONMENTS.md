@@ -52,9 +52,9 @@ The `config.js` file now supports multiple environments with fallback defaults:
 
 ```javascript
 const environments = {
-     dev: { username: 'jk885827@resourceful-impala-ehughf.com', password: 'Test@12345678', ... },
-    stage: { username: 'jitender.kumar@mindruby.com', password: 'Test@12345678', ... }
-  //prod: { username: 'prod.user@mindruby.com', password: 'ProdPass@123', ... }
+     dev: { username: 'jk885827@curious-raccoon-h473hs.com', ... },
+    //stage: { username: 'jitender.kumar@mindruby.com', ... }
+  //prod: { username: 'prod.user@mindruby.com', ... }
 };
 ```
 Each environment can have its own URL, credentials, and settings.

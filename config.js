@@ -1,39 +1,96 @@
 
-// Environment-based configuration
-const rawNodeEnv = process.env.NODE_ENV || 'dev';
-const NODE_ENV = rawNodeEnv.trim().toLowerCase();
+// ==========================================
+// Salesforce Environment Configuration
+// ==========================================
 
-const environments =
- {
-      dev: 
-      {
-        username: process.env.SF_DEV_USERNAME || 'jk885827@resourceful-impala-ehughf.com',
-        password: process.env.SF_DEV_PASSWORD || 'Test@1234',
-        url: 'https://login.salesforce.com/?locale=in'
-      },
-      stage: 
-      {
-        username: process.env.SF_STAGE_USERNAME || 'jitender.kumar@mindruby.com',
-        password: process.env.SF_STAGE_PASSWORD || 'Test@12345678',
-        url: 'https://login.salesforce.com/?locale=in'
-      },
-      
-   /* prod: 
-      {
-        username: process.env.SF_PROD_USERNAME || 'prod.user@mindruby.com',
-        password: process.env.SF_PROD_PASSWORD || 'ProdPass@123',
-        url: 'https://login.salesforce.com/?locale=in'
-      }    */
-  };
+import dotenv from 'dotenv';
+dotenv.config();
 
-const environment = environments[NODE_ENV] || environments.dev;
+// Load environment variables before selecting environment
+export const NODE_ENV = (process.env.NODE_ENV || 'dev').trim().toLowerCase();
 
-if (!environments[NODE_ENV]) 
-  {
-    console.warn(`Unknown NODE_ENV value \"${rawNodeEnv}\"; falling back to dev.`);
-  }
+// ==========================================
+// Environment Details
+// ==========================================
 
-export const salesforceUsername = environment.username;
-export const salesforcePassword = environment.password;
-export const salesforceUrl = environment.url;
-    
+const environments = {
+    dev: {
+        username: process.env.SF_DEV_USERNAME,
+        clientId: process.env.SF_DEV_CLIENT_ID,
+        loginUrl: process.env.SF_DEV_LOGIN_URL,
+        privateKeyPath: process.env.SF_DEV_PRIVATE_KEY_PATH,
+        appUrl: process.env.SF_DEV_URL
+    },
+    /*
+    stage: {
+        username: process.env.SF_STAGE_USERNAME,
+        clientId: process.env.SF_STAGE_CLIENT_ID,
+        loginUrl: process.env.SF_STAGE_LOGIN_URL,
+        privateKeyPath: process.env.SF_STAGE_PRIVATE_KEY_PATH,
+        appUrl: process.env.SF_STAGE_URL
+    },
+
+    prod: {
+        username: process.env.SF_PROD_USERNAME,
+        clientId: process.env.SF_PROD_CLIENT_ID,
+        loginUrl: process.env.SF_PROD_LOGIN_URL,
+        privateKeyPath: process.env.SF_PROD_PRIVATE_KEY_PATH,
+        appUrl: process.env.SF_PROD_URL
+    }*/
+};
+
+// ==========================================
+// Select Active Environment
+// ==========================================
+ const activeEnvironment = environments[NODE_ENV];
+
+if (!activeEnvironment) {
+    throw new Error(`Invalid NODE_ENV: ${NODE_ENV}. Use dev, stage, or prod.`);
+}
+
+// ==========================================
+// Salesforce JWT Configuration
+// ==========================================
+
+export const salesforceConfig = {
+
+    // Active Salesforce username
+    username:  activeEnvironment.username,
+
+    // External Client App Consumer Key
+    clientId: activeEnvironment.clientId,
+
+    // OAuth authentication endpoint
+    loginUrl: activeEnvironment.loginUrl,
+
+    // Private key location
+    privateKeyPath: activeEnvironment.privateKeyPath,
+
+    // Salesforce object navigation
+    redirectUri: process.env.SF_REDIRECT_URI ||'/lightning/o/Space_Station__c/list?filterName=__Recent',
+
+    // Active Salesforce environment
+    environment: NODE_ENV,
+
+    // Salesforce Lightning URL
+    appUrl: activeEnvironment.appUrl
+};
+
+// ==========================================
+// Configuration Validation
+// ==========================================
+
+export function validateSalesforceConfig() {
+
+    const missing = Object.entries(salesforceConfig)
+        .filter(([key, value]) => !value)
+        .map(([key]) => key);
+
+    if (missing.length > 0) {
+        throw new Error(`Missing Salesforce configuration: ${missing.join(', ')}`);
+    }
+
+    console.log('Salesforce configuration validated.');
+    console.log('Active Environment:', NODE_ENV);
+    console.log('Salesforce Username:', salesforceConfig.username);
+}

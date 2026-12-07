@@ -28,8 +28,8 @@ export function generateOpportunityData()                                       
         opportunity: {
                         opportunityName: `Opportunity_${generateUniqueId()}`,
                         accountName: existingData.account.accountName,
-                        closeDate: '16/06/2026',
-                        stage: 'Prospecting'
+                        closeDate: '25/12/2026',
+                        stageName: 'Prospecting'
                      }
     };
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
