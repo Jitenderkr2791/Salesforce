@@ -61,7 +61,6 @@ export async function getSalesforceBrowserLoginUrl(accessToken) {
     if (!result.frontdoor_uri) {
         throw new Error('Salesforce frontdoor_uri was not returned.');
     }
-
     console.log('Browser login URL generated successfully.');
     return result.frontdoor_uri;
 }

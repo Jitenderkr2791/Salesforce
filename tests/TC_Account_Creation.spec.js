@@ -56,13 +56,13 @@ test.describe.serial('Salesforce Account Tests', () => {
         createdAccountId = result.id;
         const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name, Phone, Industry FROM Account WHERE Id = '${createdAccountId}'`);
         expect(queryResult.retrievedRecords).toBe(1);
-
         const createdAccount = queryResult.records[0];
         expect(createdAccount.Id).toBe(createdAccountId);
         expect(createdAccount.Name).toBe(accountData.Name);
         expect(createdAccount.Phone).toBe(accountData.Phone);
         expect(createdAccount.Industry).toBe(accountData.Industry);
         console.log('Account creation and SOQL verification successful');
+        console.log('Created Account ID:', createdAccount.Name + ' - ' + createdAccount.Id + ' - ' + createdAccount.Phone + ' - ' + createdAccount.Industry);
     });
 
     test('Step 3 - Update Account', async () => {
@@ -74,6 +74,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         expect(queryResult.retrievedRecords).toBe(1);
         expect(queryResult.records[0].Phone).toBe(updatedPhone);
         console.log('Account update verified successfully');
+        console.log('Updated Account ID:', queryResult.records[0].Name + ' - ' + queryResult.records[0].Id + ' - ' + queryResult.records[0].Phone);
     });
 
     test('Step 4 - Delete Account', async () => {
@@ -82,6 +83,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name FROM Account WHERE Id = '${createdAccountId}' `);
         expect(queryResult.retrievedRecords).toBe(0);
         console.log('Account deletion verified successfully');
+        console.log('Deleted Account ID:', createdAccountId);
     });
 
 });
