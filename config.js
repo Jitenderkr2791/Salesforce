@@ -87,7 +87,7 @@ export function validateSalesforceConfig() {
     const missing = Object.entries(salesforceConfig).filter(([key, value]) => !value).map(([key]) => key);
 
     if (!salesforceConfig.privateKey && !salesforceConfig.privateKeyPath) {
-        missing.push('privateKey (SF_PRIVATE_KEY) or privateKeyPath');
+        missing.push('privateKey (SF_PRIVATE_KEY_PATH) or privateKeyPath');
     }
     
     if (missing.length > 0) {

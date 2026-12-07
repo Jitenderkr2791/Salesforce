@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="38.341809999999995">
-<testsuite name="TC_Opportunity_Creation.spec.js" timestamp="2026-12-07T05:11:19.121Z" hostname="chrome" tests="1" failures="0" skipped="0" time="21.675" errors="1">
-<testcase name="Salesforce Opportunity Tests › Step 2 - create new opportunity via Standard Process" classname="TC_Opportunity_Creation.spec.js" time="21.675">
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="46.498684000000004">
+<testsuite name="TC_Account_Creation.spec.js" timestamp="2026-12-07T06:53:11.355Z" hostname="chrome" tests="1" failures="0" skipped="0" time="36.34" errors="1">
+<testcase name="Salesforce Account Tests › Step 1 - create new account via Standard Process" classname="TC_Account_Creation.spec.js" time="36.34">
 <properties>
 <property name="serial" value="">
 </property>
@@ -11,89 +11,75 @@ Salesforce configuration validated.
 Active Environment: dev
 Salesforce Username: jk885827@curious-raccoon-h473hs.com
 JWT authentication successful!
-Instance URL: https://curious-raccoon-h473hs-dev-ed.trailblaze.my.salesforce.com
 JWT Access Token generated successfully
 Step 2: Generating Salesforce Browser Login URL
 Browser login URL generated successfully.
 Browser Login URL generated successfully
 Step 3: Navigating to Salesforce
 Step 4: Waiting for Salesforce Lightning
-Opportunity Data Generated
-Generated Opportunity Test Data: {
-  account: { accountName: [32m'Account_Elisabeth_47624'[39m },
-  opportunity: {
-    opportunityName: [32m'Opportunity_River_83785'[39m,
-    accountName: [32m'Account_Elisabeth_47624'[39m,
-    closeDate: [32m'25/12/2026'[39m,
-    stageName: [32m'Prospecting'[39m
-  }
-}
- Navigating to: Opportunities
-Total visible nav items Found: 30
+Account Data Generated
+Generated Account Test Data: { account: { accountName: [32m'Account_Lucia_73286'[39m } }
+ Navigating to: Accounts
+Total visible nav items Found: 29
 Nav Item 1: Home
 Nav Item 2: Opportunities
- Found Opportunities → Clicking
+Nav Item 3: Opportunities List
+Nav Item 4: Leads
+Nav Item 5: Leads List
+Nav Item 6: Tasks
+Nav Item 7: Tasks List
+Nav Item 8: Files
+Nav Item 9: Files List
+Nav Item 10: Accounts
+ Found Accounts → Clicking
 
  Searching Header Action: New
- Total header items: 25
-Item 1: Opportunities
+ Total header items: 27
+Item 1: Space Stations
 Item 2: data-provider
 Item 3: picker-data-provider
 Item 4: picker-data-provider
-Item 5: Select a List View: Opportunities
+Item 5: Select a List View: Space Stations
 Item 6: This list is pinned.
 Item 7: New
 Clicking: New
-Entered value: Opportunity_River_83785
-Entered value: Account_Elisabeth_47624
-Entered value: 25/12/2026
-Clicked dropdown: button[aria-label='Stage']
-Total options found: 11
-Option 1: --None--
-Option 2: Prospecting
-Option 3: Qualification
-Option 4: Needs Analysis
-Option 5: Value Proposition
-Option 6: Id. Decision Makers
-Option 7: Perception Analysis
-Option 8: Proposal/Price Quote
-Option 9: Negotiation/Review
-Option 10: Closed Won
-Option 11: Closed Lost
 
-[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\test-failed-1.png]]
+[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\test-failed-1.png]]
 
-[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md]]
+[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md]]
 
-[[ATTACHMENT|test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md]]
+[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md]]
 ]]>
 </system-out>
-<error message="Value &quot;undefined&quot; not found in dropdown" type="Error">
-<![CDATA[  [chrome] › TC_Opportunity_Creation.spec.js:30:5 › Salesforce Opportunity Tests › Step 2 - create new opportunity via Standard Process 
+<error message="locator.fill: Timeout 30000ms exceeded." type="TimeoutError">
+<![CDATA[  [chrome] › TC_Account_Creation.spec.js:30:5 › Salesforce Account Tests › Step 1 - create new account via Standard Process 
 
-    Error: Value "undefined" not found in dropdown
+    TimeoutError: locator.fill: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('xpath=(//input[@name=\'Name\'])[1]')
 
-       at ..\pages\commonmethods.js:173
 
-      171 |                 }
-      172 |         }
-    > 173 |     throw new Error(`Value "${value}" not found in dropdown`);
-          |           ^
-      174 |     }
-      175 |
-      176 |     async enterAndSelectFromValueDropDown(placeholderClick,dropdownOptions,valueToSelect)
-        at OpportunityPageMethods.selectValueFromDropdown (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\commonmethods.js:173:11)
-        at OpportunityPageMethods.selectStage (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\opportunity.page.js:32:7)
-        at OpportunityPageMethods.createNewOpportunity (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\opportunity.page.js:49:7)
-        at C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\tests\TC_Opportunity_Creation.spec.js:37:13
+       at ..\pages\base.page.js:74
+
+      72 |         await element.scrollIntoViewIfNeeded();
+      73 |         await element.click();
+    > 74 |         await element.fill(text);
+         |                       ^
+      75 |         console.log(`Entered value: ${text}`);
+      76 |     }
+      77 |
+        at AccountPageMethods.waitAndFill (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\base.page.js:74:23)
+        at AccountPageMethods.enterAccountName (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\account.page.js:13:9)
+        at AccountPageMethods.createNewAccount (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\account.page.js:25:9)
+        at C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\tests\TC_Account_Creation.spec.js:38:13
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\test-failed-1.png
+    ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md
+    Error Context: ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md
 
-    Error Context: ..\test-results\TC_Opportunity_Creation-Sa-1dcbc-tunity-via-Standard-Process-chrome\error-context.md
+    Error Context: ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md
 ]]>
 </error>
 </testcase>

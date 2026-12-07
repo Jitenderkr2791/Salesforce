@@ -45,11 +45,11 @@ jobs:
           CI: true
           NODE_ENV: dev
           HEADLESS: true
-          SF_USERNAME: ${{ secrets.SF_USERNAME }}
-          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
-          SF_LOGIN_URL: ${{ secrets.SF_LOGIN_URL }}
-          SF_URL: ${{ secrets.SF_URL }}
-          SF_PRIVATE_KEY: ${{ secrets.SF_PRIVATE_KEY }}
+          SF_USERNAME: ${{ vars.SF_USERNAME }}
+          SF_CLIENT_ID: ${{ vars.SF_CLIENT_ID }}
+          SF_LOGIN_URL: ${{ vars.SF_LOGIN_URL }}
+          SF_URL: ${{ vars.SF_URL }}
+          SF_PRIVATE_KEY_PATH: ${{ secrets.SF_PRIVATE_KEY_PATH }}
 
       # ✅ Install Allure
       - name: Install Allure
