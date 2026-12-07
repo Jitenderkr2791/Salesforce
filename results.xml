@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="46.498684000000004">
-<testsuite name="TC_Account_Creation.spec.js" timestamp="2026-12-07T06:53:11.355Z" hostname="chrome" tests="1" failures="0" skipped="0" time="36.34" errors="1">
-<testcase name="Salesforce Account Tests › Step 1 - create new account via Standard Process" classname="TC_Account_Creation.spec.js" time="36.34">
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="27.667576">
+<testsuite name="TC_Account_Creation.spec.js" timestamp="2026-12-07T10:30:31.628Z" hostname="chrome" tests="4" failures="0" skipped="0" time="16.53" errors="0">
+<testcase name="Salesforce Account Tests › Step 1 - create new account via Standard Process" classname="TC_Account_Creation.spec.js" time="12.869">
 <properties>
 <property name="serial" value="">
 </property>
@@ -18,70 +18,131 @@ Browser Login URL generated successfully
 Step 3: Navigating to Salesforce
 Step 4: Waiting for Salesforce Lightning
 Account Data Generated
-Generated Account Test Data: { account: { accountName: [32m'Account_Lucia_73286'[39m } }
+Generated Account Test Data: { account: { accountName: [32m'Account_Raheem_85014'[39m } }
  Navigating to: Accounts
-Total visible nav items Found: 29
-Nav Item 1: Home
-Nav Item 2: Opportunities
-Nav Item 3: Opportunities List
-Nav Item 4: Leads
-Nav Item 5: Leads List
-Nav Item 6: Tasks
-Nav Item 7: Tasks List
-Nav Item 8: Files
-Nav Item 9: Files List
-Nav Item 10: Accounts
+Total visible nav items Found: 12
+Nav Item 1: Space Stations
+Nav Item 2: Space Stations List
+Nav Item 3: Reports
+Nav Item 4: Reports List
+Nav Item 5: Dashboards
+Nav Item 6: Dashboards List
+Nav Item 7: Resources
+Nav Item 8: Resources List
+Nav Item 9: Supplies
+Nav Item 10: Supplies List
+Nav Item 11: Accounts
  Found Accounts → Clicking
 
  Searching Header Action: New
  Total header items: 27
-Item 1: Space Stations
+Item 1: Accounts
 Item 2: data-provider
 Item 3: picker-data-provider
 Item 4: picker-data-provider
-Item 5: Select a List View: Space Stations
+Item 5: Select a List View: Accounts
 Item 6: This list is pinned.
 Item 7: New
 Clicking: New
-
-[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\test-failed-1.png]]
-
-[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md]]
-
-[[ATTACHMENT|test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md]]
+Entered value: Account_Raheem_85014
+ Actual Toast Message: Account "Account_Raheem_85014" was created.
+ Toast verified: Account "Account_Raheem_85014" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: [33m1[39m
+Retrieved Records: [33m1[39m
+File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
+-----------------------------------
 ]]>
 </system-out>
-<error message="locator.fill: Timeout 30000ms exceeded." type="TimeoutError">
-<![CDATA[  [chrome] › TC_Account_Creation.spec.js:30:5 › Salesforce Account Tests › Step 1 - create new account via Standard Process 
-
-    TimeoutError: locator.fill: Timeout 30000ms exceeded.
-    Call log:
-      - waiting for locator('xpath=(//input[@name=\'Name\'])[1]')
-
-
-       at ..\pages\base.page.js:74
-
-      72 |         await element.scrollIntoViewIfNeeded();
-      73 |         await element.click();
-    > 74 |         await element.fill(text);
-         |                       ^
-      75 |         console.log(`Entered value: ${text}`);
-      76 |     }
-      77 |
-        at AccountPageMethods.waitAndFill (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\base.page.js:74:23)
-        at AccountPageMethods.enterAccountName (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\account.page.js:13:9)
-        at AccountPageMethods.createNewAccount (C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\pages\account.page.js:25:9)
-        at C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\tests\TC_Account_Creation.spec.js:38:13
-
-    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\test-failed-1.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md
-
-    Error Context: ..\test-results\TC_Account_Creation-Salesf-d83a4-ccount-via-Standard-Process-chrome\error-context.md
+</testcase>
+<testcase name="Salesforce Account Tests › Step 2 - Create Account" classname="TC_Account_Creation.spec.js" time="1.574">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[Creating Account record(s)...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+1 Account record(s) created
+Created Record 1: 001dL00002iEiy8QAC
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: [33m1[39m
+Retrieved Records: [33m1[39m
+File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
+-----------------------------------
+Account creation and SOQL verification successful
 ]]>
-</error>
+</system-out>
+</testcase>
+<testcase name="Salesforce Account Tests › Step 3 - Update Account" classname="TC_Account_Creation.spec.js" time="0.934">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[Updating Account record(s)...
+1 Account record(s) updated
+Updated Record 1: 001dL00002iEiy8QAC
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: [33m1[39m
+Retrieved Records: [33m1[39m
+File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
+-----------------------------------
+Account update verified successfully
+]]>
+</system-out>
+</testcase>
+<testcase name="Salesforce Account Tests › Step 4 - Delete Account" classname="TC_Account_Creation.spec.js" time="1.153">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[Deleting Account record(s)...
+1 Account record(s) deleted
+Deleted Record 1: 001dL00002iEiy8QAC
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: [33m0[39m
+Retrieved Records: [33m0[39m
+File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
+-----------------------------------
+Account deletion verified successfully
+]]>
+</system-out>
 </testcase>
 </testsuite>
 </testsuites>

@@ -40,7 +40,6 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
             expect(result.objectName).toBe('Opportunity');
             expect(result.records[0].StageName).toBe(testData.opportunity.stageName);
             expect(result.records[0].CloseDate).toBe(testData.opportunity.closeDate);
-            
        });
 
 });

@@ -4,8 +4,8 @@
   "description": "salesforce automation framework using playwright",
   "main": "index.js",
   "scripts": {
-    "test account" : "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed",
-    "test Opp" : "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
+    "test account": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed",
+    "test Opp": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
     "test": "playwright test",
     "test:dev": "cross-env NODE_ENV=dev playwright test",
     "test:stage": "cross-env NODE_ENV=stage playwright test",
@@ -45,6 +45,7 @@
     "@faker-js/faker": "^10.4.0",
     "dotenv": "^18.0.10",
     "exceljs": "^4.4.0",
+    "jsforce": "^3.13.4",
     "jsonwebtoken": "^9.0.3",
     "prettier": "^2.6.2"
   },

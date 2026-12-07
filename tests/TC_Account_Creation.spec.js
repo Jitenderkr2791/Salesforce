@@ -3,6 +3,7 @@ import AccountPageMethods from '../pages/account.page.js';
 import { generateAccountData, getTestData } from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/salesforceLogin.js';
 import { fetchSalesforceData } from '../utils/salesforceHelper.js';
+import { createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
 
 test.describe.serial('Salesforce Account Tests', () => {
   let page; 
@@ -10,6 +11,7 @@ test.describe.serial('Salesforce Account Tests', () => {
   let token;
   let testData;
   let account ;
+  let createdAccountId;
  
    // Login before executing tests
     test.beforeAll(async ({ browser }) => 
@@ -43,4 +45,43 @@ test.describe.serial('Salesforce Account Tests', () => {
             expect(result.objectName).toBe('Account');
 
          });
+
+    test('Step 2 - Create Account', async () => {
+      const accountData = {
+        Name: 'Playwright API Test Account',
+        Phone: '9876543210',
+        Industry: 'Technology'
+      };
+        const result = await createSalesforceRecord('Account', accountData)
+        createdAccountId = result.id;
+        const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name, Phone, Industry FROM Account WHERE Id = '${createdAccountId}'`);
+        expect(queryResult.retrievedRecords).toBe(1);
+
+        const createdAccount = queryResult.records[0];
+        expect(createdAccount.Id).toBe(createdAccountId);
+        expect(createdAccount.Name).toBe(accountData.Name);
+        expect(createdAccount.Phone).toBe(accountData.Phone);
+        expect(createdAccount.Industry).toBe(accountData.Industry);
+        console.log('Account creation and SOQL verification successful');
+    });
+
+    test('Step 3 - Update Account', async () => {
+      const updatedPhone = '9999999999';
+        const result = await updateSalesforceRecord('Account',{ Id: createdAccountId, Phone: updatedPhone });
+        expect(result.success).toBeTruthy();
+        expect(result.id).toBe(createdAccountId);
+        const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name, Phone FROM Account WHERE Id = '${createdAccountId}' `);
+        expect(queryResult.retrievedRecords).toBe(1);
+        expect(queryResult.records[0].Phone).toBe(updatedPhone);
+        console.log('Account update verified successfully');
+    });
+
+    test('Step 4 - Delete Account', async () => {
+        const result = await deleteSalesforceRecord('Account', createdAccountId);
+        expect(result.id).toBe(createdAccountId);
+        const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name FROM Account WHERE Id = '${createdAccountId}' `);
+        expect(queryResult.retrievedRecords).toBe(0);
+        console.log('Account deletion verified successfully');
+    });
+
 });
