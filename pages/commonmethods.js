@@ -66,53 +66,20 @@ class CommonMethods extends BasePage
         await this.page.evaluate((zoom) => { document.body.style.zoom = zoom + '%'; }, zoomPercent);
     }
 
-    async navigationTab(tabName) 
-    {      
-            console.log(` Navigating to: ${tabName}`);
-            const navBar = this.page.locator('nav[aria-label="Global"]');
-            await navBar.waitFor({ state: 'visible', timeout: 50000 });
-            const navLinks = navBar.locator('a:visible');
-            const count = await navLinks.count();
-            console.log(`Total visible nav items Found: ${count}`);
-            for (let i = 0; i < count; i++) 
-            {
-              let text = await navLinks.nth(i).innerText();
-              console.log(`Nav Item ${i + 1}: ${text}`);
-              if (text === tabName) 
-                {
-                    console.log(` Found ${tabName} → Clicking`);
-                    await navLinks.nth(i).click();
-                    return;
-                }
-            }
-            const moreBtn = this.page.getByRole('button', { name: /more/i });
-            if (await moreBtn.isVisible()) 
-                {
-                    await moreBtn.click();
-                    const moreItems = this.page.locator('one-app-nav-bar-item-root a:visible');
-                    await moreItems.first().waitFor({ state: 'visible' });
-                    const moreCount = await moreItems.count();
-                    console.log(` Total items inside More Found: ${moreCount}`);
-                    for (let i = 0; i < moreCount; i++) 
-                    {
-                        let text = await moreItems.nth(i).innerText();
-                        console.log(`More Item ${i + 1}: ${text}`);
-                        if (text === tabName) 
-                            {
-                                console.log(` Found ${tabName} in More → Clicking`);
-                                await moreItems.nth(i).click();
-                                return;
-                             }
-                     }
-                } 
-                else 
-                {
-                 console.log(` 'More' button not visible`);
-                }
-            // ❌ Final fail
-            throw new Error(` Tab "${tabName}" not found in navigation bar`);
+
+    async navigateToObject(objectName) {
+
+        const objectFilters = { Account: 'AllAccounts', Opportunity: 'AllOpportunities', Contact: 'AllContacts', Resource__c: 'All' };
+        const filterName = objectFilters[objectName];
+        if (!filterName) {
+            throw new Error(`Unsupported Salesforce Object: ${objectName}`);
+        }
+        const baseUrl = this.page.url().split('/lightning/')[0];
+        const url = `${baseUrl}/lightning/o/${objectName}/list?filterName=${filterName}`;
+        await this.page.goto(url, { waitUntil: 'domcontentloaded' });
+        console.log(`Navigated to ${objectName} List View`);
     }
-    
+ 
     async HeaderActions(value) 
         {
             console.log(`\n Searching Header Action: ${value}`);

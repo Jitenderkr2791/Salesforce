@@ -3,9 +3,9 @@ import CommonMethods from './commonmethods.js';
 
 export default class AccountPageMethods extends CommonMethods
 {  
-    async navigateToAccountsTab()
+    async navigateToAccountObject()
     {
-        await this.navigationTab('Accounts');
+        await this.navigateToObject('Account');
     }
 
     async enterAccountName(accountName)
@@ -21,7 +21,7 @@ export default class AccountPageMethods extends CommonMethods
     async createNewAccount(testData)
     {   
         await this.launchApplication('Sales');
-        await this.navigationTab('Accounts');
+        await this.navigateToAccountObject();
         await this.clickNewButton();
         await this.enterAccountName(testData.account.accountName);
         await this.clickSaveButton();
@@ -47,6 +47,7 @@ export default class AccountPageMethods extends CommonMethods
     async createAccountViaOpportunityCreation(testData)
     {
         const opportunity = new OpportunityPageMethods(this.page);
+        await this.launchApplication('Sales');
         await opportunity.navigateToOpportunityTab();
         await this.clickNewButton();
         await opportunity.enterOpportunityName(testData.opportunity.opportunityName);
