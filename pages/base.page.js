@@ -7,6 +7,18 @@ class BasePage
       this.page = page;
     }
 
+     async launchApplication(applicationName) {
+
+        await this.waitAndClick("//div[@role='navigation']");
+        await this.waitAndClick("//button[@aria-label='View All Applications']");
+        const applications = this.page.locator("//one-app-launcher-app-tile");
+        await expect(applications.first()).toBeVisible();
+        const application = applications.filter({ has: this.page.getByText(applicationName, {exact: true}) });
+        await expect(application).toHaveCount(1);
+        await application.click();
+        console.log(`Launched Application: ${applicationName}`);
+    }
+
     /** ---------- Navigation ---------- **/
     async open(url) {
         await this.page.goto(url, { waitUntil: 'domcontentloaded' });

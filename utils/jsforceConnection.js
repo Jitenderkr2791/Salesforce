@@ -1,4 +1,3 @@
-
 import { Connection } from 'jsforce';
 import { getSalesforceAccessToken } from './jwtAuth.js';
 

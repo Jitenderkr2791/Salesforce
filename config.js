@@ -84,7 +84,7 @@ export const salesforceConfig = {
 
 export function validateSalesforceConfig() {
 
-    const required = ['username', 'clientId', 'loginUrl', 'appUrl'];
+    const required = ['username', 'clientId', 'loginUrl', 'redirectUri', 'appUrl'];
     const missing = Object.entries(salesforceConfig).filter(([key, value]) => !value).map(([key]) => key);
 
     if (!salesforceConfig.privateKey && !salesforceConfig.privateKeyPath) {

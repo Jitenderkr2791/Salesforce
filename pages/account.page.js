@@ -20,6 +20,7 @@ export default class AccountPageMethods extends CommonMethods
 
     async createNewAccount(testData)
     {   
+        await this.launchApplication('Sales');
         await this.navigationTab('Accounts');
         await this.clickNewButton();
         await this.enterAccountName(testData.account.accountName);
