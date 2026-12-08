@@ -1,8 +1,5 @@
-import {test, expect } from '@playwright/test';
 import { getSalesforceAccessToken, getSalesforceBrowserLoginUrl} from './jwtAuth.js';
-
 export async function loginToSalesforce(page) {
-
     try {
         console.log('Step 1: Generating Salesforce JWT token');      // Step 1: Generate Salesforce JWT Access Token
         const token = await getSalesforceAccessToken();
@@ -14,6 +11,8 @@ export async function loginToSalesforce(page) {
         
         console.log('Step 3: Navigating to Salesforce');    // Step 3: Navigate to Salesforce
         await page.goto(browserLoginUrl, {waitUntil: 'domcontentloaded', timeout: 120000});
+        await page.waitForTimeout(15000); // Wait for 5 seconds to ensure the page is fully loaded
+        console.log('Step 4: Salesforce login completed');
         
         console.log('SUCCESS: Salesforce login completed!');
         const waitSeconds = Number(process.env.POST_LOGIN_WAIT || 10);

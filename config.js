@@ -68,7 +68,7 @@ export const salesforceConfig = {
     privateKeyPath: activeEnvironment.privateKeyPath,
 
     // Salesforce object navigation
-    redirectUri: process.env.SF_REDIRECT_URI ||'/lightning/page/home',
+    redirectUri: process.env.SF_REDIRECT_URI ||'/lightning/o/Account/list?filterName=__Recent',
     //redirectUri: process.env.SF_REDIRECT_URI ||'/lightning/o/Space_Station__c/list?filterName=__Recent',
 
     // Active Salesforce environment

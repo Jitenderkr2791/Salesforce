@@ -66,7 +66,6 @@ console.log(`Selected Browser: ${selectedBrowser}`);
 console.log( `Executing Projects: ${projects.map(p => p.name).join(', ')}`);
 
 export default defineConfig({
-
     testDir: './tests',
     timeout: 120000,
     expect: {
@@ -94,7 +93,6 @@ export default defineConfig({
         video: 'retain-on-failure',
         slowMo: isHeadless ? 0 : 100
     },
-
     projects: projects
 
 });
