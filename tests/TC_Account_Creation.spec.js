@@ -33,7 +33,6 @@ test.describe.serial('Salesforce Account Tests', () => {
         { 
             generateAccountData(); 
             testData = getTestData();
-            
             console.log('Generated Account Test Data:', testData);
             
             // Create Account

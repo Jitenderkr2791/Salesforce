@@ -9,7 +9,7 @@ export default class OpportunityPageMethods extends CommonMethods
 {
     async navigateToOpportunityTab()
     {
-       await this.navigationTab('Opportunities');
+       await this.navigateToObject('Opportunity');
     }
 
     async enterOpportunityName(opportunityName)
@@ -42,6 +42,7 @@ export default class OpportunityPageMethods extends CommonMethods
     async createNewOpportunity(testData)
     {
       await this.navigateToOpportunityTab();
+      await this.launchApplication('Sales');
       await this.HeaderActions('New');
       await this.enterOpportunityName(testData.opportunity.opportunityName);
       await this.enterAccountName(testData.account.accountName);
