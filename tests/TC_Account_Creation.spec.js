@@ -4,6 +4,7 @@ import { generateAccountData, getTestData } from '../test-data/testDataGenerator
 import { loginToSalesforce } from '../utils/salesforceLogin.js';
 import { fetchSalesforceData } from '../utils/salesforceHelper.js';
 import { createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
+import { faker } from '@faker-js/faker'; 
 
 test.describe.serial('Salesforce Account Tests', () => {
   let page; 
@@ -47,9 +48,9 @@ test.describe.serial('Salesforce Account Tests', () => {
 
     test('Step 2 - Create Account', async () => {
       const accountData = {
-        Name: 'Playwright API Test Account',
-        Phone: '9876543210',
-        Industry: 'Technology'
+        Name: `Account_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`,
+        Phone: `4${faker.string.numeric(8)}`,
+        Industry: faker.helpers.arrayElement(['Technology','Banking','Chemicals','Construction','Education','Electronics','Energy','Finance','Healthcare','Manufacturing','Retail','Telecommunications'])
       };
         const result = await createSalesforceRecord('Account', accountData)
         createdAccountId = result.id;
