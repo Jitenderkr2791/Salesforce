@@ -42,7 +42,7 @@ class CommonMethods extends BasePage
     async printBrowserDetails(mode = 'Unknown') 
         {
             const page = this.page;
-            console.log(`\n🧪 ===== Browser Details (${mode}) =====`);
+            console.log(`\n ===== Browser Details (${mode}) =====`);
             // Playwright viewport
             const viewport = page.viewportSize();
             console.log('🖥️ Playwright Viewport:', viewport || 'null (uses window size)');
@@ -58,7 +58,7 @@ class CommonMethods extends BasePage
                     zoom: document.body.style.zoom || '100%'
                 };
             });
-            console.log('🌐 Browser Size + Zoom:', browserDetails);
+            console.log(' Browser Size + Zoom:', browserDetails);
     }
 
     async setZoom(zoomPercent = 100) 
@@ -140,6 +140,30 @@ class CommonMethods extends BasePage
     throw new Error(`Value "${value}" not found in dropdown`);
     }
 
+    async picklist(inputSelector, value) {
+        const input = typeof inputSelector === 'string'? this.page.locator(inputSelector): inputSelector;
+        await input.waitFor({ state: 'visible', timeout: 15000 });
+        await input.click();
+        console.log(`Clicked dropdown: ${inputSelector}`);
+        // Options render in a listbox; use the visible one (only one is open at a time)
+        const option = this.page
+            .locator('lightning-base-combobox-item:visible, [role="listbox"]:visible [role="option"]')
+            .filter({ has: this.page.locator(`[title="${value}"]`) })
+            .first();
+
+        // Fallback: match by exact visible text if no title attribute exists
+        const optionByText = this.page
+            .getByRole('option', { name: value, exact: true })
+            .first();
+
+        const target = (await option.count()) > 0 ? option : optionByText;
+
+        await target.waitFor({ state: 'visible', timeout: 15000 });
+        await target.scrollIntoViewIfNeeded();
+        await target.click();
+        console.log(`Selected: ${value}`);
+    }
+
     async enterAndSelectFromValueDropDown(placeholderClick,dropdownOptions,valueToSelect)
     {
       await this.waitAndType(placeholderClick,String(valueToSelect));
@@ -163,5 +187,43 @@ class CommonMethods extends BasePage
     {
         await this.HeaderActions('New');
     }
+
+
+    async fillForm(fieldDefinitions, testData) 
+    {
+        for (const [fieldName, config] of Object.entries(fieldDefinitions)) 
+        {
+            const value = testData[fieldName];
+                // Skip fields without test data
+            if (value === undefined || value === null) 
+                {
+                    continue;
+                }
+                const { locator, type } = config;
+                console.log(`Filling field: ${fieldName}, Type: ${type}`);
+                switch (type) {
+                                case 'text':
+                                case 'email':
+                                case 'phone':
+                                case 'url':
+                                case 'number':
+                                case 'currency':
+                                case 'date':
+                                case 'textarea':
+                                    await this.waitAndFill(locator, String(value));
+                                    break;
+                                case 'picklist':
+                                    await this.picklist(locator, String(value));
+                                    break;
+                                case 'checkbox':
+                                    await locator.waitFor({ state: 'visible' });
+                                    await locator.setChecked(Boolean(value));
+                                    break;
+                                default:
+                                    throw new Error(`Unsupported field type: ${type} for ${fieldName}`);
+                            }
+            console.log(`Successfully filled: ${fieldName}`);
+            }
+        }
 }
 export default CommonMethods;

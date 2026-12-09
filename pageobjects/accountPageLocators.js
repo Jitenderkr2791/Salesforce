@@ -1,9 +1,29 @@
-const  accountPageLocators = 
-    { 
-        accountNameInput: "(//input[@name='Name'])[1]",
+const  accountPageLocators = (page)=>({ 
+    accountName: {
+        locator: page.getByRole('textbox', { name: 'Name' }),
+        type: 'text'
+      },
+    ratingValue: {
+        locator: page.getByRole('combobox', { name: 'Rating' }),
+        type: 'picklist'
+      },
+  /*  phone: {
+        locator: page.getByRole('textbox', { name: 'Phone' }),
+        type: 'phone'
+      },
+    annualRevenue: {
+        locator: page.getByRole('spinbutton', { name: 'Annual Revenue' }),
+        type: 'currency'
+    },
+    active: {
+        locator: page.getByRole('checkbox', { name: 'Active' }),
+        type: 'checkbox'
+    },
 
-        OppoPagenewAccount :"//span[text()='New Account']",
-        OppoPageAccountNameInput :"//h2[text()='New Account']/ancestor::div[contains(@class,'modal')]//input[@name='Name']",
-        OppoPageNewAccountSaveButton :"//h2[text()='New Account']/ancestor::div[contains(@class,'modal')]//button[@name='SaveEdit']",
-    };
+    description: {
+        locator: page.getByRole('textbox', { name: 'Description' }),
+        type: 'textarea'
+    }
+       */ 
+    });
 export default accountPageLocators;

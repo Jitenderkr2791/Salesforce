@@ -31,12 +31,12 @@ test.describe.serial('Salesforce Account Tests', () => {
       
     test('Step 1 - create new account via Standard Process', async () => 
         { 
-            generateAccountData(); 
-            testData = getTestData();
+           
+            testData =  generateAccountData(); 
             console.log('Generated Account Test Data:', testData);
             
             // Create Account
-            await account.createNewAccount(testData);
+             await account.createNewAccount(testData);
             const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${testData.account.accountName}' `);
             expect(result.retrievedRecords).toBeGreaterThan(0);
             expect(result.records[0].Name).toBe(testData.account.accountName);

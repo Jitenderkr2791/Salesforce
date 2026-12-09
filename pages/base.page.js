@@ -79,7 +79,7 @@ class BasePage
     async waitAndFill(selector, text) 
     {
         await this.waitForPageStable();
-        const element = this.page.locator(selector);
+        const element = typeof selector === 'string'? this.page.locator(selector): selector;
         await element.waitFor({ state: 'visible', timeout: 30000 });
         await element.scrollIntoViewIfNeeded();
         await element.click();

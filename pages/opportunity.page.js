@@ -32,12 +32,10 @@ export default class OpportunityPageMethods extends CommonMethods
       await this.selectValueFromDropdown(opportunityPageLocators.stageDropdown, opportunityPageLocators.stageOption, String(stage));
     }
 
-    
     async clickSaveButton()
       {
         await this.clickStandardButton('Opportunity', 'SaveEdit');
       }
-
 
     async createNewOpportunity(testData)
     {

@@ -11,7 +11,7 @@ export async function loginToSalesforce(page) {
         
         console.log('Step 3: Navigating to Salesforce');    // Step 3: Navigate to Salesforce
         await page.goto(browserLoginUrl, {waitUntil: 'domcontentloaded', timeout: 120000});
-        await page.waitForTimeout(5000); // Wait for 5 seconds to ensure the page is fully loaded
+        await page.waitForTimeout(3000); // Wait for 3 seconds to ensure the page is fully loaded
         console.log('Step 4: Salesforce login completed');
         
         console.log('SUCCESS: Salesforce login completed!');

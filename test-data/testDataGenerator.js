@@ -12,7 +12,9 @@ export function generateAccountData()                                           
 {
     const data = 
     {     
-        account: {  accountName: `Account_${generateUniqueId()}` }   
+        account: {  accountName: `Account_${generateUniqueId()}`, 
+                    ratingValue: 'Hot' 
+                }
      };
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
     console.log('Account Data Generated');
