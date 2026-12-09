@@ -3,17 +3,25 @@ import path from 'path';
 import { faker } from '@faker-js/faker';
 const filePath = path.resolve('./test-data/generatedData.json');
 
-function generateUniqueId()                                                             // Generate Unique Value
-{
-    return `${faker.person.firstName()}_${faker.number.int(100000)}`;
-}
-
 export function generateAccountData()                                                  // Generate Account Data Only
 {
     const data = 
     {     
-        account: {  accountName: `Account_${generateUniqueId()}`, 
-                    ratingValue: 'Hot' 
+        account: {  accountName: `Account_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`, 
+                    accountNumber :`Acc${faker.string.numeric(8)}`,
+                    accountSite : faker.location.city(),
+                    type : faker.helpers.arrayElement(['Prospect','Customer - Direct','Customer - Channel','Channel Partner / Reseller','Installation Partner','Technology Partner','Other']),
+                    industry : faker.helpers.arrayElement(['Technology','Banking','Chemicals','Construction','Education','Electronics','Energy','Finance','Healthcare','Manufacturing','Retail','Telecommunications']),
+                    annualRevenue : faker.number.int({min: 10000,max: 9999999}),
+                    rating:faker.helpers.arrayElement(['Hot','Warm','Cold']),
+                    phone: `4${faker.string.numeric(8)}`,
+                    fax: `4${faker.string.numeric(8)}`,
+                    website:faker.internet.url(),
+                    tickerSymbol:faker.string.alpha({length: 4,casing: 'upper'}),
+                    ownerShip : faker.helpers.arrayElement(['Public','Private','Subsidiary','Other']),
+                    employees :faker.number.int({min: 1,max: 10000}),
+                    sicCode :faker.number.int({min: 1000,max: 9999}),
+                    description: faker.lorem.paragraphs(2)
                 }
      };
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));

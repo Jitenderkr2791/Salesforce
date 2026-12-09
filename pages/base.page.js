@@ -46,13 +46,10 @@ class BasePage
 
      async waitForPageStable() {
         await this.page.waitForLoadState('domcontentloaded');
-
         const spinner = this.page.locator('.slds-spinner');
-
         if (await spinner.count() > 0) {
             await spinner.first().waitFor({ state: 'hidden', timeout: 10000 });
         }
-
         await this.page.waitForTimeout(300);
     }
 
@@ -96,8 +93,6 @@ class BasePage
     {
         await this.page.locator(selector).press(key);
     }
-
-    /** ---------- Dropdown ---------- **/
 
     /** ---------- Verifications ---------- **/
     async verifyElementText(selector, expectedText) 
@@ -189,5 +184,6 @@ class BasePage
         await this.page.screenshot({ path: name, fullPage: true });
         console.log(`📸 Screenshot saved as: ${name}`);
     }
+
 }
 export default BasePage;

@@ -189,41 +189,57 @@ class CommonMethods extends BasePage
     }
 
 
-    async fillForm(fieldDefinitions, testData) 
-    {
-        for (const [fieldName, config] of Object.entries(fieldDefinitions)) 
-        {
-            const value = testData[fieldName];
-                // Skip fields without test data
-            if (value === undefined || value === null) 
-                {
-                    continue;
-                }
-                const { locator, type } = config;
-                console.log(`Filling field: ${fieldName}, Type: ${type}`);
-                switch (type) {
+   async fillForm(fieldDefinitions, testData) 
+   {
+    for (const [fieldName, config] of Object.entries(fieldDefinitions)) {
+        const { locator, type } = config;
+        const value = testData[fieldName];
+
+        if (value === undefined || value === null) {
+            console.log(`Skipping field: ${fieldName} (No test data)`);
+            continue;
+        }
+
+        console.log(`Filling field: ${fieldName}, Type: ${type}, Value: ${value}`);
+        switch (type.toLowerCase()) { 
                                 case 'text':
                                 case 'email':
                                 case 'phone':
                                 case 'url':
-                                case 'number':
-                                case 'currency':
                                 case 'date':
                                 case 'textarea':
-                                    await this.waitAndFill(locator, String(value));
-                                    break;
+                                case 'long text area':
+                                      await this.waitAndFill(locator, String(value));
+                                      break;
+
+                                 // Numeric fields
+                                case 'number':
+                                case 'currency':
+                                      await this.waitAndFill(locator, String(value));
+                                      break;
+
+                                //picklist fields    
                                 case 'picklist':
                                     await this.picklist(locator, String(value));
                                     break;
+
+                                // Checkbox fields
                                 case 'checkbox':
                                     await locator.waitFor({ state: 'visible' });
                                     await locator.setChecked(Boolean(value));
                                     break;
+                                
+                                case 'date':
+                                    await this.waitAndFill(locator, String(value));
+                                    break;
+
                                 default:
                                     throw new Error(`Unsupported field type: ${type} for ${fieldName}`);
                             }
             console.log(`Successfully filled: ${fieldName}`);
             }
-        }
+    }
+
+    
 }
 export default CommonMethods;

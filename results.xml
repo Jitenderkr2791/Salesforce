@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="40.351354">
-<testsuite name="TC_Account_Creation.spec.js" timestamp="2026-12-09T07:27:15.416Z" hostname="chrome" tests="4" failures="0" skipped="0" time="23.662" errors="0">
-<testcase name="Salesforce Account Tests › Step 1 - create new account via Standard Process" classname="TC_Account_Creation.spec.js" time="18.64">
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="140.51962">
+<testsuite name="TC_Account_Creation.spec.js" timestamp="2026-12-09T10:49:28.841Z" hostname="chrome" tests="4" failures="0" skipped="0" time="120.68" errors="0">
+<testcase name="Salesforce Account Tests › Step 1 - create new account via Standard Process" classname="TC_Account_Creation.spec.js" time="117.006">
 <properties>
 <property name="serial" value="">
 </property>
@@ -20,9 +20,26 @@ Step 4: Salesforce login completed
 SUCCESS: Salesforce login completed!
 Account Data Generated
 Generated Account Test Data: {
-  account: { accountName: [32m'Account_Brianne_95479'[39m, ratingValue: [32m'Hot'[39m }
+  account: {
+    accountName: [32m'Account_Wiza, Reichert and Collier_942522'[39m,
+    accountNumber: [32m'Acc05875520'[39m,
+    accountSite: [32m'South Courtneytown'[39m,
+    type: [32m'Other'[39m,
+    industry: [32m'Retail'[39m,
+    annualRevenue: [33m6042465[39m,
+    rating: [32m'Hot'[39m,
+    phone: [32m'495943705'[39m,
+    fax: [32m'459882031'[39m,
+    website: [32m'https://candid-petticoat.name'[39m,
+    tickerSymbol: [32m'DASH'[39m,
+    ownerShip: [32m'Subsidiary'[39m,
+    employees: [33m9169[39m,
+    sicCode: [33m1512[39m,
+    description: [32m'Architecto paens corrumpo tergum pecto vir. Tabesco termes charisma. Copiose cometes voveo theologus capio vito ullus infit inventore a.\n'[39m +
+      [32m'Magnam taceo cur eius theologus. Audio vociferor inflammatio voluptates odit atavus advenio sophismata. Cunctatio sunt aggredior.'[39m
+  }
 }
-Creating Account: Account_Brianne_95479
+Creating Account: Account_Wiza, Reichert and Collier_942522
 Launched Application: Sales
 Navigated to Account List View
 
@@ -36,15 +53,428 @@ Item 5: Select a List View: Accounts
 Item 6: Pin this list view.
 Item 7: New
 Clicking: New
-Filling field: accountName, Type: text
-Entered value: Account_Brianne_95479
+
+========== EXTRACTING SALESFORCE FORM FIELDS ==========
+
+┌─────────┬───────────────────────────────────────┬──────────────────────────────┬──────────────────────┬────────────┬───────────┬────────────────────────────────────────────┬───────────────────────────────────┐
+│ (index) │ label                                 │ name                         │ tag                  │ type       │ maxlength │ selector                                   │ id                                │
+├─────────┼───────────────────────────────────────┼──────────────────────────────┼──────────────────────┼────────────┼───────────┼────────────────────────────────────────────┼───────────────────────────────────┤
+│ 0       │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 1       │ [32m'Select 50 items'[39m                     │ [32m'lgt-datatable-1-options'[39m    │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options"]'[39m    │ [32m'lgt-dt-header-factory-id-205'[39m    │
+│ 2       │ [32m'Account Name column width'[39m           │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 3       │ [32m'Account Site column width'[39m           │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 4       │ [32m'Billing State/Province column width'[39m │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 5       │ [32m'Phone column width'[39m                  │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 6       │ [32m'Type column width'[39m                   │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 7       │ [32m'Account Owner Alias column width'[39m    │ [32m''[39m                           │ [32m'input'[39m              │ [32m'range'[39m    │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 8       │ [32m'Select Item 1'[39m                       │ [32m'lgt-datatable-1-options-1'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-1"]'[39m  │ [32m'lgt-datatable-1-check-id-1-201'[39m  │
+│ 9       │ [32m'Select Item 2'[39m                       │ [32m'lgt-datatable-1-options-2'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-2"]'[39m  │ [32m'lgt-datatable-1-check-id-2-201'[39m  │
+│ 10      │ [32m'Select Item 3'[39m                       │ [32m'lgt-datatable-1-options-3'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-3"]'[39m  │ [32m'lgt-datatable-1-check-id-3-201'[39m  │
+│ 11      │ [32m'Select Item 4'[39m                       │ [32m'lgt-datatable-1-options-4'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-4"]'[39m  │ [32m'lgt-datatable-1-check-id-4-201'[39m  │
+│ 12      │ [32m'Select Item 5'[39m                       │ [32m'lgt-datatable-1-options-5'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-5"]'[39m  │ [32m'lgt-datatable-1-check-id-5-201'[39m  │
+│ 13      │ [32m'Select Item 6'[39m                       │ [32m'lgt-datatable-1-options-6'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-6"]'[39m  │ [32m'lgt-datatable-1-check-id-6-201'[39m  │
+│ 14      │ [32m'Select Item 7'[39m                       │ [32m'lgt-datatable-1-options-7'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-7"]'[39m  │ [32m'lgt-datatable-1-check-id-7-201'[39m  │
+│ 15      │ [32m'Select Item 8'[39m                       │ [32m'lgt-datatable-1-options-8'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-8"]'[39m  │ [32m'lgt-datatable-1-check-id-8-201'[39m  │
+│ 16      │ [32m'Select Item 9'[39m                       │ [32m'lgt-datatable-1-options-9'[39m  │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-9"]'[39m  │ [32m'lgt-datatable-1-check-id-9-201'[39m  │
+│ 17      │ [32m'Select Item 10'[39m                      │ [32m'lgt-datatable-1-options-10'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-10"]'[39m │ [32m'lgt-datatable-1-check-id-10-201'[39m │
+│ 18      │ [32m'Select Item 11'[39m                      │ [32m'lgt-datatable-1-options-11'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-11"]'[39m │ [32m'lgt-datatable-1-check-id-11-201'[39m │
+│ 19      │ [32m'Select Item 12'[39m                      │ [32m'lgt-datatable-1-options-12'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-12"]'[39m │ [32m'lgt-datatable-1-check-id-12-201'[39m │
+│ 20      │ [32m'Select Item 13'[39m                      │ [32m'lgt-datatable-1-options-13'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-13"]'[39m │ [32m'lgt-datatable-1-check-id-13-201'[39m │
+│ 21      │ [32m'Select Item 14'[39m                      │ [32m'lgt-datatable-1-options-14'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-14"]'[39m │ [32m'lgt-datatable-1-check-id-14-201'[39m │
+│ 22      │ [32m'Select Item 15'[39m                      │ [32m'lgt-datatable-1-options-15'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-15"]'[39m │ [32m'lgt-datatable-1-check-id-15-201'[39m │
+│ 23      │ [32m'Select Item 16'[39m                      │ [32m'lgt-datatable-1-options-16'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-16"]'[39m │ [32m'lgt-datatable-1-check-id-16-201'[39m │
+│ 24      │ [32m'Select Item 17'[39m                      │ [32m'lgt-datatable-1-options-17'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-17"]'[39m │ [32m'lgt-datatable-1-check-id-17-201'[39m │
+│ 25      │ [32m'Select Item 18'[39m                      │ [32m'lgt-datatable-1-options-18'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-18"]'[39m │ [32m'lgt-datatable-1-check-id-18-201'[39m │
+│ 26      │ [32m'Select Item 19'[39m                      │ [32m'lgt-datatable-1-options-19'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-19"]'[39m │ [32m'lgt-datatable-1-check-id-19-201'[39m │
+│ 27      │ [32m'Select Item 20'[39m                      │ [32m'lgt-datatable-1-options-20'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-20"]'[39m │ [32m'lgt-datatable-1-check-id-20-201'[39m │
+│ 28      │ [32m'Select Item 21'[39m                      │ [32m'lgt-datatable-1-options-21'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-21"]'[39m │ [32m'lgt-datatable-1-check-id-21-201'[39m │
+│ 29      │ [32m'Select Item 22'[39m                      │ [32m'lgt-datatable-1-options-22'[39m │ [32m'input'[39m              │ [32m'checkbox'[39m │ [90mundefined[39m │ [32m'input[name="lgt-datatable-1-options-22"]'[39m │ [32m'lgt-datatable-1-check-id-22-201'[39m │
+│ 30      │ [32m'Rating'[39m                              │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 31      │ [32m'Rating'[39m                              │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-743'[39m                     │ [32m'combobox-button-743'[39m             │
+│ 32      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 33      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 34      │ [32m'Parent Account'[39m                      │ [32m''[39m                           │ [32m'input'[39m              │ [32m'text'[39m     │ [32m'255'[39m     │ [32m'#combobox-input-903'[39m                      │ [32m'combobox-input-903'[39m              │
+│ 35      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 36      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 37      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 38      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 39      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 40      │ [32m'Type'[39m                                │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 41      │ [32m'Type'[39m                                │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-783'[39m                     │ [32m'combobox-button-783'[39m             │
+│ 42      │ [32m'Ownership'[39m                           │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 43      │ [32m'Ownership'[39m                           │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-791'[39m                     │ [32m'combobox-button-791'[39m             │
+│ 44      │ [32m'Industry'[39m                            │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 45      │ [32m'Industry'[39m                            │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-800'[39m                     │ [32m'combobox-button-800'[39m             │
+│ 46      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 47      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 48      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 49      │ [32m'Billing Street'[39m                      │ [32m'street'[39m                     │ [32m'lightning-textarea'[39m │ [32m'textarea'[39m │ [32m'255'[39m     │ [32m'textarea[name="street"]'[39m                  │ [32m''[39m                                │
+│ 50      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 51      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 52      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 53      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 54      │ [32m'Shipping Street'[39m                     │ [32m'street'[39m                     │ [32m'lightning-textarea'[39m │ [32m'textarea'[39m │ [32m'255'[39m     │ [32m'textarea[name="street"]'[39m                  │ [32m''[39m                                │
+│ 55      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 56      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 57      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 58      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 59      │ [32m'Customer Priority'[39m                   │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 60      │ [32m'Customer Priority'[39m                   │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-848'[39m                     │ [32m'combobox-button-848'[39m             │
+│ 61      │ [32m'SLA'[39m                                 │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 62      │ [32m'SLA'[39m                                 │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-856'[39m                     │ [32m'combobox-button-856'[39m             │
+│ 63      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 64      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 65      │ [32m''[39m                                    │ [32m''[39m                           │ [32m'lightning-input'[39m    │ [32m''[39m         │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 66      │ [32m'Upsell Opportunity'[39m                  │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 67      │ [32m'Upsell Opportunity'[39m                  │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-878'[39m                     │ [32m'combobox-button-878'[39m             │
+│ 68      │ [32m'Active'[39m                              │ [32m''[39m                           │ [32m'lightning-combobox'[39m │ [32m'picklist'[39m │ [90mundefined[39m │ [1mnull[22m                                       │ [32m''[39m                                │
+│ 69      │ [32m'Active'[39m                              │ [32m''[39m                           │ [32m'button'[39m             │ [32m'button'[39m   │ [90mundefined[39m │ [32m'#combobox-button-887'[39m                     │ [32m'combobox-button-887'[39m             │
+│ 70      │ [32m'Description'[39m                         │ [32m''[39m                           │ [32m'lightning-textarea'[39m │ [32m'textarea'[39m │ [32m'32000'[39m   │ [1mnull[22m                                       │ [32m''[39m                                │
+└─────────┴───────────────────────────────────────┴──────────────────────────────┴──────────────────────┴────────────┴───────────┴────────────────────────────────────────────┴───────────────────────────────────┘
+
+========== GENERATED JAVASCRIPT ==========
+
+const accountPageLocators = (page) => ({
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    lgt-datatable-1-options: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options\"]"),
+        type: 'checkbox'
+    },
+    AccountNamecolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    AccountSitecolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    BillingStateProvincecolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    Phonecolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    Typecolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    AccountOwnerAliascolumnwidth: {
+        locator: page.locator(null),
+        type: 'range'
+    },
+    lgt-datatable-1-options-1: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-1\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-2: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-2\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-3: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-3\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-4: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-4\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-5: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-5\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-6: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-6\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-7: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-7\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-8: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-8\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-9: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-9\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-10: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-10\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-11: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-11\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-12: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-12\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-13: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-13\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-14: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-14\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-15: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-15\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-16: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-16\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-17: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-17\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-18: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-18\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-19: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-19\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-20: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-20\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-21: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-21\"]"),
+        type: 'checkbox'
+    },
+    lgt-datatable-1-options-22: {
+        locator: page.locator("input[name=\"lgt-datatable-1-options-22\"]"),
+        type: 'checkbox'
+    },
+    Rating: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    Rating: {
+        locator: page.locator("#combobox-button-743"),
+        type: 'button'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    ParentAccount: {
+        locator: page.locator("#combobox-input-903"),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    Type: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    Type: {
+        locator: page.locator("#combobox-button-783"),
+        type: 'button'
+    },
+    Ownership: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    Ownership: {
+        locator: page.locator("#combobox-button-791"),
+        type: 'button'
+    },
+    Industry: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    Industry: {
+        locator: page.locator("#combobox-button-800"),
+        type: 'button'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    street: {
+        locator: page.locator("textarea[name=\"street\"]"),
+        type: 'long text area'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    street: {
+        locator: page.locator("textarea[name=\"street\"]"),
+        type: 'long text area'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    CustomerPriority: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    CustomerPriority: {
+        locator: page.locator("#combobox-button-848"),
+        type: 'button'
+    },
+    SLA: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    SLA: {
+        locator: page.locator("#combobox-button-856"),
+        type: 'button'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    : {
+        locator: page.locator(null),
+        type: 'text'
+    },
+    UpsellOpportunity: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    UpsellOpportunity: {
+        locator: page.locator("#combobox-button-878"),
+        type: 'button'
+    },
+    Active: {
+        locator: page.locator(null),
+        type: 'picklist'
+    },
+    Active: {
+        locator: page.locator("#combobox-button-887"),
+        type: 'button'
+    },
+    Description: {
+        locator: page.locator(null),
+        type: 'long text area'
+    }
+});
+
+export default accountPageLocators;
+Filling field: accountName, Type: text, Value: Account_Wiza, Reichert and Collier_942522
+Entered value: Account_Wiza, Reichert and Collier_942522
 Successfully filled: accountName
-Filling field: ratingValue, Type: picklist
+Filling field: accountNumber, Type: text, Value: Acc05875520
+Entered value: Acc05875520
+Successfully filled: accountNumber
+Filling field: accountSite, Type: text, Value: South Courtneytown
+Entered value: South Courtneytown
+Successfully filled: accountSite
+Filling field: type, Type: picklist, Value: Other
+Clicked dropdown: getByRole('combobox', { name: 'Type' })
+Selected: Other
+Successfully filled: type
+Filling field: industry, Type: picklist, Value: Retail
+Clicked dropdown: getByRole('combobox', { name: 'Industry' })
+Selected: Retail
+Successfully filled: industry
+Filling field: annualRevenue, Type: currency, Value: 6042465
+Entered value: 6042465
+Successfully filled: annualRevenue
+Filling field: rating, Type: picklist, Value: Hot
 Clicked dropdown: getByRole('combobox', { name: 'Rating' })
 Selected: Hot
-Successfully filled: ratingValue
- Actual Toast Message: Account "Account_Brianne_95479" was created.
- Toast verified: Account "Account_Brianne_95479" was created.
+Successfully filled: rating
+Filling field: phone, Type: phone, Value: 495943705
+Entered value: 495943705
+Successfully filled: phone
+Filling field: fax, Type: phone, Value: 459882031
+Entered value: 459882031
+Successfully filled: fax
+Filling field: website, Type: url, Value: https://candid-petticoat.name
+Entered value: https://candid-petticoat.name
+Successfully filled: website
+Filling field: tickerSymbol, Type: text, Value: DASH
+Entered value: DASH
+Successfully filled: tickerSymbol
+Filling field: ownerShip, Type: picklist, Value: Subsidiary
+Clicked dropdown: getByRole('combobox', { name: 'Ownership' })
+Selected: Subsidiary
+Successfully filled: ownerShip
+Filling field: employees, Type: number, Value: 9169
+Entered value: 9169
+Successfully filled: employees
+Filling field: sicCode, Type: number, Value: 1512
+Entered value: 1512
+Successfully filled: sicCode
+Filling field: description, Type: Long Text Area, Value: Architecto paens corrumpo tergum pecto vir. Tabesco termes charisma. Copiose cometes voveo theologus capio vito ullus infit inventore a.
+Magnam taceo cur eius theologus. Audio vociferor inflammatio voluptates odit atavus advenio sophismata. Cunctatio sunt aggredior.
+Entered value: Architecto paens corrumpo tergum pecto vir. Tabesco termes charisma. Copiose cometes voveo theologus capio vito ullus infit inventore a.
+Magnam taceo cur eius theologus. Audio vociferor inflammatio voluptates odit atavus advenio sophismata. Cunctatio sunt aggredior.
+Successfully filled: description
+ Actual Toast Message: Account "Account_Wiza, Reichert and Collier_942522" was created.
+ Toast verified: Account "Account_Wiza, Reichert and Collier_942522" was created.
  Closing toast message...
  Close button clicked
  Toast closed successfully
@@ -63,7 +493,7 @@ File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQ
 ]]>
 </system-out>
 </testcase>
-<testcase name="Salesforce Account Tests › Step 2 - Create Account" classname="TC_Account_Creation.spec.js" time="1.727">
+<testcase name="Salesforce Account Tests › Step 2 - Create Account" classname="TC_Account_Creation.spec.js" time="1.561">
 <properties>
 <property name="serial" value="">
 </property>
@@ -75,7 +505,7 @@ Active Environment: dev
 Salesforce Username: jk885827@curious-raccoon-h473hs.com
 JWT authentication successful!
 1 Account record(s) created
-Created Record 1: 001dL00002iSQIBQA4
+Created Record 1: 001dL00002ihY3PQAU
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -89,11 +519,11 @@ Retrieved Records: [33m1[39m
 File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
 -----------------------------------
 Account creation and SOQL verification successful
-Created Account ID: Playwright API Test Account - 001dL00002iSQIBQA4 - 9876543210 - Technology
+Created Account ID: Playwright API Test Account - 001dL00002ihY3PQAU - 9876543210 - Technology
 ]]>
 </system-out>
 </testcase>
-<testcase name="Salesforce Account Tests › Step 3 - Update Account" classname="TC_Account_Creation.spec.js" time="1.948">
+<testcase name="Salesforce Account Tests › Step 3 - Update Account" classname="TC_Account_Creation.spec.js" time="0.955">
 <properties>
 <property name="serial" value="">
 </property>
@@ -101,7 +531,7 @@ Created Account ID: Playwright API Test Account - 001dL00002iSQIBQA4 - 987654321
 <system-out>
 <![CDATA[Updating Account record(s)...
 1 Account record(s) updated
-Updated Record 1: 001dL00002iSQIBQA4
+Updated Record 1: 001dL00002ihY3PQAU
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -115,11 +545,11 @@ Retrieved Records: [33m1[39m
 File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
 -----------------------------------
 Account update verified successfully
-Updated Account ID: Playwright API Test Account - 001dL00002iSQIBQA4 - 9999999999
+Updated Account ID: Playwright API Test Account - 001dL00002ihY3PQAU - 9999999999
 ]]>
 </system-out>
 </testcase>
-<testcase name="Salesforce Account Tests › Step 4 - Delete Account" classname="TC_Account_Creation.spec.js" time="1.347">
+<testcase name="Salesforce Account Tests › Step 4 - Delete Account" classname="TC_Account_Creation.spec.js" time="1.158">
 <properties>
 <property name="serial" value="">
 </property>
@@ -127,7 +557,7 @@ Updated Account ID: Playwright API Test Account - 001dL00002iSQIBQA4 - 999999999
 <system-out>
 <![CDATA[Deleting Account record(s)...
 1 Account record(s) deleted
-Deleted Record 1: 001dL00002iSQIBQA4
+Deleted Record 1: 001dL00002ihY3PQAU
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -141,7 +571,7 @@ Retrieved Records: [33m0[39m
 File: C:\Users\Jitender.Kumar\Desktop\Salesforce-PUC\Salesforce\test-results\SOQL-Data\Account.json
 -----------------------------------
 Account deletion verified successfully
-Deleted Account ID: 001dL00002iSQIBQA4
+Deleted Account ID: 001dL00002ihY3PQAU
 ]]>
 </system-out>
 </testcase>
