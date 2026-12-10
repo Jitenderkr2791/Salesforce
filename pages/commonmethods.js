@@ -66,6 +66,15 @@ class CommonMethods extends BasePage
         await this.page.evaluate((zoom) => { document.body.style.zoom = zoom + '%'; }, zoomPercent);
     }
 
+    async convertDateToDDMMYYYY(date) {
+
+        if (!date) {
+            throw new Error('Date is required');
+        }
+        const [year, month, day] = date.split('-');
+        return `${day}/${month}/${year}`;
+    }
+
 
     async navigateToObject(objectName) {
 
@@ -240,6 +249,5 @@ class CommonMethods extends BasePage
             }
     }
 
-    
 }
 export default CommonMethods;

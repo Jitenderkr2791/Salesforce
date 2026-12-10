@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import OpportunityPageMethods from '../pages/opportunity.page.js';
-import { generateOpportunityData, getTestData } from '../test-data/testDataGenerator.js';
+import { generateOpportunityData} from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/salesforceLogin.js';
 import { fetchSalesforceData } from '../utils/salesforceHelper.js';
+import CommonMethods from '../pages/commonmethods.js';
 
 test.describe.serial('Salesforce Opportunity Tests', () => {
   let page; 
@@ -10,7 +11,7 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
   let token;
   let testData;
   let opportunity ;
- 
+  let commonMethods ;
    // Login before executing tests
     test.beforeAll(async ({ browser }) => 
       { 
@@ -18,6 +19,8 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
         page = await context.newPage(); 
         token = await loginToSalesforce(page);
         opportunity = new OpportunityPageMethods(page);
+        commonMethods = new CommonMethods(page);
+
       });
 
      // Close browser context after execution
@@ -27,10 +30,9 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
                  }
           });
 
-    test('Step 2 - create new opportunity via Standard Process', async () => 
+    test('Step 1 - create new opportunity via Standard Process', async () => 
         {
-            generateOpportunityData(); 
-            testData = getTestData();  
+            testData = generateOpportunityData();   
             console.log('Generated Opportunity Test Data:', testData); 
             
             //create Opportunity
@@ -38,8 +40,8 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
             const result = await fetchSalesforceData('Opportunity', `SELECT Id, Name, StageName, CloseDate FROM Opportunity WHERE Name = '${testData.opportunity.opportunityName}' `);
             expect(result.records[0].Name).toBe(testData.opportunity.opportunityName);
             expect(result.objectName).toBe('Opportunity');
-            expect(result.records[0].StageName).toBe(testData.opportunity.stageName);
-            expect(result.records[0].CloseDate).toBe(testData.opportunity.closeDate);
+            expect(result.records[0].StageName).toBe(testData.opportunity.stage);
+            const actualCloseDate = await commonMethods.convertDateToDDMMYYYY(result.records[0].CloseDate);
+            expect(actualCloseDate).toBe(testData.opportunity.closeDate);
        });
-
 });

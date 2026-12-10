@@ -7,8 +7,8 @@ class BasePage
       this.page = page;
     }
 
-     async launchApplication(applicationName) {
-
+     async launchApplication(applicationName) 
+     {
         await this.waitAndClick("//div[@role='navigation']");
         await this.waitAndClick("//button[@aria-label='View All Applications']");
         const applications = this.page.locator("//one-app-launcher-app-tile");

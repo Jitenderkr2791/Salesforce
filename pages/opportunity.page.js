@@ -7,20 +7,16 @@ import CommonMethods from './commonmethods.js';
 
 export default class OpportunityPageMethods extends CommonMethods
 {
-    async navigateToOpportunityTab()
+    async navigateToOpportunityObject()
     {
        await this.navigateToObject('Opportunity');
     }
 
-    async enterOpportunityName(opportunityName)
+    async createOpportunity(opportunityData)
     {
-      await this.waitAndType(opportunityPageLocators.opportunityNameInput, String(opportunityName));
+      const locators = opportunityPageLocators(this.page);
+        await this.fillForm(locators,opportunityData);
     } 
-
-    async enterAccountName(accountName)
-    {
-      await this.enterAndSelectFromValueDropDown(opportunityPageLocators.accountNameInput,opportunityPageLocators.accountDropdownOptions,String(accountName));
-    }
 
     async enterCloseDate(closeDate)
     {
@@ -38,14 +34,15 @@ export default class OpportunityPageMethods extends CommonMethods
       }
 
     async createNewOpportunity(testData)
-    {
-      await this.navigateToOpportunityTab();
+    { const opportunityData=testData.opportunity;
+      if(!opportunityData){
+        throw new Error('Opportunity test data is missing!');
+      }
+      console.log(`Creating Opportunity: $(OpportunityData.OpportunityName}`);
       await this.launchApplication('Sales');
+      await this.navigateToOpportunityObject();
       await this.HeaderActions('New');
-      await this.enterOpportunityName(testData.opportunity.opportunityName);
-      await this.enterAccountName(testData.account.accountName);
-      await this.enterCloseDate(testData.opportunity.closeDate);
-      await this.selectStage(testData.opportunity.stage);
+      await this.createOpportunity(opportunityData);
       await this.clickSaveButton();
       await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
       await this.closeToastMessage();

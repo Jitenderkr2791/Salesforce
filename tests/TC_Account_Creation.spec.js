@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AccountPageMethods from '../pages/account.page.js';
-import { generateAccountData, getTestData } from '../test-data/testDataGenerator.js';
+import { generateAccountData} from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/salesforceLogin.js';
 import { fetchSalesforceData } from '../utils/salesforceHelper.js';
 import { createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';

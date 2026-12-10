@@ -68,17 +68,15 @@ export async function fetchSalesforceData(objectName, soql) {
     try {
         validateObjectName(objectName);
         const queryObject = getObjectName(soql);
-        if (
-            queryObject.toLowerCase() !== objectName.toLowerCase()
-        ) {
-            throw new Error(
-                `Object mismatch: Expected ${objectName}, Got ${queryObject}`
-            );
+        if (queryObject.toLowerCase() !== objectName.toLowerCase()) 
+            {
+            throw new Error(`Object mismatch: Expected ${objectName}, Got ${queryObject}` );
         }
 
         console.log(`Fetching Salesforce ${objectName} data...`);
         const token = await getSalesforceAccessToken();
-        if (!token?.access_token || !token?.instance_url) {
+        if (!token?.access_token || !token?.instance_url) 
+            {
             throw new Error('Invalid Salesforce access token');
         }
 
@@ -94,8 +92,7 @@ export async function fetchSalesforceData(objectName, soql) {
 
         let responseData = await response.json();
         if (!response.ok) {
-            throw new Error(`SOQL failed: ${JSON.stringify(responseData)}`
-            );
+            throw new Error(`SOQL failed: ${JSON.stringify(responseData)}`);
         }
 
         // First batch
@@ -114,8 +111,7 @@ export async function fetchSalesforceData(objectName, soql) {
 
             responseData = await response.json();
             if (!response.ok) {
-                throw new Error(`Query-more failed: ${JSON.stringify(responseData)}`
-                );
+                throw new Error(`Query-more failed: ${JSON.stringify(responseData)}`);
             }
 
             records = records.concat(responseData.records);

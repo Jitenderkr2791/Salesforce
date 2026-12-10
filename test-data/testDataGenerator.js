@@ -36,10 +36,12 @@ export function generateOpportunityData()                                       
     {
         ...existingData,
         opportunity: {
-                        opportunityName: `Opportunity_${generateUniqueId()}`,
-                        accountName: existingData.account.accountName,
-                        closeDate: '25/12/2026',
-                        stageName: 'Prospecting'
+                        opportunityName: `Opportunity_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`,
+                        closeDate: faker.date.future().toLocaleDateString('en-GB'),
+                        stage: faker.helpers.arrayElement(['Prospecting','Qualification','Needs Analysis']),
+                        type: faker.helpers.arrayElement(['Existing Customer - Upgrade','Existing Customer - Replacement','Existing Customer - Downgrade','New Customer']),
+                        leadSource: faker.helpers.arrayElement(['Web','Phone Inquiry','Partner Referral','Purchased List','Other']),
+                        amount: faker.number.int({min: 10000,max: 9999999}),
                      }
     };
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));

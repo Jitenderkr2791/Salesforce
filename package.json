@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test account": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed",
-    "test account:debug": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed --debug",
+    "test opportunity":"npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
+    "test opportunity:debug": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed --debug",
     "test Opp": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
     "test": "playwright test",
     "test:dev": "cross-env NODE_ENV=dev playwright test",

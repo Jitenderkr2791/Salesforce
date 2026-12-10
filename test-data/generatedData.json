@@ -1,19 +1,27 @@
 {
   "account": {
-    "accountName": "Account_Romaguera Group_671985",
-    "accountNumber": "Acc78171759",
-    "accountSite": "Fort Marta",
-    "type": "Channel Partner / Reseller",
-    "industry": "Energy",
-    "annualRevenue": 9625742,
-    "rating": "Cold",
-    "phone": "475923783",
-    "fax": "451121167",
-    "website": "https://whispered-valuable.net",
-    "tickerSymbol": "JXBW",
-    "ownerShip": "Private",
-    "employees": 5052,
-    "sicCode": 7717,
-    "description": "Curia tactus surculus patruus colligo antiquus suscipit constans caecus incidunt. Deleniti dedico combibo atque calculus acervus agnitio perspiciatis demoror vulgivagus. Surgo dens ara aestus.\nTero theologus amplexus compono thalassinus suffoco repudiandae ademptio. Quis crustulum cupiditate contra vetus suppellex tenax demulceo omnis coniecto. Surculus aduro dedico conitor debeo undique."
+    "accountName": "Account_Flatley Inc_513889",
+    "accountNumber": "Acc21248277",
+    "accountSite": "East Curtstead",
+    "type": "Prospect",
+    "industry": "Finance",
+    "annualRevenue": 7646664,
+    "rating": "Hot",
+    "phone": "440581973",
+    "fax": "415460190",
+    "website": "https://fat-vein.net/",
+    "tickerSymbol": "QFXP",
+    "ownerShip": "Subsidiary",
+    "employees": 8150,
+    "sicCode": 6345,
+    "description": "Adeo traho cuppedia cupio summopere. Mollitia non derideo cado aiunt spoliatio debilito laudantium dedecor. Velut tandem accedo benevolentia supellex curso volaticus condico.\nAccommodo tondeo carmen aliquid collum accedo aeternus. Creptio fugit fuga apto iste adicio ventus. Varietas numquam ea tabesco."
+  },
+  "opportunity": {
+    "opportunityName": "Opportunity_Waters, Bins and Gibson_845583",
+    "closeDate": "06/03/2027",
+    "stage": "Prospecting",
+    "type": "Existing Customer - Downgrade",
+    "leadSource": "Phone Inquiry",
+    "amount": 1088690
   }
 }
