@@ -1,0 +1,17 @@
+Creating Opportunity record(s)...
+1 Opportunity record(s) created
+Created Record 1: 006dL00000VDja9QAD
+Fetching Salesforce Opportunity data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Opportunity
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Opportunity.json
+-----------------------------------
+Opportunity creation and SOQL verification successful
+Created Opportunity: Opportunity_Roob, Schinner-Jones and Kiehn_287333 - 006dL00000VDja9QAD - 2027-05-07 NaNProspecting

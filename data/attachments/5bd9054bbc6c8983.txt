@@ -13,30 +13,32 @@ SUCCESS: Salesforce login completed!
 Opportunity Data Generated
 Generated Opportunity Test Data: {
   account: {
-    accountName: 'Account_Cremin Inc_185962',
-    accountNumber: 'Acc96749019',
-    accountSite: 'Auburn',
-    type: 'Prospect',
-    industry: 'Manufacturing',
-    annualRevenue: 1087316,
-    rating: 'Warm',
-    phone: '418190853',
-    fax: '464480265',
-    website: 'https://small-hawk.name',
-    tickerSymbol: 'WXKZ',
-    ownerShip: 'Public',
-    employees: 1016,
-    sicCode: 8106,
-    description: 'Terebro vilis verbera. Creo confugo depopulo alii vesco crudelis tui veniam decens. Vere tamen ademptio.\n' +
-      'Cultura villa sollicito addo alveus calculus centum utique. Cibo verbum causa umquam soleo cunctatio chirographum. Degero vado coruscus.'
+    accountName: 'Account_Feest Group_470764',
+    accountNumber: 'Acc65941723',
+    accountSite: 'Lenexa',
+    type: 'Technology Partner',
+    industry: 'Retail',
+    annualRevenue: 6153881,
+    rating: 'Hot',
+    phone: '488514131',
+    fax: '415944890',
+    website: 'https://tempting-blowgun.info/',
+    tickerSymbol: 'EBOT',
+    ownerShip: 'Other',
+    employees: 557,
+    sicCode: 9104,
+    description: 'Audeo comis comptus adaugeo trado admoveo benevolentia copia. Magni vinculum ventosus possimus tempus titulus vaco carcer. Utilis celebrer commodo inventore termes terga.\n' +
+      'Sonitus verto comitatus tamquam esse casso circumvenio terra. Blanditiis canto odit alius adfero vestrum contra. Deorsum nemo crinis summopere demoror vorax.'
   },
   opportunity: {
-    opportunityName: 'Opportunity_Skiles, Trantow and Ruecker_414789',
-    closeDate: '27/07/2027',
+    opportunityName: 'Opportunity_Yundt - Kuhn_594008',
+    closeDate: '02/10/2027',
     stage: 'Qualification',
-    type: 'Existing Customer - Downgrade',
-    leadSource: 'Partner Referral',
-    amount: 5497774
+    type: 'New Customer',
+    leadSource: 'Purchased List',
+    amount: 9938090,
+    private: false,
+    probability: 7
   }
 }
 Creating Opportunity: $(OpportunityData.OpportunityName}
@@ -53,29 +55,34 @@ Item 5: Select a List View: Opportunities
 Item 6: Pin this list view.
 Item 7: New
 Clicking: New
-Filling field: opportunityName, Type: text, Value: Opportunity_Skiles, Trantow and Ruecker_414789
-Entered value: Opportunity_Skiles, Trantow and Ruecker_414789
+Filling field: opportunityName, Type: text, Value: Opportunity_Yundt - Kuhn_594008
+Entered value: Opportunity_Yundt - Kuhn_594008
 Successfully filled: opportunityName
-Filling field: type, Type: picklist, Value: Existing Customer - Downgrade
+Filling field: type, Type: picklist, Value: New Customer
 Clicked dropdown: getByRole('combobox', { name: 'Type' })
-Selected: Existing Customer - Downgrade
+Selected: New Customer
 Successfully filled: type
-Filling field: leadSource, Type: picklist, Value: Partner Referral
+Filling field: leadSource, Type: picklist, Value: Purchased List
 Clicked dropdown: getByRole('combobox', { name: 'Lead Source' })
-Selected: Partner Referral
+Selected: Purchased List
 Successfully filled: leadSource
-Filling field: amount, Type: Currency, Value: 5497774
-Entered value: 5497774
+Filling field: amount, Type: Currency, Value: 9938090
+Entered value: 9938090
 Successfully filled: amount
-Filling field: closeDate, Type: date, Value: 27/07/2027
-Entered value: 27/07/2027
+Filling field: closeDate, Type: date, Value: 02/10/2027
+Entered value: 02/10/2027
 Successfully filled: closeDate
 Filling field: stage, Type: picklist, Value: Qualification
 Clicked dropdown: getByRole('combobox', { name: 'Stage' })
 Selected: Qualification
 Successfully filled: stage
- Actual Toast Message: Opportunity "Opportunity_Skiles, Trantow and Ruecker_414789" was created.
- Toast verified: Opportunity "Opportunity_Skiles, Trantow and Ruecker_414789" was created.
+Filling field: private, Type: checkbox, Value: false
+Successfully filled: private
+Filling field: probability, Type: percent, Value: 7
+Entered value: 7
+Successfully filled: probability
+ Actual Toast Message: Opportunity "Opportunity_Yundt - Kuhn_594008" was created.
+ Toast verified: Opportunity "Opportunity_Yundt - Kuhn_594008" was created.
  Closing toast message...
  Close button clicked
  Toast closed successfully

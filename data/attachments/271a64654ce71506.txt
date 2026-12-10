@@ -1,6 +1,6 @@
-Updating Account record(s)...
-1 Account record(s) updated
-Updated Record 1: 001dL00002iqRWRQA2
+Deleting Account record(s)...
+1 Account record(s) deleted
+Deleted Record 1: 001dL00002iry3iQAA
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -9,9 +9,9 @@ JWT authentication successful!
 -----------------------------------
 Salesforce Data Export Successful
 Object: Account
-Total Records: 1
-Retrieved Records: 1
+Total Records: 0
+Retrieved Records: 0
 File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
 -----------------------------------
-Account update verified successfully
-Updated Account ID: Account_Boyle - Turner_111462 - 001dL00002iqRWRQA2 - 9999999999
+Account deletion verified successfully
+Deleted Account ID: 001dL00002iry3iQAA

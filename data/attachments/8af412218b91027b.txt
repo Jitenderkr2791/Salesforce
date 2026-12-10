@@ -1,0 +1,115 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Account Data Generated
+Generated Account Test Data: {
+  account: {
+    accountName: 'Account_Feest Group_470764',
+    accountNumber: 'Acc65941723',
+    accountSite: 'Lenexa',
+    type: 'Technology Partner',
+    industry: 'Retail',
+    annualRevenue: 6153881,
+    rating: 'Hot',
+    phone: '488514131',
+    fax: '415944890',
+    website: 'https://tempting-blowgun.info/',
+    tickerSymbol: 'EBOT',
+    ownerShip: 'Other',
+    employees: 557,
+    sicCode: 9104,
+    description: 'Audeo comis comptus adaugeo trado admoveo benevolentia copia. Magni vinculum ventosus possimus tempus titulus vaco carcer. Utilis celebrer commodo inventore termes terga.\n' +
+      'Sonitus verto comitatus tamquam esse casso circumvenio terra. Blanditiis canto odit alius adfero vestrum contra. Deorsum nemo crinis summopere demoror vorax.'
+  }
+}
+Creating Account: Account_Feest Group_470764
+Launched Application: Sales
+Navigated to Account List View
+
+ Searching Header Action: New
+ Total header items: 29
+Item 1: Accounts
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Accounts
+Item 6: Pin this list view.
+Item 7: New
+Clicking: New
+Filling field: accountName, Type: text, Value: Account_Feest Group_470764
+Entered value: Account_Feest Group_470764
+Successfully filled: accountName
+Filling field: accountNumber, Type: text, Value: Acc65941723
+Entered value: Acc65941723
+Successfully filled: accountNumber
+Filling field: accountSite, Type: text, Value: Lenexa
+Entered value: Lenexa
+Successfully filled: accountSite
+Filling field: type, Type: picklist, Value: Technology Partner
+Clicked dropdown: getByRole('combobox', { name: 'Type' })
+Selected: Technology Partner
+Successfully filled: type
+Filling field: industry, Type: picklist, Value: Retail
+Clicked dropdown: getByRole('combobox', { name: 'Industry' })
+Selected: Retail
+Successfully filled: industry
+Filling field: annualRevenue, Type: currency, Value: 6153881
+Entered value: 6153881
+Successfully filled: annualRevenue
+Filling field: rating, Type: picklist, Value: Hot
+Clicked dropdown: getByRole('combobox', { name: 'Rating' })
+Selected: Hot
+Successfully filled: rating
+Filling field: phone, Type: phone, Value: 488514131
+Entered value: 488514131
+Successfully filled: phone
+Filling field: fax, Type: phone, Value: 415944890
+Entered value: 415944890
+Successfully filled: fax
+Filling field: website, Type: url, Value: https://tempting-blowgun.info/
+Entered value: https://tempting-blowgun.info/
+Successfully filled: website
+Filling field: tickerSymbol, Type: text, Value: EBOT
+Entered value: EBOT
+Successfully filled: tickerSymbol
+Filling field: ownerShip, Type: picklist, Value: Other
+Clicked dropdown: getByRole('combobox', { name: 'Ownership' })
+Selected: Other
+Successfully filled: ownerShip
+Filling field: employees, Type: number, Value: 557
+Entered value: 557
+Successfully filled: employees
+Filling field: sicCode, Type: number, Value: 9104
+Entered value: 9104
+Successfully filled: sicCode
+Filling field: description, Type: Long Text Area, Value: Audeo comis comptus adaugeo trado admoveo benevolentia copia. Magni vinculum ventosus possimus tempus titulus vaco carcer. Utilis celebrer commodo inventore termes terga.
+Sonitus verto comitatus tamquam esse casso circumvenio terra. Blanditiis canto odit alius adfero vestrum contra. Deorsum nemo crinis summopere demoror vorax.
+Entered value: Audeo comis comptus adaugeo trado admoveo benevolentia copia. Magni vinculum ventosus possimus tempus titulus vaco carcer. Utilis celebrer commodo inventore termes terga.
+Sonitus verto comitatus tamquam esse casso circumvenio terra. Blanditiis canto odit alius adfero vestrum contra. Deorsum nemo crinis summopere demoror vorax.
+Successfully filled: description
+ Actual Toast Message: Account "Account_Feest Group_470764" was created.
+ Toast verified: Account "Account_Feest Group_470764" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------

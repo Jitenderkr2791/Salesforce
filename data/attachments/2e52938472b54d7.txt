@@ -1,0 +1,17 @@
+Deleting Opportunity record(s)...
+1 Opportunity record(s) deleted
+Deleted Record 1: 006dL00000VDja9QAD
+Fetching Salesforce Opportunity data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Opportunity
+Total Records: 0
+Retrieved Records: 0
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Opportunity.json
+-----------------------------------
+Opportunity deletion verified successfully
+Deleted Opportunity ID: 006dL00000VDja9QAD
