@@ -1,0 +1,93 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Opportunity Data Generated
+Generated Opportunity Test Data: {
+  account: {
+    accountName: 'Account_Cremin Inc_185962',
+    accountNumber: 'Acc96749019',
+    accountSite: 'Auburn',
+    type: 'Prospect',
+    industry: 'Manufacturing',
+    annualRevenue: 1087316,
+    rating: 'Warm',
+    phone: '418190853',
+    fax: '464480265',
+    website: 'https://small-hawk.name',
+    tickerSymbol: 'WXKZ',
+    ownerShip: 'Public',
+    employees: 1016,
+    sicCode: 8106,
+    description: 'Terebro vilis verbera. Creo confugo depopulo alii vesco crudelis tui veniam decens. Vere tamen ademptio.\n' +
+      'Cultura villa sollicito addo alveus calculus centum utique. Cibo verbum causa umquam soleo cunctatio chirographum. Degero vado coruscus.'
+  },
+  opportunity: {
+    opportunityName: 'Opportunity_Skiles, Trantow and Ruecker_414789',
+    closeDate: '27/07/2027',
+    stage: 'Qualification',
+    type: 'Existing Customer - Downgrade',
+    leadSource: 'Partner Referral',
+    amount: 5497774
+  }
+}
+Creating Opportunity: $(OpportunityData.OpportunityName}
+Launched Application: Sales
+Navigated to Opportunity List View
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Opportunities
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Opportunities
+Item 6: Pin this list view.
+Item 7: New
+Clicking: New
+Filling field: opportunityName, Type: text, Value: Opportunity_Skiles, Trantow and Ruecker_414789
+Entered value: Opportunity_Skiles, Trantow and Ruecker_414789
+Successfully filled: opportunityName
+Filling field: type, Type: picklist, Value: Existing Customer - Downgrade
+Clicked dropdown: getByRole('combobox', { name: 'Type' })
+Selected: Existing Customer - Downgrade
+Successfully filled: type
+Filling field: leadSource, Type: picklist, Value: Partner Referral
+Clicked dropdown: getByRole('combobox', { name: 'Lead Source' })
+Selected: Partner Referral
+Successfully filled: leadSource
+Filling field: amount, Type: Currency, Value: 5497774
+Entered value: 5497774
+Successfully filled: amount
+Filling field: closeDate, Type: date, Value: 27/07/2027
+Entered value: 27/07/2027
+Successfully filled: closeDate
+Filling field: stage, Type: picklist, Value: Qualification
+Clicked dropdown: getByRole('combobox', { name: 'Stage' })
+Selected: Qualification
+Successfully filled: stage
+ Actual Toast Message: Opportunity "Opportunity_Skiles, Trantow and Ruecker_414789" was created.
+ Toast verified: Opportunity "Opportunity_Skiles, Trantow and Ruecker_414789" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Opportunity data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Opportunity
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Opportunity.json
+-----------------------------------
