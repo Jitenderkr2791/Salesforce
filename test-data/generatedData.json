@@ -17,11 +17,13 @@
     "description": "Adeo traho cuppedia cupio summopere. Mollitia non derideo cado aiunt spoliatio debilito laudantium dedecor. Velut tandem accedo benevolentia supellex curso volaticus condico.\nAccommodo tondeo carmen aliquid collum accedo aeternus. Creptio fugit fuga apto iste adicio ventus. Varietas numquam ea tabesco."
   },
   "opportunity": {
-    "opportunityName": "Opportunity_Waters, Bins and Gibson_845583",
-    "closeDate": "06/03/2027",
-    "stage": "Prospecting",
-    "type": "Existing Customer - Downgrade",
-    "leadSource": "Phone Inquiry",
-    "amount": 1088690
+    "opportunityName": "Opportunity_Langosh - Runolfsdottir_281517",
+    "closeDate": "09/10/2027",
+    "stage": "Qualification",
+    "type": "Existing Customer - Replacement",
+    "leadSource": "Purchased List",
+    "amount": 2784032,
+    "private": false,
+    "probability": 39
   }
 }

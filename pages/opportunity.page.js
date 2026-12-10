@@ -47,31 +47,4 @@ export default class OpportunityPageMethods extends CommonMethods
       await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
       await this.closeToastMessage();
     }
-
-    async clickRelatedTab()
-    {
-        await this.waitAndClick(opportunityPageLocators.accountRelatableTab);
-    }
-
-    async clickRelatedTabNewOpportunityButton()
-    {
-        await this.waitAndClick(opportunityPageLocators.accountOpportunityNewTab);
-    }
-
-    
-    async createNewOpportunityViaAccountRelatedTab(testData)
-    {
-        await this.navigationTab('Accounts');
-        await this.waitAndType(opportunityPageLocators.searchAccountInput, String(testData.account.accountName));
-        await this.page.keyboard.press('Enter');
-        await this.waitAndClick(opportunityPageLocators.accountLink(testData.account.accountName));
-        await this.clickRelatedTab();
-        await this.clickRelatedTabNewOpportunityButton();
-        await this.enterOpportunityName(testData.opportunity.opportunityName);
-        await this.enterCloseDate(testData.opportunity.closeDate);
-        await this.selectStage(testData.opportunity.stage);
-        await this.clickSaveButton();
-        await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
-        await this.closeToastMessage();
-    }
 }

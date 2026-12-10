@@ -42,6 +42,8 @@ export function generateOpportunityData()                                       
                         type: faker.helpers.arrayElement(['Existing Customer - Upgrade','Existing Customer - Replacement','Existing Customer - Downgrade','New Customer']),
                         leadSource: faker.helpers.arrayElement(['Web','Phone Inquiry','Partner Referral','Purchased List','Other']),
                         amount: faker.number.int({min: 10000,max: 9999999}),
+                        private : faker.datatype.boolean(),
+                        probability : faker.number.int({min:1, max:100}),
                      }
     };
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));

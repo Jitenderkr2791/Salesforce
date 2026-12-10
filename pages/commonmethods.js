@@ -67,12 +67,28 @@ class CommonMethods extends BasePage
     }
 
     async convertDateToDDMMYYYY(date) {
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) 
+            {  return date;  }
+    
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date))       // Convert YYYY-MM-DD to DD/MM/YYYY
+            {
+                const [year, month, day] = date.split('-');
+                return `${day}/${month}/${year}`;
+            }
+        throw new Error(`Invalid date format: ${date}`);
+    }
 
-        if (!date) {
-            throw new Error('Date is required');
-        }
-        const [year, month, day] = date.split('-');
-        return `${day}/${month}/${year}`;
+    convertDateToSalesforceFormat(date) {
+        
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date)) 
+            {   return date;    }
+
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(date))     // Convert DD/MM/YYYY to YYYY-MM-DD
+            {   
+            const [day, month, year] = date.split('/');
+            return `${year}-${month}-${day}`;
+            }
+        throw new Error(`Invalid date format: ${date}`);
     }
 
 
@@ -223,6 +239,7 @@ class CommonMethods extends BasePage
 
                                  // Numeric fields
                                 case 'number':
+                                case 'percent':
                                 case 'currency':
                                       await this.waitAndFill(locator, String(value));
                                       break;
@@ -248,6 +265,5 @@ class CommonMethods extends BasePage
             console.log(`Successfully filled: ${fieldName}`);
             }
     }
-
 }
 export default CommonMethods;

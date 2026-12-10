@@ -28,6 +28,18 @@ const  opportunityPageLocators = (page)=>({
         stage : {
                 locator: page.getByRole('combobox', { name: 'Stage' }),
                 type : 'picklist'
-        }
+        },
+
+        private : {
+                locator: page.locator('input[name="IsPrivate"]'),
+                type:'checkbox'
+        },
+
+        probability : {
+                locator: page.locator('input[name="Probability"]'),
+                type:'percent'
+        },
+
+
 });
 export default opportunityPageLocators; 
