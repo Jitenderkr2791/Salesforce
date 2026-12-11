@@ -15,5 +15,15 @@
     "employees": 8301,
     "sicCode": 3455,
     "description": "Valens vita contego casso dignissimos delectatio termes voluptas voluptatibus abeo. Creator aestas acer aperio. Avaritia vulariter demulceo cibus adnuo tepidus tutis animadverto.\nEveniet decretum casus tabernus accusamus cum. Deorsum cultura argumentum. Cohaero aeneus solium turpis teneo atqui."
+  },
+  "opportunity": {
+    "opportunityName": "Opportunity_Reilly, Feest and Stracke_602509",
+    "closeDate": "27/07/2027",
+    "stage": "Needs Analysis",
+    "type": "New Customer",
+    "leadSource": "Other",
+    "amount": 9352289,
+    "private": false,
+    "probability": 28
   }
 }

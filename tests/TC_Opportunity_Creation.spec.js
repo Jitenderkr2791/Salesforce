@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import OpportunityPageMethods from '../pages/opportunity.page.js';
 import { generateOpportunityData} from '../test-data/testDataGenerator.js';
-import { loginToSalesforce } from '../utils/salesforceLogin.js';
+import { loginToSalesforce } from '../utils/jwtAuth.js';
 import { fetchSalesforceData, createSalesforceRecord, deleteSalesforceRecord,updateSalesforceRecord } from '../utils/salesforceHelper.js';
 import CommonMethods from '../pages/commonmethods.js';
 import { faker } from '@faker-js/faker';
