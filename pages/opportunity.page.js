@@ -18,16 +18,11 @@ export default class OpportunityPageMethods extends CommonMethods
         await this.fillForm(locators,opportunityData);
     } 
 
-    async enterCloseDate(closeDate)
+    async addAccount(accountname)
     {
-      await this.waitAndType(opportunityPageLocators.closeDateInput, String(closeDate));
+      await this.enterAndSelectFromValueDropDown()
     }
-
-    async selectStage(stage)
-    {
-      await this.selectValueFromDropdown(opportunityPageLocators.stageDropdown, opportunityPageLocators.stageOption, String(stage));
-    }
-
+   
     async clickSaveButton()
       {
         await this.clickStandardButton('Opportunity', 'SaveEdit');
@@ -43,6 +38,7 @@ export default class OpportunityPageMethods extends CommonMethods
       await this.navigateToOpportunityObject();
       await this.HeaderActions('New');
       await this.createOpportunity(opportunityData);
+     
       await this.clickSaveButton();
       await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
       await this.closeToastMessage();

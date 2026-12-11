@@ -4,8 +4,8 @@
   "description": "salesforce automation framework using playwright",
   "main": "index.js",
   "scripts": {
-    "test account": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --headed",
-    "test opportunity":"npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
+    "test account": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome",
+    "test opportunity":"npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headless",
     "test opportunity:debug": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed --debug",
     "test Opp": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
     "test": "playwright test",

@@ -5,26 +5,68 @@ import readline from 'readline';
 
 class CommonMethods extends BasePage
 {
+    constructor(page) {
+    super(page);
+    this.page = page;
+    this.commonLocators = commonLocators(page);
+    this.salesforceNavigationItems = this.commonLocators.salesforceNavigationItems.locator;
+    }
+
+    async launchApplication(applicationName) 
+         {   const currentApplication = this.page.locator("//span[contains(@class,'slds-truncate') and @title]");
+             const currentAppName = await currentApplication.first().getAttribute('title');
+        
+            if (currentAppName === applicationName) {
+                console.log(`Already in ${applicationName} application. Skipping launch.`);
+                return;
+             }
+            await this.waitAndClick("//div[@role='navigation']");
+            await this.waitAndClick("//button[@aria-label='View All Applications']");
+            const applications = this.page.locator("//one-app-launcher-app-tile");
+            await expect(applications.first()).toBeVisible();
+            const application = applications.filter({ has: this.page.getByText(applicationName, {exact: true}) });
+            await expect(application).toHaveCount(1);
+            await application.click();
+            console.log(`Launched Application: ${applicationName}`);
+        }
+
+   async selectNavigationItem(objectName) 
+   {    const items = this.salesforceNavigationItems;
+        await items.first().waitFor({ state: 'visible' });
+        const targetItem = items.filter({hasText: objectName.trim()}).filter({has: this.page.locator(`[data-id]`)}).first();
+        const count = await items.count();
+        for (let i = 0; i < count; i++) {
+                const item = items.nth(i);
+                const text = (await item.innerText()).trim().split('\n')[0];
+                console.log(text);
+                if (text.toLowerCase() === objectName.trim().toLowerCase()) {
+                    await item.click();
+                    console.log(`Successfully navigated to: ${text}`);
+                    return text;
+                }
+            }
+            throw new Error(`"${objectName}" not found in Salesforce navigation.`);
+    }
+   
     async verifyToastMessage(entityName, recordName)
      {
-            const toastLocator = await this.page.locator(commonLocators.toastMessage);
+            const toastLocator = this.commonLocators.toastMessage.locator;
             await toastLocator.waitFor({ state: 'visible' });
             const actualMessage = await toastLocator.textContent();
-            const trimmedMessage = actualMessage.trim();
-            console.log(" Actual Toast Message:", trimmedMessage);
+            console.log(" Actual Toast Message:", actualMessage);
             const regex = new RegExp(`${entityName}\\s+"${recordName}"\\s+was created\\.?`);
-                if (!regex.test(trimmedMessage))
+                if (!regex.test(actualMessage))
                 {
                     throw new Error(` Toast message mismatch! Expected pattern: ${entityName} "${recordName}" was created  Actual: ${trimmedMessage}`);
                 }
-                console.log(" Toast verified:", trimmedMessage);
+                console.log(" Toast verified:", actualMessage);
     }
     
     async closeToastMessage()
         {
             console.log(" Closing toast message...");
-            const toast = this.page.locator(commonLocators.toastMessage);
-            const closeBtn = this.page.locator(commonLocators.toastCloseButton);
+            const toast = this.commonLocators.toastMessage.locator;
+            const closeBtn = this.commonLocators.toastCloseButton.locator;
             if (await closeBtn.isVisible())
             {
                 await closeBtn.click();
@@ -43,11 +85,9 @@ class CommonMethods extends BasePage
         {
             const page = this.page;
             console.log(`\n ===== Browser Details (${mode}) =====`);
-            // Playwright viewport
-            const viewport = page.viewportSize();
+            const viewport = page.viewportSize();                     // Playwright viewport
             console.log('🖥️ Playwright Viewport:', viewport || 'null (uses window size)');
-            //Browser window + zoom
-            const browserDetails = await page.evaluate(() => 
+            const browserDetails = await page.evaluate(() =>         //Browser window + zoom
             {
                 return {
                     innerWidth: window.innerWidth,
@@ -66,11 +106,10 @@ class CommonMethods extends BasePage
         await this.page.evaluate((zoom) => { document.body.style.zoom = zoom + '%'; }, zoomPercent);
     }
 
-    async convertDateToDDMMYYYY(date) {
-        if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) 
+    async convertDateToDDMMYYYY(date)
+     {    if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) 
             {  return date;  }
-    
-        if (/^\d{4}-\d{2}-\d{2}$/.test(date))       // Convert YYYY-MM-DD to DD/MM/YYYY
+          if (/^\d{4}-\d{2}-\d{2}$/.test(date))       // Convert YYYY-MM-DD to DD/MM/YYYY
             {
                 const [year, month, day] = date.split('-');
                 return `${day}/${month}/${year}`;
@@ -78,11 +117,10 @@ class CommonMethods extends BasePage
         throw new Error(`Invalid date format: ${date}`);
     }
 
-    convertDateToSalesforceFormat(date) {
-        
+    convertDateToSalesforceFormat(date) 
+    {
         if (/^\d{4}-\d{2}-\d{2}$/.test(date)) 
             {   return date;    }
-
         if (/^\d{2}\/\d{2}\/\d{4}$/.test(date))     // Convert DD/MM/YYYY to YYYY-MM-DD
             {   
             const [day, month, year] = date.split('/');
@@ -93,7 +131,6 @@ class CommonMethods extends BasePage
 
 
     async navigateToObject(objectName) {
-
         const objectFilters = { Account: 'AllAccounts', Opportunity: 'AllOpportunities', Contact: 'AllContacts', Resource__c: 'All' };
         const filterName = objectFilters[objectName];
         if (!filterName) {
@@ -171,18 +208,12 @@ class CommonMethods extends BasePage
         await input.click();
         console.log(`Clicked dropdown: ${inputSelector}`);
         // Options render in a listbox; use the visible one (only one is open at a time)
-        const option = this.page
-            .locator('lightning-base-combobox-item:visible, [role="listbox"]:visible [role="option"]')
-            .filter({ has: this.page.locator(`[title="${value}"]`) })
-            .first();
+        const option = this.page.locator('lightning-base-combobox-item:visible, [role="listbox"]:visible [role="option"]')
+            .filter({ has: this.page.locator(`[title="${value}"]`) }).first();
 
         // Fallback: match by exact visible text if no title attribute exists
-        const optionByText = this.page
-            .getByRole('option', { name: value, exact: true })
-            .first();
-
+        const optionByText = this.page.getByRole('option', { name: value, exact: true }).first();
         const target = (await option.count()) > 0 ? option : optionByText;
-
         await target.waitFor({ state: 'visible', timeout: 15000 });
         await target.scrollIntoViewIfNeeded();
         await target.click();

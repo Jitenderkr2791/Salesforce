@@ -5,7 +5,7 @@ export default class AccountPageMethods extends CommonMethods
 {  
     async navigateToAccountObject()
     {
-        await this.navigateToObject('Account');
+        await this.selectNavigationItem('Accounts');
     }
 
     async createAccountForm(accountData) {
@@ -33,5 +33,4 @@ export default class AccountPageMethods extends CommonMethods
         await this.verifyToastMessage("Account", accountData.accountName);
         await this.closeToastMessage();
     }   
-
 }
