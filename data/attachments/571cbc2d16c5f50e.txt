@@ -1,0 +1,21 @@
+Creating Account record(s)...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+1 Account record(s) created
+Created Record 1: 001dL00002iypA9QAI
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------
+Account creation and SOQL verification successful
+Created Account ID: Account_Macejkovic - Hirthe_478957 - 001dL00002iypA9QAI - 490381211 - Construction

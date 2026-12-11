@@ -1,0 +1,100 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Opportunity Data Generated
+Generated Opportunity Test Data: {
+  account: {
+    accountName: 'Account_Auer - Runte_667619',
+    accountNumber: 'Acc78743803',
+    accountSite: 'North Myrtlemouth',
+    type: 'Prospect',
+    industry: 'Retail',
+    annualRevenue: 6828353,
+    rating: 'Hot',
+    phone: '458436213',
+    fax: '459611197',
+    website: 'https://waterlogged-bowling.info',
+    tickerSymbol: 'UTVU',
+    ownerShip: 'Private',
+    employees: 9,
+    sicCode: 5518,
+    description: 'Impedit demergo tot caecus distinctio sollicito accusator provident claudeo eaque. Thalassinus censura ratione cognatus denique. Succurro appello sublime reiciendis ipsum congregatio arcus defungo vulnus.\n' +
+      'Adulescens velum esse cursus sollers cumque bos absorbeo. Sol certus volubilis tergeo centum aeger. Tabesco trado contigo vindico facilis apostolus.'
+  },
+  opportunity: {
+    opportunityName: 'Opportunity_Deckow, DuBuque and Upton_128219',
+    closeDate: '03/04/2027',
+    stage: 'Qualification',
+    type: 'Existing Customer - Upgrade',
+    leadSource: 'Other',
+    amount: 9149119,
+    private: false,
+    probability: 43
+  }
+}
+Creating Opportunity: $(OpportunityData.OpportunityName}
+Already in Sales application. Skipping launch.
+Navigated to Opportunity List View
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Opportunities
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Opportunities
+Item 6: Pin this list view.
+Item 7: New
+Clicking: New
+Filling field: opportunityName, Type: text, Value: Opportunity_Deckow, DuBuque and Upton_128219
+Entered value: Opportunity_Deckow, DuBuque and Upton_128219
+Successfully filled: opportunityName
+Filling field: type, Type: picklist, Value: Existing Customer - Upgrade
+Clicked dropdown: getByRole('combobox', { name: 'Type' })
+Selected: Existing Customer - Upgrade
+Successfully filled: type
+Filling field: leadSource, Type: picklist, Value: Other
+Clicked dropdown: getByRole('combobox', { name: 'Lead Source' })
+Selected: Other
+Successfully filled: leadSource
+Filling field: amount, Type: Currency, Value: 9149119
+Entered value: 9149119
+Successfully filled: amount
+Filling field: closeDate, Type: date, Value: 03/04/2027
+Entered value: 03/04/2027
+Successfully filled: closeDate
+Filling field: stage, Type: picklist, Value: Qualification
+Clicked dropdown: getByRole('combobox', { name: 'Stage' })
+Selected: Qualification
+Successfully filled: stage
+Filling field: private, Type: checkbox, Value: false
+Successfully filled: private
+Filling field: probability, Type: percent, Value: 43
+Entered value: 43
+Successfully filled: probability
+ Actual Toast Message: Opportunity "Opportunity_Deckow, DuBuque and Upton_128219" was created.
+ Toast verified: Opportunity "Opportunity_Deckow, DuBuque and Upton_128219" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Opportunity data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Opportunity
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Opportunity.json
+-----------------------------------

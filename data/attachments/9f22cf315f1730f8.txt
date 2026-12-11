@@ -1,0 +1,135 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Account Data Generated
+Generated Account Test Data: {
+  account: {
+    accountName: 'Account_Auer - Runte_667619',
+    accountNumber: 'Acc78743803',
+    accountSite: 'North Myrtlemouth',
+    type: 'Prospect',
+    industry: 'Retail',
+    annualRevenue: 6828353,
+    rating: 'Hot',
+    phone: '458436213',
+    fax: '459611197',
+    website: 'https://waterlogged-bowling.info',
+    tickerSymbol: 'UTVU',
+    ownerShip: 'Private',
+    employees: 9,
+    sicCode: 5518,
+    description: 'Impedit demergo tot caecus distinctio sollicito accusator provident claudeo eaque. Thalassinus censura ratione cognatus denique. Succurro appello sublime reiciendis ipsum congregatio arcus defungo vulnus.\n' +
+      'Adulescens velum esse cursus sollers cumque bos absorbeo. Sol certus volubilis tergeo centum aeger. Tabesco trado contigo vindico facilis apostolus.'
+  }
+}
+Creating Account: Account_Auer - Runte_667619
+Already in Sales application. Skipping launch.
+Home
+Opportunities
+Leads
+Tasks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accounts
+Successfully navigated to: Accounts
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Accounts
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Accounts
+Item 6: This list is pinned.
+Item 7: New
+Clicking: New
+Filling field: accountName, Type: text, Value: Account_Auer - Runte_667619
+Entered value: Account_Auer - Runte_667619
+Successfully filled: accountName
+Filling field: accountNumber, Type: text, Value: Acc78743803
+Entered value: Acc78743803
+Successfully filled: accountNumber
+Filling field: accountSite, Type: text, Value: North Myrtlemouth
+Entered value: North Myrtlemouth
+Successfully filled: accountSite
+Filling field: type, Type: picklist, Value: Prospect
+Clicked dropdown: getByRole('combobox', { name: 'Type' })
+Selected: Prospect
+Successfully filled: type
+Filling field: industry, Type: picklist, Value: Retail
+Clicked dropdown: getByRole('combobox', { name: 'Industry' })
+Selected: Retail
+Successfully filled: industry
+Filling field: annualRevenue, Type: currency, Value: 6828353
+Entered value: 6828353
+Successfully filled: annualRevenue
+Filling field: rating, Type: picklist, Value: Hot
+Clicked dropdown: getByRole('combobox', { name: 'Rating' })
+Selected: Hot
+Successfully filled: rating
+Filling field: phone, Type: phone, Value: 458436213
+Entered value: 458436213
+Successfully filled: phone
+Filling field: fax, Type: phone, Value: 459611197
+Entered value: 459611197
+Successfully filled: fax
+Filling field: website, Type: url, Value: https://waterlogged-bowling.info
+Entered value: https://waterlogged-bowling.info
+Successfully filled: website
+Filling field: tickerSymbol, Type: text, Value: UTVU
+Entered value: UTVU
+Successfully filled: tickerSymbol
+Filling field: ownerShip, Type: picklist, Value: Private
+Clicked dropdown: getByRole('combobox', { name: 'Ownership' })
+Selected: Private
+Successfully filled: ownerShip
+Filling field: employees, Type: number, Value: 9
+Entered value: 9
+Successfully filled: employees
+Filling field: sicCode, Type: number, Value: 5518
+Entered value: 5518
+Successfully filled: sicCode
+Filling field: description, Type: Long Text Area, Value: Impedit demergo tot caecus distinctio sollicito accusator provident claudeo eaque. Thalassinus censura ratione cognatus denique. Succurro appello sublime reiciendis ipsum congregatio arcus defungo vulnus.
+Adulescens velum esse cursus sollers cumque bos absorbeo. Sol certus volubilis tergeo centum aeger. Tabesco trado contigo vindico facilis apostolus.
+Entered value: Impedit demergo tot caecus distinctio sollicito accusator provident claudeo eaque. Thalassinus censura ratione cognatus denique. Succurro appello sublime reiciendis ipsum congregatio arcus defungo vulnus.
+Adulescens velum esse cursus sollers cumque bos absorbeo. Sol certus volubilis tergeo centum aeger. Tabesco trado contigo vindico facilis apostolus.
+Successfully filled: description
+ Actual Toast Message: Account "Account_Auer - Runte_667619" was created.
+ Toast verified: Account "Account_Auer - Runte_667619" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------
