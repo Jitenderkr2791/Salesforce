@@ -1,6 +1,10 @@
-Updating Account record(s)...
-1 Account record(s) updated
-Updated Record 1: 001dL00002iypA9QAI
+Creating Account record(s)...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+1 Account record(s) created
+Created Record 1: 001dL00002kl8rSQAQ
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -13,5 +17,5 @@ Total Records: 1
 Retrieved Records: 1
 File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
 -----------------------------------
-Account update verified successfully
-Updated Account ID: Account_Macejkovic - Hirthe_478957 - 001dL00002iypA9QAI - 9999999999
+Account creation and SOQL verification successful
+Created Account ID: Account_Shanahan Inc_304763 - 001dL00002kl8rSQAQ - 464855194 - Banking

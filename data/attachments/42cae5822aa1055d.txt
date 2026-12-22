@@ -1,0 +1,63 @@
+Account Data Generated
+Already in Sales application. Skipping launch.
+Home
+Opportunities
+Leads
+Tasks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accounts
+Successfully navigated to: Accounts
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Accounts
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Accounts
+Item 6: This list is pinned.
+Item 7: New
+Clicking: New
+Entered value: Account_1ARPSPS1
+Entered value: Acc72648351
+Entered value: New Chandlerville
+Entered value: 7857776
+Entered value: 480213523
+Entered value: 473297387
+Entered value: https://noted-mixture.net
+Entered value: PYEE
+Entered value: 9156
+Entered value: 1992
+Entered value: Vesper tribuo provident callide attero coepi abutor. Varius acidus voluntarius vetus comparo attollo pel patria tenuis. Angelus derelinquo comburo accusamus earum cultellus tero bene suasoria.
+Demens accommodo conservo blandior virtus congregatio. Incidunt amicitia caelestis pecus textus conatus abscido tui crur. Cunctatio taedium cibus adnuo.
+ Actual Toast Message: Account "Account_1ARPSPS1" was created.
+ Toast verified: Account "Account_1ARPSPS1" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------
