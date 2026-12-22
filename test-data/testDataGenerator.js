@@ -7,7 +7,7 @@ export function generateAccountData()                                           
 {
     const data = 
     {     
-        account: {  accountName: `Account_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`, 
+        account: {  accountName: `Account_${faker.string.alphanumeric(8).toUpperCase()}`, 
                     accountNumber :`Acc${faker.string.numeric(8)}`,
                     accountSite : faker.location.city(),
                     type : faker.helpers.arrayElement(['Prospect','Customer - Direct','Customer - Channel','Channel Partner / Reseller','Installation Partner','Technology Partner','Other']),

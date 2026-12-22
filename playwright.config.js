@@ -67,8 +67,8 @@ console.log( `Executing Projects: ${projects.map(p => p.name).join(', ')}`);
 
 export default defineConfig({
     testDir: './tests',
-    timeout: 120000,
-    expect: {
+    timeout: 120000,    //Test timeout
+    expect: {           //assertion/expect timout
         timeout: 30000
     },
 

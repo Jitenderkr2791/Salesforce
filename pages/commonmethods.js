@@ -1,13 +1,11 @@
 import { expect } from '@playwright/test';
 import commonLocators from '../pageobjects/commonLocators.js';
 import BasePage from './base.page.js';
-import readline from 'readline';
 
 class CommonMethods extends BasePage
 {
     constructor(page) {
     super(page);
-    this.page = page;
     this.commonLocators = commonLocators(page);
     this.salesforceNavigationItems = this.commonLocators.salesforceNavigationItems.locator;
     }
@@ -244,57 +242,5 @@ class CommonMethods extends BasePage
         await this.HeaderActions('New');
     }
 
-
-   async fillForm(fieldDefinitions, testData) 
-   {
-    for (const [fieldName, config] of Object.entries(fieldDefinitions)) {
-        const { locator, type } = config;
-        const value = testData[fieldName];
-
-        if (value === undefined || value === null) {
-            console.log(`Skipping field: ${fieldName} (No test data)`);
-            continue;
-        }
-
-        console.log(`Filling field: ${fieldName}, Type: ${type}, Value: ${value}`);
-        switch (type.toLowerCase()) { 
-                                case 'text':
-                                case 'email':
-                                case 'phone':
-                                case 'url':
-                                case 'date':
-                                case 'textarea':
-                                case 'long text area':
-                                      await this.waitAndFill(locator, String(value));
-                                      break;
-
-                                 // Numeric fields
-                                case 'number':
-                                case 'percent':
-                                case 'currency':
-                                      await this.waitAndFill(locator, String(value));
-                                      break;
-
-                                //picklist fields    
-                                case 'picklist':
-                                    await this.picklist(locator, String(value));
-                                    break;
-
-                                // Checkbox fields
-                                case 'checkbox':
-                                    await locator.waitFor({ state: 'visible' });
-                                    await locator.setChecked(Boolean(value));
-                                    break;
-                                
-                                case 'date':
-                                    await this.waitAndFill(locator, String(value));
-                                    break;
-
-                                default:
-                                    throw new Error(`Unsupported field type: ${type} for ${fieldName}`);
-                            }
-            console.log(`Successfully filled: ${fieldName}`);
-            }
-    }
 }
 export default CommonMethods;

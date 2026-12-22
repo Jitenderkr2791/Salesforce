@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AccountPageMethods from '../pages/account.page.js';
-import { generateAccountData} from '../test-data/testDataGenerator.js';
+import { generateAccountData, getTestData} from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/jwtAuth.js';
 import { fetchSalesforceData } from '../utils/salesforceHelper.js';
 import { createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
@@ -21,6 +21,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         page = await context.newPage(); 
         token = await loginToSalesforce(page);
         account = new AccountPageMethods(page);
+      
       });
 
      // Close browser context after execution
@@ -30,20 +31,20 @@ test.describe.serial('Salesforce Account Tests', () => {
                  }
           });
       
-    test('Step 1 - create new account via Standard Process', async () => 
+    test('Step 1 - create new account', async () => 
         { 
-           
-            testData =  generateAccountData(); 
-            console.log('Generated Account Test Data:', testData);
+            generateAccountData();  
+            await account.fillAccountDetails();           // Create Account via UI
             
-            // Create Account
-             await account.createNewAccount(testData);
-            const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${testData.account.accountName}' `);
+            // Verify Account via Salesforce API
+            const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${account.accountData.accountName}' `);
+
+             // Assertions
             expect(result.retrievedRecords).toBeGreaterThan(0);
-            expect(result.records[0].Name).toBe(testData.account.accountName);
+            expect(result.records[0].Name).toBe(account.accountData.accountName);
             expect(result.records[0].Id).toBeTruthy();
             expect(result.objectName).toBe('Account');
-
+            createdAccountId = result.records[0].Id;
          });
 
     test('Step 2 - Create Account', async () => {
@@ -86,4 +87,41 @@ test.describe.serial('Salesforce Account Tests', () => {
         console.log('Deleted Account ID:', createdAccountId);
     });
 
+
+    test('Step 5 - create new account via Standard Process', async () => 
+        { 
+            generateAccountData();  
+            await account.launchApplication('Sales');
+            await account.navigateToAccountObject();
+            await account.clickNewButton();
+            await account.enterAccountName();
+            await account.enterAccountNumber();
+            await account.enterAccountSite();
+            await account.selectAccountType();
+            await account.selectIndustry();
+            await account.enterAnnualRevenue();
+            await account.selectRating();
+            await account.enterPhone();
+            await account.enterFax();
+            await account.enterWebsite();
+            await account.enterTickerSymbol();
+            await account.selectOwnership();
+            await account.enterEmployees();
+            await account.enterSicCode();
+            await account.enterDescription();         // Create Account via UI
+            await account.clickSaveButton();
+            await account.verifyToastMessage('Account', account.accountData.accountName);
+            await account.closeToastMessage();
+
+            // Verify Account via Salesforce API
+            const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${account.accountData.accountName}' `);
+
+             // Assertions
+            expect(result.retrievedRecords).toBeGreaterThan(0);
+            expect(result.records[0].Name).toBe(account.accountData.accountName);
+            expect(result.records[0].Id).toBeTruthy();
+            expect(result.objectName).toBe('Account');
+            createdAccountId = result.records[0].Id;
+         });
+         
 });

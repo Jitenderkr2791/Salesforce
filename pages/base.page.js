@@ -7,43 +7,17 @@ class BasePage
       this.page = page;
     }
 
-     
-
-    /** ---------- Navigation ---------- **/
-    async open(url) {
-        await this.page.goto(url, { waitUntil: 'domcontentloaded' });
-    }
-
-    async getTitle() {
-        return this.page.title();
-    }
-
-    async getUrl() {
-        return this.page.url();
-    }
-
-    async pause() {
-        await this.page.pause();
-    }
-
-    async waitForPageLoad() {
-        await this.page.waitForLoadState('domcontentloaded');
-    }
-
-    async wait(milliseconds = 3000) {
-        await this.page.waitForTimeout(milliseconds);
-    }
-
-     async waitForPageStable() {
-        await this.page.waitForLoadState('domcontentloaded');
-        const spinner = this.page.locator('.slds-spinner');
-        if (await spinner.count() > 0) {
-            await spinner.first().waitFor({ state: 'hidden', timeout: 10000 });
-        }
-        await this.page.waitForTimeout(300);
-    }
 
     /** ---------- Clicks & Typing ---------- **/
+
+
+     async selectPicklist(locator, value) {
+        await locator.click();
+        await this.page.getByRole('option', {
+            name: String(value),
+            exact: true
+        }).click();
+     }
 
      async waitAndClick(selector) 
         {
@@ -54,23 +28,13 @@ class BasePage
         await element.click();
         }
 
-    async waitAndHardClick(selector) {
-        const element = await this.page.$(selector);
-        if (element) {
-            await element.click();
-        } else {
-            throw new Error(`Element not found: ${selector}`);
-        }
-    }
-
     async waitAndFill(selector, text) 
     {
-        await this.waitForPageStable();
         const element = typeof selector === 'string'? this.page.locator(selector): selector;
         await element.waitFor({ state: 'visible', timeout: 30000 });
         await element.scrollIntoViewIfNeeded();
         await element.click();
-        await element.fill(text);
+        await element.fill(String(text));
         console.log(`Entered value: ${text}`);
     }
 
@@ -78,6 +42,8 @@ class BasePage
     {
         await this.waitAndFill(selector, text);
     }
+
+    
 
     async keyPress(selector, key) 
     {

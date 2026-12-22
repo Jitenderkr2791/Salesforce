@@ -1,84 +1,37 @@
-const  accountPageLocators = (page)=>({ 
-    accountName: {
-        locator: page.getByRole('textbox', { name: 'Name' }),
-        type: 'text'
-      },
+const accountPageLocators = (page) => ({
 
-    accountNumber: {
-        locator: page.locator('input[name="AccountNumber"]'),
-        type: 'text'
-      },
+    accountName: page.getByRole('textbox', { name: 'Name' }),
 
-    accountSite: {
-        locator: page.locator('input[name="Site"]'),
-        type: 'text'
-      },
+    accountNumber: page.locator('input[name="AccountNumber"]'),
 
-    type: {
-        locator: page.getByRole('combobox', { name: 'Type' }),
-        type: 'picklist'
-    },
+    accountSite: page.locator('input[name="Site"]'),
 
-    industry: {
-        locator: page.getByRole('combobox', { name: 'Industry' }),
-        type: 'picklist'
-    },
+    type: page.getByRole('combobox', { name: 'Type' }),
 
-    annualRevenue: {
-        locator: page.locator('input[name="AnnualRevenue"]'),
-        type: 'currency'
-    },
+    industry: page.getByRole('combobox', { name: 'Industry' }),
 
-    rating: {
-        locator: page.getByRole('combobox', { name: 'Rating' }),
-        type: 'picklist'
-    },
+    annualRevenue: page.locator('input[name="AnnualRevenue"]'),
 
-    phone: {
-        locator: page.locator('input[name="Phone"]'),
-        type: 'phone'
-    },
-    
-    fax: {
-         locator: page.locator('input[name="Fax"]'),
-        type: 'phone'
-    },
+    rating: page.getByRole('combobox', { name: 'Rating' }),
 
-    website: {
-        locator: page.locator('input[name="Website"]'),
-        type: 'url'
-    },
+    phone: page.locator('input[name="Phone"]'),
 
-    tickerSymbol: {
-        locator: page.locator('input[name="TickerSymbol"]'),
-        type: 'text'
-    },
+    fax: page.locator('input[name="Fax"]'),
 
-    ownerShip : {
-        locator: page.getByRole('combobox', { name: 'Ownership' }),
-        type: 'picklist'
-    },
+    website: page.locator('input[name="Website"]'),
 
-    employees : {
-        locator: page.locator('input[name="NumberOfEmployees"]'),
-        type: 'number'
-    },
+    tickerSymbol: page.locator('input[name="TickerSymbol"]'),
 
-    sicCode : {
-        locator: page.locator('input[name="Sic"]'),
-        type: 'number'
-    },
+    ownerShip: page.getByRole('combobox', { name: 'Ownership' }),
 
-    description: {
-        locator: page.locator('textarea.slds-textarea[maxlength="32000"]'),
-        type: 'Long Text Area'
-    }
+    employees: page.locator('input[name="NumberOfEmployees"]'),
 
-    /*
-    active: {
-        locator: page.getByRole('checkbox', { name: 'Active' }),
-        type: 'checkbox'
-    },*/
+    sicCode: page.locator('input[name="Sic"]'),
 
-    });
+    description: page.locator('textarea.slds-textarea[maxlength="32000"]')
+
+    // active: page.getByRole('checkbox', { name: 'Active' })
+
+});
+
 export default accountPageLocators;
