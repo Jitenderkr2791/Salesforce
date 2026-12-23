@@ -36,7 +36,7 @@ export function generateOpportunityData()                                       
     {
         ...existingData,
         opportunity: {
-                        opportunityName: `Opportunity_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`,
+                        opportunityName: `Opportunity_${faker.string.alphanumeric(8).toUpperCase()}`,
                         closeDate: faker.date.future().toLocaleDateString('en-GB'),
                         stage: faker.helpers.arrayElement(['Prospecting','Qualification','Needs Analysis']),
                         type: faker.helpers.arrayElement(['Existing Customer - Upgrade','Existing Customer - Replacement','Existing Customer - Downgrade','New Customer']),

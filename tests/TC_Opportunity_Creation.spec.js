@@ -88,7 +88,7 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
             generateOpportunityData();
             await opportunity.launchApplication('Sales');
             await opportunity.navigateToOpportunityObject();
-            await opportunity.HeaderActions('New');
+            await opportunity.clickNewButton();
             await opportunity.enterOpportunityName();
             await opportunity.enterCloseDate();
             await opportunity.selectStage();
