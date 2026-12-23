@@ -1,19 +1,29 @@
 {
   "account": {
-    "accountName": "Account_SU2NRQLQ",
-    "accountNumber": "Acc63659424",
-    "accountSite": "Lake Unique",
-    "type": "Other",
-    "industry": "Banking",
-    "annualRevenue": 9267440,
+    "accountName": "Account_UNUYJEPF",
+    "accountNumber": "Acc93603087",
+    "accountSite": "West Aiden",
+    "type": "Customer - Direct",
+    "industry": "Technology",
+    "annualRevenue": 8246876,
     "rating": "Cold",
-    "phone": "495761606",
-    "fax": "467137474",
-    "website": "https://lonely-meander.name/",
-    "tickerSymbol": "HEJS",
-    "ownerShip": "Other",
-    "employees": 9429,
-    "sicCode": 7882,
-    "description": "Patior color temperantia deripio architecto tenus totus comprehendo depopulo. Via deleniti adicio terebro. Timidus subito adduco angelus aestas concedo.\nSed vitae amet delectus decerno bos quis totam rerum audacia. Auctor appositus atque utpote tener cur perferendis talus porro. In arguo asper pecus adfero aegrotatio suffragium."
+    "phone": "456822342",
+    "fax": "473722918",
+    "website": "https://diligent-yak.name",
+    "tickerSymbol": "LSVP",
+    "ownerShip": "Public",
+    "employees": 8907,
+    "sicCode": 4725,
+    "description": "Tamdiu utroque currus. Carcer verbera cultura curso subvenio. Vulgivagus demulceo textilis valde audeo dignissimos tero quibusdam cibus.\nCopiose ulterius demens audio aestivus sol ocer omnis averto. Deserunt odit alter nostrum vis aestivus similique suspendo derelinquo crux. Communis templum uberrime caelum denique cariosus strenuus valetudo ventito."
+  },
+  "opportunity": {
+    "opportunityName": "Opportunity_Hand Group_163036",
+    "closeDate": "30/12/2026",
+    "stage": "Prospecting",
+    "type": "Existing Customer - Upgrade",
+    "leadSource": "Partner Referral",
+    "amount": 3366592,
+    "private": true,
+    "probability": 22
   }
 }

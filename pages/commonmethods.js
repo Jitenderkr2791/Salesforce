@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import commonLocators from '../pageobjects/commonLocators.js';
 import BasePage from './base.page.js';
+import { getTestData } from '../test-data/testDataGenerator.js';
 
 class CommonMethods extends BasePage
 {
@@ -9,6 +10,18 @@ class CommonMethods extends BasePage
     this.commonLocators = commonLocators(page);
     this.salesforceNavigationItems = this.commonLocators.salesforceNavigationItems.locator;
     }
+    
+    get accountData() {
+            return getTestData().account;
+        }
+
+    get opportunityData() {
+            return getTestData().opportunity;
+        }
+
+    get contactData() {
+            return getTestData().contact;
+        }
 
     async launchApplication(applicationName) 
          {   const currentApplication = this.page.locator("//span[contains(@class,'slds-truncate') and @title]");
@@ -78,7 +91,6 @@ class CommonMethods extends BasePage
             }
     }
 
-
     async printBrowserDetails(mode = 'Unknown') 
         {
             const page = this.page;
@@ -127,7 +139,6 @@ class CommonMethods extends BasePage
         throw new Error(`Invalid date format: ${date}`);
     }
 
-
     async navigateToObject(objectName) {
         const objectFilters = { Account: 'AllAccounts', Opportunity: 'AllOpportunities', Contact: 'AllContacts', Resource__c: 'All' };
         const filterName = objectFilters[objectName];
@@ -169,36 +180,6 @@ class CommonMethods extends BasePage
             }
             throw new Error(` "${value}" not found in header`);
     }
-    
-    async selectValueFromDropdown(inputSelector, optionSelector, value) 
-    {
-        const input = this.page.locator(inputSelector);      // 1. Click dropdown
-        await input.waitFor({ state: 'visible', timeout: 15000 });   
-        await input.click();
-        console.log(`Clicked dropdown: ${inputSelector}`);
-        const options = this.page.locator(`${optionSelector}:visible`);  // 2. Locate options dynamically
-        await options.first().waitFor({ state: 'visible', timeout: 15000 });
-        const count = await options.count();
-        console.log(`Total options found: ${count}`);
-        for (let i = 0; i < count; i++)      // 3. Loop through options
-        {
-            const option = options.nth(i);
-            let text = await option.locator('[title]').getAttribute('title');
-            if (!text) 
-                {
-                text = (await option.textContent())?.trim();
-                }
-            console.log(`Option ${i + 1}: ${text}`);
-            if (text && text.toLowerCase() === value.toLowerCase())      // 4. Match & click
-                {
-                    console.log(`Selected: ${text}`);
-                    await option.scrollIntoViewIfNeeded();
-                    await option.click();
-                    return;
-                }
-        }
-    throw new Error(`Value "${value}" not found in dropdown`);
-    }
 
     async picklist(inputSelector, value) {
         const input = typeof inputSelector === 'string'? this.page.locator(inputSelector): inputSelector;
@@ -216,13 +197,6 @@ class CommonMethods extends BasePage
         await target.scrollIntoViewIfNeeded();
         await target.click();
         console.log(`Selected: ${value}`);
-    }
-
-    async enterAndSelectFromValueDropDown(placeholderClick,dropdownOptions,valueToSelect)
-    {
-      await this.waitAndType(placeholderClick,String(valueToSelect));
-      const option = this.page.locator(dropdownOptions);
-      await option.first().click();
     }
 
     async clickStandardButton(objectName, buttonName) 

@@ -9,10 +9,6 @@ export class AccountPageMethods extends CommonMethods
         this.accountLocators = accountPageLocators(page);
     }
 
-    get accountData() {
-        return getTestData().account;
-    }
-
      async navigateToAccountObject()
     {
         await this.selectNavigationItem('Accounts');

@@ -1,45 +1,22 @@
 const  opportunityPageLocators = (page)=>({
  
-        opportunityName : {
-                locator: page.locator('input[name="Name"]'),
-                type: 'text'
-        },
+        opportunityName : page.locator('input[name="Name"]'),
 
-        type: {
-                locator: page.getByRole('combobox', {name: 'Type'}),
-                type: 'picklist'
-        },
+        type: page.getByRole('combobox', {name: 'Type'}),   
 
-        leadSource : {
-                locator: page.getByRole('combobox', {name: 'Lead Source'}),
-                type: 'picklist'
-        },
+        leadSource: page.getByRole('combobox', {name: 'Lead Source'}),
 
-        amount : {
-                locator: page.locator('input[name="Amount"]'),
-                type : 'Currency'
-        },
+        amount: page.locator('input[name="Amount"]'),
+               
+        closeDate: page.locator('input[name="CloseDate"]'),
+                
+        stage: page.getByRole('combobox', { name: 'Stage' }),
 
-        closeDate : {
-                locator: page.locator('input[name="CloseDate"]'),
-                type :'date'
-        },
+        private: page.locator('input[name="IsPrivate"]'),
+               
+        probability: page.locator('input[name="Probability"]'),
 
-        stage : {
-                locator: page.getByRole('combobox', { name: 'Stage' }),
-                type : 'picklist'
-        },
-
-        private : {
-                locator: page.locator('input[name="IsPrivate"]'),
-                type:'checkbox'
-        },
-
-        probability : {
-                locator: page.locator('input[name="Probability"]'),
-                type:'percent'
-        },
-
+        accountName: page.getByRole('combobox',{name:'Account Name'} )
 
 });
 export default opportunityPageLocators; 

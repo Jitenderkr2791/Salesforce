@@ -1,16 +1,15 @@
 import { test, expect } from '@playwright/test';
 import AccountPageMethods from '../pages/account.page.js';
-import { generateAccountData, getTestData} from '../test-data/testDataGenerator.js';
+import { generateAccountData} from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/jwtAuth.js';
-import { fetchSalesforceData } from '../utils/salesforceHelper.js';
-import { createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
+import {  } from '../utils/salesforceHelper.js';
+import { fetchSalesforceData, createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
 import { faker } from '@faker-js/faker'; 
 
 test.describe.serial('Salesforce Account Tests', () => {
   let page; 
   let context;
   let token;
-  let testData;
   let account ;
   let createdAccountId;
  
@@ -121,7 +120,6 @@ test.describe.serial('Salesforce Account Tests', () => {
             expect(result.records[0].Name).toBe(account.accountData.accountName);
             expect(result.records[0].Id).toBeTruthy();
             expect(result.objectName).toBe('Account');
-            createdAccountId = result.records[0].Id;
          });
          
 });

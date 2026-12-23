@@ -1,26 +1,63 @@
-// pages/opportunity.page.js
-import BasePage from './base.page.js';
 import opportunityPageLocators from '../pageobjects/opportunityPageLocators.js';
-import accountPageLocators from '../pageobjects/accountPageLocators.js';
-import commonLocators from '../pageobjects/commonLocators.js';
 import CommonMethods from './commonmethods.js';
 
-export default class OpportunityPageMethods extends CommonMethods
+export class OpportunityPageMethods extends CommonMethods
 {
+    constructor(page) {
+        super(page);
+        this.opportunityLocators = opportunityPageLocators(page);
+    }
+    
     async navigateToOpportunityObject()
     {
        await this.navigateToObject('Opportunity');
     }
 
-    async createOpportunity(opportunityData)
-    {
-      const locators = opportunityPageLocators(this.page);
-        await this.fillForm(locators,opportunityData);
-    } 
+    /** ---------- Opportunity Field Methods ---------- **/
 
-    async addAccount(accountname)
+    async enterOpportunityName()
     {
-      await this.enterAndSelectFromValueDropDown()
+        await this.waitAndType(this.opportunityLocators.opportunityName, this.opportunityData.opportunityName);
+    }
+
+    async enterCloseDate()
+    {
+        await this.waitAndType(this.opportunityLocators.closeDate, this.opportunityData.closeDate);
+    }
+
+    async selectStage()
+    {
+        await this.selectPicklist(this.opportunityLocators.stage, this.opportunityData.stage);
+    }
+
+    async selectOpportunityType()
+    {
+        await this.selectPicklist(this.opportunityLocators.type, this.opportunityData.type);
+    }
+
+    async selectLeadSource()
+    {
+        await this.selectPicklist(this.opportunityLocators.leadSource, this.opportunityData.leadSource);
+    }
+
+    async enterAmount()
+    {
+        await this.waitAndType(this.opportunityLocators.amount,this.opportunityData.amount);
+    }
+
+    async selectPrivate()
+    {
+        await this.opportunityLocators.private.setChecked(this.opportunityData.private);
+    }
+
+    async enterProbability()
+    {
+        await this.waitAndType(this.opportunityLocators.probability, this.opportunityData.probability);
+    }
+
+    async addAccount()
+    {
+      await this.picklist(this.opportunityLocators.accountName, this.accountData.accountName)
     }
    
     async clickSaveButton()
@@ -28,19 +65,24 @@ export default class OpportunityPageMethods extends CommonMethods
         await this.clickStandardButton('Opportunity', 'SaveEdit');
       }
 
-    async createNewOpportunity(testData)
-    { const opportunityData=testData.opportunity;
-      if(!opportunityData){
-        throw new Error('Opportunity test data is missing!');
-      }
-      console.log(`Creating Opportunity: $(OpportunityData.OpportunityName}`);
+    async fillOpportunityDetails()
+    { 
+
       await this.launchApplication('Sales');
       await this.navigateToOpportunityObject();
       await this.HeaderActions('New');
-      await this.createOpportunity(opportunityData);
-     
+      await this.enterOpportunityName();
+      await this.addAccount();
+      await this.enterCloseDate();
+      await this.selectStage();
+      await this.selectOpportunityType();
+      await this.selectLeadSource();
+      await this.enterAmount();
+      await this.selectPrivate();
+      await this.enterProbability();
       await this.clickSaveButton();
-      await this.verifyToastMessage("Opportunity", testData.opportunity.opportunityName);
+      await this.verifyToastMessage("Opportunity", this.opportunityData.opportunityName);
       await this.closeToastMessage();
     }
 }
+export default OpportunityPageMethods;
