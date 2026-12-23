@@ -1,0 +1,27 @@
+Opportunity Data Generated
+Already in Sales application. Skipping launch.
+Navigated to Opportunity List View
+
+ Searching Header Action: New
+ Total header items: 21
+Item 1: Opportunities
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Opportunities
+Item 6: Pin this list view.
+Item 7: 50+ items • Sorted by Opportunity Name • 
+Item 8: header-bottom-bar-center
+Item 9: header-bottom-bar-center
+Item 10: label-end
+Item 11: label-end
+Item 12: Search this list...
+Item 13: List View Controls
+Item 14: Select list display
+Item 15: Refresh
+Item 16: Column sort
+Item 17: Edit List
+Item 18: Charts
+Item 19: Filters
+Item 20: header-bottom-bar-right
+Item 21: header-bottom-bar-right
