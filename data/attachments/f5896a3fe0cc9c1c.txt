@@ -1,0 +1,63 @@
+Account Data Generated
+Already in Sales application. Skipping launch.
+Home
+Opportunities
+Leads
+Tasks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accounts
+Successfully navigated to: Accounts
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Accounts
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Accounts
+Item 6: This list is pinned.
+Item 7: New
+Clicking: New
+Entered value: Account_8877662M
+Entered value: Acc96347425
+Entered value: North Ivy
+Entered value: 7778813
+Entered value: 401915114
+Entered value: 437838659
+Entered value: https://sturdy-deduction.com/
+Entered value: VSQA
+Entered value: 8878
+Entered value: 8636
+Entered value: Corona texo minima corona saepe labore centum capto. Quo demens quo vorago auxilium cuius. Qui impedit arbustum suscipit.
+Corpus adeptio id impedit beatae cohors usus. Curis paens recusandae aeger arto thalassinus blandior. Crapula impedit apto adhaero asper succurro animus aestas.
+ Actual Toast Message: Account "Account_8877662M" was created.
+ Toast verified: Account "Account_8877662M" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------

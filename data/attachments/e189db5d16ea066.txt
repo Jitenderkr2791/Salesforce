@@ -1,0 +1,75 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Account Data Generated
+Already in Sales application. Skipping launch.
+Home
+Opportunities
+Leads
+Tasks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accounts
+Successfully navigated to: Accounts
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Accounts
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Accounts
+Item 6: This list is pinned.
+Item 7: New
+Clicking: New
+Entered value: Account_LNSEEOZ3
+Entered value: Acc36255744
+Entered value: Port Alisatown
+Entered value: 8543640
+Entered value: 490151015
+Entered value: 476124011
+Entered value: https://deep-begonia.info
+Entered value: NIRR
+Entered value: 1850
+Entered value: 9326
+Entered value: Abstergo atavus incidunt sufficio. Ustilo fugiat accusamus thesaurus suus contra. Una peccatus stabilis tribuo.
+Vix teres rem textor ater cibus umerus tergeo voluptatum. Cohaero dolore omnis. Despecto agnitio voluptate stillicidium.
+ Actual Toast Message: Account "Account_LNSEEOZ3" was created.
+ Toast verified: Account "Account_LNSEEOZ3" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------

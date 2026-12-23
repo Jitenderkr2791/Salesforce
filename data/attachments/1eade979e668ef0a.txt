@@ -1,0 +1,49 @@
+Step 1: Generating Salesforce JWT token
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+JWT Access Token generated successfully
+Step 2: Generating Salesforce Browser Login URL
+Browser login URL generated successfully.
+Browser Login URL generated successfully
+Step 3: Navigating to Salesforce
+Step 4: Salesforce login completed
+SUCCESS: Salesforce login completed!
+Opportunity Data Generated
+Already in Sales application. Skipping launch.
+Navigated to Opportunity List View
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Opportunities
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Opportunities
+Item 6: Pin this list view.
+Item 7: New
+Clicking: New
+Entered value: Opportunity_1SCWP5OP
+Clicked dropdown: getByRole('combobox', { name: 'Account Name' })
+Selected: Account_8877662M
+Entered value: 22/05/2027
+Entered value: 5372484
+Entered value: 94
+ Actual Toast Message: Opportunity "Opportunity_1SCWP5OP" was created.
+ Toast verified: Opportunity "Opportunity_1SCWP5OP" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Opportunity data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Opportunity
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Opportunity.json
+-----------------------------------
