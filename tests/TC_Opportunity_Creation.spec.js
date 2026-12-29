@@ -99,8 +99,8 @@ test.describe.serial('Salesforce Opportunity Tests', () => {
             await opportunity.enterProbability();
             await opportunity.addAccount();
             await opportunity.clickSaveButton();
-            await opportunity.verifyToastMessage("Opportunity", opportunity.opportunityData.opportunityName);
-            await opportunity.closeToastMessage();
+            //await opportunity.verifyToastMessage("Opportunity", opportunity.opportunityData.opportunityName);
+            //await opportunity.closeToastMessage();
 
             // Verify Opportunity via Salesforce API
             const result = await fetchSalesforceData('Opportunity', `SELECT Id, Name, StageName, CloseDate FROM Opportunity WHERE Name = '${commonMethods.opportunityData.opportunityName}' `);

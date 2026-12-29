@@ -1,34 +1,34 @@
-const accountPageLocators = (page) => ({
+const accountPageLocators = (scope) => ({
 
-    accountName: page.getByRole('textbox', { name: 'Name' }),
+    accountName: scope.getByRole('textbox', { name: 'Name' }),
 
-    accountNumber: page.locator('input[name="AccountNumber"]'),
+    accountNumber: scope.locator('input[name="AccountNumber"]'),
 
-    accountSite: page.locator('input[name="Site"]'),
+    accountSite: scope.locator('input[name="Site"]'),
 
-    type: page.getByRole('combobox', { name: 'Type' }),
+    type: scope.getByRole('combobox', { name: 'Type' }),
 
-    industry: page.getByRole('combobox', { name: 'Industry' }),
+    industry: scope.getByRole('combobox', { name: 'Industry' }),
 
-    annualRevenue: page.locator('input[name="AnnualRevenue"]'),
+    annualRevenue: scope.locator('input[name="AnnualRevenue"]'),
 
-    rating: page.getByRole('combobox', { name: 'Rating' }),
+    rating: scope.getByRole('combobox', { name: 'Rating' }),
 
-    phone: page.locator('input[name="Phone"]'),
+    phone: scope.locator('input[name="Phone"]'),
 
-    fax: page.locator('input[name="Fax"]'),
+    fax: scope.locator('input[name="Fax"]'),
 
-    website: page.locator('input[name="Website"]'),
+    website: scope.locator('input[name="Website"]'),
 
-    tickerSymbol: page.locator('input[name="TickerSymbol"]'),
+    tickerSymbol: scope.locator('input[name="TickerSymbol"]'),
 
-    ownerShip: page.getByRole('combobox', { name: 'Ownership' }),
+    ownerShip: scope.getByRole('combobox', { name: 'Ownership' }),
 
-    employees: page.locator('input[name="NumberOfEmployees"]'),
+    employees: scope.locator('input[name="NumberOfEmployees"]'),
 
-    sicCode: page.locator('input[name="Sic"]'),
+    sicCode: scope.locator('input[name="Sic"]'),
 
-    description: page.locator('textarea.slds-textarea[maxlength="32000"]')
+    description: scope.locator('textarea.slds-textarea[maxlength="32000"]')
 
     // active: page.getByRole('checkbox', { name: 'Active' })
 

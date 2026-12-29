@@ -1,22 +1,24 @@
-const  opportunityPageLocators = (page)=>({
+const  opportunityPageLocators = (scope)=>({
  
-        opportunityName : page.locator('input[name="Name"]'),
+        opportunityName : scope.locator('input[name="Name"]'),
 
-        type: page.getByRole('combobox', {name: 'Type'}),   
+        type: scope.getByRole('combobox', {name: 'Type'}),   
 
-        leadSource: page.getByRole('combobox', {name: 'Lead Source'}),
+        leadSource: scope.getByRole('combobox', {name: 'Lead Source'}),
 
-        amount: page.locator('input[name="Amount"]'),
+        amount: scope.locator('input[name="Amount"]'),
                
-        closeDate: page.locator('input[name="CloseDate"]'),
+        closeDate: scope.locator('input[name="CloseDate"]'),
                 
-        stage: page.getByRole('combobox', { name: 'Stage' }),
+        stage: scope.getByRole('combobox', { name: 'Stage' }),
 
-        private: page.locator('input[name="IsPrivate"]'),
+        private: scope.locator('input[name="IsPrivate"]'),
                
-        probability: page.locator('input[name="Probability"]'),
+        probability: scope.locator('input[name="Probability"]'),
 
-        accountName: page.getByRole('combobox',{name:'Account Name'} )
+        accountName: scope.getByRole('combobox',{name:'Account Name'} ),
+
+        OppAddNewAccount: scope.getByRole('listbox', { name: 'Account Name', exact: true}).locator('[data-value="actionCreateNew"]')
 
 });
 export default opportunityPageLocators; 

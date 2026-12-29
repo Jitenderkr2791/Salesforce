@@ -6,7 +6,7 @@ export class AccountPageMethods extends CommonMethods
 {
     constructor(page) {
         super(page);
-        this.accountLocators = accountPageLocators(page);
+        this.initializeLocators(accountPageLocators);
     }
 
      async navigateToAccountObject()
@@ -15,63 +15,63 @@ export class AccountPageMethods extends CommonMethods
     }
 
     async enterAccountName() {
-        await this.waitAndType(this.accountLocators.accountName, this.accountData.accountName);
+        await this.waitAndType(this.locators.accountName, this.accountData.accountName);
     }
 
     async enterAccountNumber() {
-        await this.waitAndType(this.accountLocators.accountNumber, this.accountData.accountNumber);
+        await this.waitAndType(this.locators.accountNumber, this.accountData.accountNumber);
     }
 
     async enterAccountSite() {
-        await this. waitAndType(this.accountLocators.accountSite, this.accountData.accountSite);
+        await this. waitAndType(this.locators.accountSite, this.accountData.accountSite);
     }
 
     async selectAccountType() {
-        await this.selectPicklist(this.accountLocators.type, this.accountData.type);
+        await this.selectPicklist(this.locators.type, this.accountData.type);
     }
 
     async selectIndustry() {
-        await this.selectPicklist(this.accountLocators.industry, this.accountData.industry);
+        await this.selectPicklist(this.locators.industry, this.accountData.industry);
     }
 
     async enterAnnualRevenue() {
-        await this.waitAndType(this.accountLocators.annualRevenue, this.accountData.annualRevenue);
+        await this.waitAndType(this.locators.annualRevenue, this.accountData.annualRevenue);
     }
 
     async selectRating() {
-        await this.selectPicklist(this.accountLocators.rating, this.accountData.rating);
+        await this.selectPicklist(this.locators.rating, this.accountData.rating);
     }
 
     async enterPhone() {
-        await this. waitAndType(this.accountLocators.phone, this.accountData.phone);
+        await this. waitAndType(this.locators.phone, this.accountData.phone);
     }
 
     async enterFax() {
-        await this. waitAndType(this.accountLocators.fax, this.accountData.fax);
+        await this. waitAndType(this.locators.fax, this.accountData.fax);
     }
 
     async enterWebsite() {
-        await this. waitAndType(this.accountLocators.website, this.accountData.website);
+        await this. waitAndType(this.locators.website, this.accountData.website);
     }
 
     async enterTickerSymbol() {
-        await this. waitAndType(this.accountLocators.tickerSymbol, this.accountData.tickerSymbol);
+        await this. waitAndType(this.locators.tickerSymbol, this.accountData.tickerSymbol);
     }
 
     async selectOwnership() {
-        await this.selectPicklist(this.accountLocators.ownerShip, this.accountData.ownerShip);
+        await this.selectPicklist(this.locators.ownerShip, this.accountData.ownerShip);
     }
 
     async enterEmployees() {
-        await this. waitAndType(this.accountLocators.employees, this.accountData.employees);
+        await this. waitAndType(this.locators.employees, this.accountData.employees);
     }
 
     async enterSicCode() {
-        await this. waitAndType(this.accountLocators.sicCode, this.accountData.sicCode);
+        await this. waitAndType(this.locators.sicCode, this.accountData.sicCode);
     }
 
     async enterDescription() {
-        await this. waitAndType(this.accountLocators.description, this.accountData.description);
+        await this. waitAndType(this.locators.description, this.accountData.description);
     }
 
     async clickSaveButton() {
@@ -79,9 +79,6 @@ export class AccountPageMethods extends CommonMethods
     }
 
     async fillAccountDetails() {
-        await this.launchApplication('Sales');
-        await this.navigateToAccountObject();
-        await this.clickNewButton();
         await this.enterAccountName();
         await this.enterAccountNumber();
         await this.enterAccountSite();

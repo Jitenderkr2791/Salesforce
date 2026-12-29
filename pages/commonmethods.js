@@ -8,7 +8,12 @@ class CommonMethods extends BasePage
     constructor(page) {
     super(page);
     this.commonLocators = commonLocators(page);
-    this.salesforceNavigationItems = this.commonLocators.salesforceNavigationItems.locator;
+    }
+
+    initializeLocators(locatorFactory) 
+    {
+        this.locatorFactory = locatorFactory;
+        this.locators = locatorFactory(this.page);
     }
     
     get accountData() {
@@ -42,7 +47,7 @@ class CommonMethods extends BasePage
         }
 
    async selectNavigationItem(objectName) 
-   {    const items = this.salesforceNavigationItems;
+   {    const items = this.commonLocators.salesforceNavigationItems;
         await items.first().waitFor({ state: 'visible' });
         const targetItem = items.filter({hasText: objectName.trim()}).filter({has: this.page.locator(`[data-id]`)}).first();
         const count = await items.count();
@@ -55,13 +60,19 @@ class CommonMethods extends BasePage
                     console.log(`Successfully navigated to: ${text}`);
                     return text;
                 }
+
+
+
+
+
+                
             }
             throw new Error(`"${objectName}" not found in Salesforce navigation.`);
     }
    
     async verifyToastMessage(entityName, recordName)
      {
-            const toastLocator = this.commonLocators.toastMessage.locator;
+            const toastLocator = this.commonLocators.toastMessage;
             await toastLocator.waitFor({ state: 'visible' });
             const actualMessage = await toastLocator.textContent();
             console.log(" Actual Toast Message:", actualMessage);
@@ -76,8 +87,8 @@ class CommonMethods extends BasePage
     async closeToastMessage()
         {
             console.log(" Closing toast message...");
-            const toast = this.commonLocators.toastMessage.locator;
-            const closeBtn = this.commonLocators.toastCloseButton.locator;
+            const toast = this.commonLocators.toastMessage;
+            const closeBtn = this.commonLocators.toastCloseButton;
             if (await closeBtn.isVisible())
             {
                 await closeBtn.click();
@@ -214,6 +225,19 @@ class CommonMethods extends BasePage
     async clickNewButton()  
     {
         await this.HeaderActions('New');
+    }
+
+    async switchForm(from, to) 
+    {
+        const form = this.page.getByRole('dialog', { name: `New ${to}`,exact: true});
+        await form.waitFor({ state: 'visible' });
+        this.locators = this.locatorFactory(form);
+        console.log(`Switched from ${from} to ${to}`);
+    }
+
+    resetForm() 
+    {
+        this.locators = this.locatorFactory(this.page);
     }
 
 }

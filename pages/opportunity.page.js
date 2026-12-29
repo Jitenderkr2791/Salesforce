@@ -5,7 +5,7 @@ export class OpportunityPageMethods extends CommonMethods
 {
     constructor(page) {
         super(page);
-        this.opportunityLocators = opportunityPageLocators(page);
+        this.initializeLocators(opportunityPageLocators);
     }
     
     async navigateToOpportunityObject()
@@ -17,47 +17,52 @@ export class OpportunityPageMethods extends CommonMethods
 
     async enterOpportunityName()
     {
-        await this.waitAndType(this.opportunityLocators.opportunityName, this.opportunityData.opportunityName);
+        await this.waitAndType(this.locators.opportunityName, this.opportunityData.opportunityName);
     }
 
     async enterCloseDate()
     {
-        await this.waitAndType(this.opportunityLocators.closeDate, this.opportunityData.closeDate);
+        await this.waitAndType(this.locators.closeDate, this.opportunityData.closeDate);
     }
 
     async selectStage()
     {
-        await this.selectPicklist(this.opportunityLocators.stage, this.opportunityData.stage);
+        await this.selectPicklist(this.locators.stage, this.opportunityData.stage);
     }
 
     async selectOpportunityType()
     {
-        await this.selectPicklist(this.opportunityLocators.type, this.opportunityData.type);
+        await this.selectPicklist(this.locators.type, this.opportunityData.type);
     }
 
     async selectLeadSource()
     {
-        await this.selectPicklist(this.opportunityLocators.leadSource, this.opportunityData.leadSource);
+        await this.selectPicklist(this.locators.leadSource, this.opportunityData.leadSource);
     }
 
     async enterAmount()
     {
-        await this.waitAndType(this.opportunityLocators.amount,this.opportunityData.amount);
+        await this.waitAndType(this.locators.amount,this.opportunityData.amount);
     }
 
     async selectPrivate()
     {
-        await this.opportunityLocators.private.setChecked(this.opportunityData.private);
+        await this.locators.private.setChecked(this.opportunityData.private);
     }
 
     async enterProbability()
     {
-        await this.waitAndType(this.opportunityLocators.probability, this.opportunityData.probability);
+        await this.waitAndType(this.locators.probability, this.opportunityData.probability);
     }
 
     async addAccount()
     {
-      await this.picklist(this.opportunityLocators.accountName, this.accountData.accountName)
+      await this.picklist(this.locators.accountName, this.accountData.accountName);
+    }
+
+    async oppoNewAcc()
+    {   await this.waitAndClick(this.locators.accountName);
+        await this.waitAndClick(this.locators.OppAddNewAccount);
     }
    
     async clickSaveButton()

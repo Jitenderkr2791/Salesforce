@@ -1,29 +1,15 @@
-const commonLocators = (page) => ({
+const commonLocators = (scope) => ({
     // Toast Messages
-    toastMessage: {
-        locator: page.locator('span.toastMessage'),
-        type: 'text'
-    },
+    toastMessage:  scope.locator('span.toastMessage'),
 
-    toastCloseButton: {
-        locator: page.locator('button.toastClose'),
-        type: 'button'
-    },
+    toastCloseButton: scope.locator('button.toastClose'),
 
     // Salesforce Navigation
-    salesforceNavigationItems: {
-        locator: page.locator('one-app-nav-bar-item-root'),
-        type: 'navigation'
-    },
+    salesforceNavigationItems:scope.locator('one-app-nav-bar-item-root'),
 
     // Navigation Dropdown
-    navigationDropdown: {
-        locator: page.getByRole('button', {
-            name: 'Show Navigation Menu'
-        }),
-        type: 'button'
-    }
-
+    navigationDropdown: scope.getByRole('button', {name: 'Show Navigation Menu'}),
+    
 });
 
 export default commonLocators;

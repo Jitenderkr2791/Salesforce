@@ -1,29 +1,29 @@
 {
   "account": {
-    "accountName": "Account_P3OF28AM",
-    "accountNumber": "Acc04056900",
-    "accountSite": "Abshirefurt",
-    "type": "Technology Partner",
-    "industry": "Technology",
-    "annualRevenue": 9507773,
+    "accountName": "Account_QSETTZHT",
+    "accountNumber": "Acc38916944",
+    "accountSite": "Novellaburgh",
+    "type": "Customer - Channel",
+    "industry": "Energy",
+    "annualRevenue": 1066461,
     "rating": "Warm",
-    "phone": "427170510",
-    "fax": "491085748",
-    "website": "https://twin-section.info",
-    "tickerSymbol": "MQCP",
+    "phone": "481379874",
+    "fax": "462450845",
+    "website": "https://lucky-membership.biz",
+    "tickerSymbol": "MZQA",
     "ownerShip": "Other",
-    "employees": 7946,
-    "sicCode": 8689,
-    "description": "Curtus coruscus cernuus capio tutis. Conatus id urbanus capitulus laudantium aro vigor alveus vilis. Basium caute veritatis contigo decens audio adopto utique super.\nTot aequitas aqua clamo. Ullam volaticus caelum. Earum degusto alienus."
+    "employees": 2387,
+    "sicCode": 5385,
+    "description": "Libero occaecati conitor vos coadunatio. Arcus perspiciatis subito desolo astrum tempore cenaculum capio cunae pax. Desparatus eligendi vitae vesica basium contego eum.\nTerrito nesciunt cito attonbitus. Carus cunae theca cui adfectus. Utique adstringo caput rem conventus spargo astrum."
   },
   "opportunity": {
-    "opportunityName": "Opportunity_MPCQIINO",
-    "closeDate": "03/02/2027",
-    "stage": "Qualification",
-    "type": "Existing Customer - Downgrade",
+    "opportunityName": "Opportunity_YUNFWTBN",
+    "closeDate": "17/01/2027",
+    "stage": "Prospecting",
+    "type": "Existing Customer - Upgrade",
     "leadSource": "Other",
-    "amount": 333787,
+    "amount": 8596250,
     "private": true,
-    "probability": 47
+    "probability": 61
   }
 }

@@ -1,16 +1,17 @@
 import { test, expect } from '@playwright/test';
 import AccountPageMethods from '../pages/account.page.js';
-import { generateAccountData} from '../test-data/testDataGenerator.js';
+import { generateAccountData, generateOpportunityData} from '../test-data/testDataGenerator.js';
 import { loginToSalesforce } from '../utils/jwtAuth.js';
 import {  } from '../utils/salesforceHelper.js';
 import { fetchSalesforceData, createSalesforceRecord, updateSalesforceRecord, deleteSalesforceRecord } from '../utils/salesforceHelper.js';
 import { faker } from '@faker-js/faker'; 
+import OpportunityPageMethods from '../pages/opportunity.page.js';
 
 test.describe.serial('Salesforce Account Tests', () => {
   let page; 
   let context;
   let token;
-  let account ;
+  let account, opportunity ;
   let createdAccountId;
  
    // Login before executing tests
@@ -20,6 +21,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         page = await context.newPage(); 
         token = await loginToSalesforce(page);
         account = new AccountPageMethods(page);
+        opportunity = new OpportunityPageMethods(page);
       
       });
 
@@ -30,10 +32,13 @@ test.describe.serial('Salesforce Account Tests', () => {
                  }
           });
       
-    test('Step 1 - create new account', async () => 
+    test ('Step 1 - create new account', async () => 
         { 
-            generateAccountData();  
-            await account.fillAccountDetails();           // Create Account via UI
+            generateAccountData(); 
+            await account.launchApplication('Sales');
+            await account.navigateToAccountObject();
+            await account.clickNewButton(); 
+            await account.fillAccountDetails();          // Create Account via UI
             
             // Verify Account via Salesforce API
             const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${account.accountData.accountName}' `);
@@ -46,7 +51,7 @@ test.describe.serial('Salesforce Account Tests', () => {
             createdAccountId = result.records[0].Id;
          });
 
-    test('Step 2 - Create Account', async () => {
+    test ('Step 2 - Create Account', async () => {
       const accountData = {
         Name: `Account_${faker.company.name()}_${faker.number.int({ min: 1000, max: 999999 })}`,
         Phone: `4${faker.string.numeric(8)}`,
@@ -65,7 +70,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         console.log('Created Account ID:', createdAccount.Name + ' - ' + createdAccount.Id + ' - ' + createdAccount.Phone + ' - ' + createdAccount.Industry);
     });
 
-    test('Step 3 - Update Account', async () => {
+    test ('Step 3 - Update Account', async () => {
       const updatedPhone = '9999999999';
         const result = await updateSalesforceRecord('Account',{ Id: createdAccountId, Phone: updatedPhone });
         expect(result.success).toBeTruthy();
@@ -77,7 +82,7 @@ test.describe.serial('Salesforce Account Tests', () => {
         console.log('Updated Account ID:', queryResult.records[0].Name + ' - ' + queryResult.records[0].Id + ' - ' + queryResult.records[0].Phone);
     });
 
-    test('Step 4 - Delete Account', async () => {
+    test ('Step 4 - Delete Account', async () => {
         const result = await deleteSalesforceRecord('Account', createdAccountId);
         expect(result.id).toBe(createdAccountId);
         const queryResult = await fetchSalesforceData('Account',`SELECT Id, Name FROM Account WHERE Id = '${createdAccountId}' `);
@@ -122,4 +127,36 @@ test.describe.serial('Salesforce Account Tests', () => {
             expect(result.objectName).toBe('Account');
          });
          
+    test('Step 6 - create new account Via Opportunity', async () => 
+        { 
+            generateAccountData(); 
+            generateOpportunityData(); 
+            await account.launchApplication('Sales');
+            await opportunity.navigateToOpportunityObject();
+            await opportunity.clickNewButton();
+            await opportunity.enterOpportunityName();
+            await opportunity.oppoNewAcc();
+            await account.switchForm('Opportunity', 'Account');
+            await account.fillAccountDetails();
+            await account.switchForm('Account','Opportunity' );
+            await opportunity.enterCloseDate();
+            await opportunity.selectStage();
+            await opportunity.selectOpportunityType();
+            await opportunity.selectLeadSource();
+            await opportunity.enterAmount();
+            await opportunity.selectPrivate();
+            await opportunity.enterProbability();
+            await opportunity.clickSaveButton();
+            await opportunity.verifyToastMessage("Opportunity", opportunity.opportunityData.opportunityName);
+            await opportunity.closeToastMessage();
+
+            // Verify Account via Salesforce API
+            const result = await fetchSalesforceData('Account', `SELECT Id, Name FROM Account WHERE Name = '${account.accountData.accountName}' `);
+
+             // Assertions
+            expect(result.retrievedRecords).toBeGreaterThan(0);
+            expect(result.records[0].Name).toBe(account.accountData.accountName);
+            expect(result.records[0].Id).toBeTruthy();
+            expect(result.objectName).toBe('Account');
+         });
 });

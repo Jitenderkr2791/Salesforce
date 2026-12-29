@@ -21,7 +21,7 @@ class BasePage
 
      async waitAndClick(selector) 
         {
-        const element = this.page.locator(selector);
+        const element = typeof selector === 'string'? this.page.locator(selector): selector;
         await this.page.waitForLoadState('domcontentloaded');
       //  await element.waitFor({ state: 'attached', timeout: 30000 });
         await expect(element).toBeEnabled({ timeout: 30000 });
