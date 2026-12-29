@@ -1,0 +1,55 @@
+Account Data Generated
+Opportunity Data Generated
+Already in Sales application. Skipping launch.
+Navigated to Opportunity List View
+
+ Searching Header Action: New
+ Total header items: 27
+Item 1: Opportunities
+Item 2: data-provider
+Item 3: picker-data-provider
+Item 4: picker-data-provider
+Item 5: Select a List View: Opportunities
+Item 6: Pin this list view.
+Item 7: New
+Clicking: New
+Entered value: Opportunity_RGX7BPDW
+Switched from Opportunity to Account
+Entered value: Account_XMU7CCOL
+Entered value: Acc48124148
+Entered value: South Bridget
+Entered value: 7950625
+Entered value: 451482063
+Entered value: 406264981
+Entered value: https://educated-offset.org
+Entered value: QOGX
+Entered value: 5164
+Entered value: 1937
+Entered value: Ventito consuasor degusto animadverto. Conatus hic perferendis cariosus quos desparatus error. Currus provident qui vigor.
+Aestas appositus tametsi absorbeo ultio tepesco agnosco universe aurum cinis. Conicio degero deserunt cibus aro. Consequatur vehemens porro aliquid.
+ Actual Toast Message: Account "Account_XMU7CCOL" was created.
+ Toast verified: Account "Account_XMU7CCOL" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Switched from Account to Opportunity
+Entered value: 17/09/2027
+Entered value: 7604342
+Entered value: 70
+ Actual Toast Message: Opportunity "Opportunity_RGX7BPDW" was created.
+ Toast verified: Opportunity "Opportunity_RGX7BPDW" was created.
+ Closing toast message...
+ Close button clicked
+ Toast closed successfully
+Fetching Salesforce Account data...
+Salesforce configuration validated.
+Active Environment: dev
+Salesforce Username: jk885827@curious-raccoon-h473hs.com
+JWT authentication successful!
+-----------------------------------
+Salesforce Data Export Successful
+Object: Account
+Total Records: 1
+Retrieved Records: 1
+File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
+-----------------------------------

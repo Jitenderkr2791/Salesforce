@@ -24,14 +24,14 @@ Item 5: Select a List View: Opportunities
 Item 6: Pin this list view.
 Item 7: New
 Clicking: New
-Entered value: Opportunity_NN6FBN60
+Entered value: Opportunity_VUS9HECK
 Clicked dropdown: getByRole('combobox', { name: 'Account Name' })
-Selected: Account_8877662M
-Entered value: 10/11/2027
-Entered value: 3355715
-Entered value: 15
- Actual Toast Message: Opportunity "Opportunity_NN6FBN60" was created.
- Toast verified: Opportunity "Opportunity_NN6FBN60" was created.
+Selected: Account_XMU7CCOL
+Entered value: 18/11/2027
+Entered value: 2104429
+Entered value: 36
+ Actual Toast Message: Opportunity "Opportunity_VUS9HECK" was created.
+ Toast verified: Opportunity "Opportunity_VUS9HECK" was created.
  Closing toast message...
  Close button clicked
  Toast closed successfully

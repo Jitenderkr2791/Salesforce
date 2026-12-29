@@ -1,6 +1,6 @@
 Updating Account record(s)...
 1 Account record(s) updated
-Updated Record 1: 001dL00002l4IAMQA2
+Updated Record 1: 001dL00002ll0enQAA
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -14,4 +14,4 @@ Retrieved Records: 1
 File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
 -----------------------------------
 Account update verified successfully
-Updated Account ID: Account_Borer, Witting and Skiles_382550 - 001dL00002l4IAMQA2 - 9999999999
+Updated Account ID: Account_Romaguera LLC_299354 - 001dL00002ll0enQAA - 9999999999

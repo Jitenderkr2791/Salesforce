@@ -4,7 +4,7 @@ Active Environment: dev
 Salesforce Username: jk885827@curious-raccoon-h473hs.com
 JWT authentication successful!
 1 Account record(s) created
-Created Record 1: 001dL00002l4IAMQA2
+Created Record 1: 001dL00002ll0enQAA
 Fetching Salesforce Account data...
 Salesforce configuration validated.
 Active Environment: dev
@@ -18,4 +18,4 @@ Retrieved Records: 1
 File: /home/runner/work/Salesforce/Salesforce/test-results/SOQL-Data/Account.json
 -----------------------------------
 Account creation and SOQL verification successful
-Created Account ID: Account_Borer, Witting and Skiles_382550 - 001dL00002l4IAMQA2 - 427577558 - Technology
+Created Account ID: Account_Romaguera LLC_299354 - 001dL00002ll0enQAA - 483750269 - Retail
