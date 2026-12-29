@@ -2,18 +2,34 @@ name: Salesforce Tests
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60   
 
-    #env: FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  test:
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      CI: true
+      NODE_ENV: dev
+      HEADLESS: true
 
     steps:
+
+      # ----------------------------------------
+      # 1. Checkout and environment setup
+      # ----------------------------------------
+
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -21,82 +37,230 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci
 
-      # ✅ Cache Playwright browsers
+      - name: Setup Java for Allure
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Create Reports Directory
+        run: mkdir -p reports
+
+      # ----------------------------------------
+      # 2. Playwright browser setup
+      # ----------------------------------------
+
       - name: Cache Playwright Browsers
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-
 
-      # ✅ Install ALL browsers (chromium + firefox + webkit)
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      # ✅ Run tests (multi-browser)
-      - name: Run Playwright tests
+      # ----------------------------------------
+      # 3. Test execution
+      # ----------------------------------------
+
+      - name: Run Playwright Tests
+        id: playwright
         run: npx playwright test --workers=1
+
         env:
-          CI: true
-          NODE_ENV: dev
-          HEADLESS: true
           SF_USERNAME: ${{ vars.SF_USERNAME }}
           SF_CLIENT_ID: ${{ vars.SF_CLIENT_ID }}
           SF_LOGIN_URL: ${{ vars.SF_LOGIN_URL }}
           SF_URL: ${{ vars.SF_URL }}
           SF_PRIVATE_KEY_PATH: ${{ secrets.SF_PRIVATE_KEY_PATH }}
 
-      # ✅ Install Allure
-      - name: Install Allure
-        if: always()
-        run: npm install -g allure-commandline --save-dev
+      # ----------------------------------------
+      # 4. Generate Allure report
+      # ----------------------------------------
 
-      # ✅ Generate Allure Report
       - name: Generate Allure Report
-        if: always()
-        run: allure generate allure-results --clean -o allure-report
+        if: ${{ !cancelled() && hashFiles('allure-results/**') != '' }}
+        run: |
+          npx allure generate allure-results \
+            --clean \
+            -o allure-report
 
-      # ✅ Deploy to GitHub Pages
-      - name: Deploy to GitHub Pages
-        if: always()
-        uses: peaceiris/actions-gh-pages@v3
+      # ----------------------------------------
+      # 5. Publish report to GitHub Pages
+      # ----------------------------------------
+
+      - name: Deploy Allure Report
+        id: publish
+        if: >-
+          ${{
+            !cancelled() &&
+            github.event_name != 'pull_request' &&
+            hashFiles('allure-report/index.html') != '' &&
+            vars.PUBLISH_ALLURE_REPORT == 'true'
+          }}
+
+        uses: peaceiris/actions-gh-pages@v4
+
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./allure-report
+          destination_dir: runs/${{ github.run_id }}
 
-      # ✅ Upload Playwright HTML report
+      # ----------------------------------------
+      # 6. Create ZIP report attachments
+      # ----------------------------------------
+
+      - name: Compress Test Reports
+        if: ${{ !cancelled() }}
+
+        run: |
+          mkdir -p reports
+
+          if [ -d "allure-report" ]; then
+            zip -qr reports/Allure-Report.zip allure-report/
+          fi
+
+          if [ -d "playwright-report" ]; then
+            zip -qr reports/Playwright-Report.zip playwright-report/
+          fi
+
+          ls -lh reports/
+
+      # ----------------------------------------
+      # 7. Upload complete test artifacts
+      # ----------------------------------------
+
       - name: Upload Playwright Report
         if: ${{ !cancelled() }}
+
         uses: actions/upload-artifact@v4
+
         with:
-          name: playwright-report
+          name: playwright-report-${{ github.run_number }}
           path: playwright-report/
           retention-days: 30
+          if-no-files-found: warn
 
-      # ✅ Upload Allure Report
       - name: Upload Allure Report
-        if: always()
+        if: ${{ !cancelled() }}
+
         uses: actions/upload-artifact@v4
+
         with:
-          name: allure-report
+          name: allure-report-${{ github.run_number }}
           path: allure-report/
           retention-days: 30
+          if-no-files-found: warn
 
-      # ✅ Send Email
-      - name: Send Email
-        if: always()
+      - name: Upload Raw Test Results
+        if: ${{ !cancelled() }}
+
+        uses: actions/upload-artifact@v4
+
+        with:
+          name: test-results-${{ github.run_number }}
+          path: |
+            reports/results.json
+            reports/results.xml
+            allure-results/
+            test-results/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # ----------------------------------------
+      # 8. Generate professional HTML email
+      # ----------------------------------------
+
+      - name: Generate Email Report
+        id: email_report
+        if: ${{ !cancelled() }}
+
+        env:
+          TEST_OUTCOME: ${{ steps.playwright.outcome }}
+          ALLURE_REPORT_URL: ${{ steps.publish.outcome == 'success' && format('{0}/runs/{1}/', vars.ALLURE_PAGES_URL, github.run_id) || '' }}
+
+        run: node reporting/generateEmailReport.cjs
+
+      # ----------------------------------------
+      # 9. Validate email attachment size
+      # ----------------------------------------
+
+      - name: Prepare Email Attachments
+        id: attachments
+        if: ${{ !cancelled() }}
+
+        shell: bash
+
+        run: |
+          mkdir -p reports
+
+          attachments=""
+          total_size=0
+          max_size=$((17 * 1024 * 1024))
+
+          for file in reports/Allure-Report.zip \
+                      reports/Playwright-Report.zip
+          do
+            if [ -f "$file" ]; then
+
+              size=$(stat -c%s "$file")
+
+              if [ $((total_size + size)) -le "$max_size" ]; then
+
+                attachments="${attachments:+$attachments,}$file"
+                total_size=$((total_size + size))
+
+              else
+
+                echo "Attachment too large: $file"
+                echo "Available through GitHub Artifacts."
+
+              fi
+            fi
+          done
+
+          echo "files=$attachments" >> "$GITHUB_OUTPUT"
+
+      # ----------------------------------------
+      # 10. Send HTML email with attachments
+      # ----------------------------------------
+
+      - name: Send Email Report
+        if: >-
+          ${{
+            !cancelled() &&
+            steps.email_report.outcome == 'success' &&
+            (
+              github.event_name != 'pull_request' ||
+              github.event.pull_request.head.repo.full_name == github.repository
+            )
+          }}
+
         uses: dawidd6/action-send-mail@v3
+
         with:
           server_address: smtp.gmail.com
           server_port: 465
+          secure: true
+
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: "Playwright Test Report"
-          body: "View Allure Report: https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/"
+
+          subject: ${{ steps.email_report.outputs.subject }}
+
           to: jitenk169@gmail.com
-          from: ${{ secrets.EMAIL_USERNAME }}
+
+          from: Salesforce Automation <${{ secrets.EMAIL_USERNAME }}>
+
+          body: |
+            Salesforce automation execution completed.
+            Please refer to the HTML report and attachments.
+
+          html_body: file://reports/email-report.html
+
+          attachments: ${{ steps.attachments.outputs.files }}

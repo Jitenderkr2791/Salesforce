@@ -6,7 +6,7 @@
   "scripts": {
     "test account": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome",
     "test account:debug": "npx playwright test tests/TC_Account_Creation.spec.js --project=chrome --debug",
-    "test opportunity":"npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headless",
+    "test opportunity": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headless",
     "test opportunity:debug": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed --debug",
     "test Opp": "npx playwright test tests/TC_Opportunity_Creation.spec.js --project=chrome --headed",
     "test": "playwright test",
@@ -60,7 +60,7 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^25.6.2",
     "allure-commandline": "^2.46.2",
-    "allure-playwright": "^3.15.0",
+    "allure-playwright": "^3.17.0",
     "cross-env": "^10.1.0"
   },
   "repository": {

@@ -67,6 +67,7 @@ console.log( `Executing Projects: ${projects.map(p => p.name).join(', ')}`);
 
 export default defineConfig({
     testDir: './tests',
+    outputDir: './test-results',
     timeout: 120000,    //Test timeout
     expect: {           //assertion/expect timout
         timeout: 30000
@@ -79,9 +80,11 @@ export default defineConfig({
 
     reporter: [
         ['list'],
-        ['html', { open: 'never' }],
-        ['junit', { outputFile: 'results.xml' }],
-        ['allure-playwright']
+        ['html', { outputFolder: 'playwright-report', open: 'never' }],
+        ['json', {outputFile: 'reports/results.json'}],
+        ['junit', { outputFile: 'reports/results.xml' }],
+        ['allure-playwright', { resultsDir: 'allure-results', detail: true, suiteTitle: true
+        }]
     ],
 
     use: {

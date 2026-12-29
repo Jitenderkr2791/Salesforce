@@ -7,16 +7,11 @@ class BasePage
       this.page = page;
     }
 
-
     /** ---------- Clicks & Typing ---------- **/
-
 
      async selectPicklist(locator, value) {
         await locator.click();
-        await this.page.getByRole('option', {
-            name: String(value),
-            exact: true
-        }).click();
+        await this.page.getByRole('option', { name: String(value),exact: true}).click();
      }
 
      async waitAndClick(selector) 
@@ -44,7 +39,6 @@ class BasePage
     }
 
     
-
     async keyPress(selector, key) 
     {
         await this.page.locator(selector).press(key);

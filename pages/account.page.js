@@ -1,6 +1,5 @@
 import CommonMethods from './commonmethods.js';
 import accountPageLocators from '../pageobjects/accountPageLocators.js';
-import { getTestData } from '../test-data/testDataGenerator.js';
 
 export class AccountPageMethods extends CommonMethods
 {

@@ -150,7 +150,7 @@ class CommonMethods extends BasePage
         throw new Error(`Invalid date format: ${date}`);
     }
 
-    async navigateToObject(objectName) {
+    async navigateToObject(objectName) {                // this is being used for UI level to check whether record exist or not.
         const objectFilters = { Account: 'AllAccounts', Opportunity: 'AllOpportunities', Contact: 'AllContacts', Resource__c: 'All' };
         const filterName = objectFilters[objectName];
         if (!filterName) {
