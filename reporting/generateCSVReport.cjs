@@ -1,103 +1,26 @@
-const fs = require('node:fs');
-const path = require('node:path');
-
-const reportDir = path.resolve('reports');
-
-fs.mkdirSync(reportDir, { recursive: true });
-
-const resultsPath = path.join(reportDir, 'results.json');
-
-if (!fs.existsSync(resultsPath)) {
-    console.warn('Playwright JSON report not available.');
+const { fs, path, reportDir, readExecution } = require('./reportUtils.cjs');
+const r = readExecution();
+const file = path.join(reportDir, 'Test-Execution-Report.csv');
+if (!r.available) {
+    fs.rmSync(file, { force: true });
+    console.warn('No valid JSON result; CSV not generated.');
     process.exit(0);
 }
-
-const report = JSON.parse(
-    fs.readFileSync(resultsPath, 'utf8')
-);
-
-const rows = [
-    [
-        'Test Case ID',
-        'Test Case Name',
-        'Browser',
-        'Status',
-        'Duration (Seconds)',
-        'Retries',
-        'Error Message'
-    ]
-];
-
-let testId = 1;
-
-const statusMapping = {
-    expected: 'PASSED',
-    unexpected: 'FAILED',
-    skipped: 'SKIPPED',
-    flaky: 'FLAKY'
+// Error messages may contain Salesforce record values; opt in only after review.
+const includeErrors = process.env.INCLUDE_TEST_ERRORS === 'true';
+const headers = ['Test Case ID', 'Test Case Name', 'Browser / Project', 'Status', 'Duration (Seconds)', 'Retries'];
+if (includeErrors) headers.push('Error Message');
+const rows = [headers];
+r.rows.forEach((test, i) => {
+    const row = ['TC_' + String(i + 1).padStart(3, '0'), test.title, test.project, test.status, test.duration, test.retries];
+    if (includeErrors) row.push(test.error);
+    rows.push(row);
+});
+// Excel-safe CSV: quote every field and neutralize formula prefixes.
+const csv = value => {
+    let s = String(value ?? '');
+    if (/^[\s\uFEFF]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
 };
-
-function collectTests(suites = []) {
-
-    for (const suite of suites) {
-
-        for (const spec of suite.specs || []) {
-
-            for (const test of spec.tests || []) {
-
-                const results = test.results || [];
-
-                const duration = results.reduce(
-                    (sum, result) =>
-                        sum + (result.duration || 0),
-                    0
-                );
-
-                const lastResult =
-                    results[results.length - 1];
-
-                const errorMessage =
-                    lastResult?.error?.message || '';
-
-                rows.push([
-                    `TC_${String(testId++).padStart(3, '0')}`,
-                    spec.title,
-                    test.projectName || 'Unknown',
-                    statusMapping[test.status] || 'UNKNOWN',
-                    (duration / 1000).toFixed(2),
-                    Math.max(0, results.length - 1),
-                    errorMessage
-                ]);
-            }
-        }
-
-        collectTests(suite.suites || []);
-    }
-}
-
-collectTests(report.suites || []);
-
-// Escape CSV values and prevent spreadsheet formula injection
-function escapeCSV(value) {
-
-    let text = String(value ?? '');
-
-    if (/^[\s]*[=+\-@]/.test(text)) {
-        text = "'" + text;
-    }
-
-    return `"${text.replace(/"/g, '""')}"`;
-}
-
-const csvContent = rows
-    .map(row => row.map(escapeCSV).join(','))
-    .join('\r\n');
-
-fs.writeFileSync(
-    path.join(reportDir, 'Test-Execution-Report.csv'),
-    '\uFEFF' + csvContent,
-    'utf8'
-);
-
-console.log('CSV execution report generated successfully.');
-console.log(`Total test cases: ${testId - 1}`);
+fs.writeFileSync(file, '\uFEFF' + rows.map(row => row.map(csv).join(',')).join('\r\n'), 'utf8');
+console.log('CSV generated:', file, '(' + r.rows.length + ' test rows)');

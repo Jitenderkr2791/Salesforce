@@ -7,8 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+# Tests and email do not need access to change repository contents.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   test:
@@ -18,11 +19,18 @@ jobs:
       CI: true
       NODE_ENV: dev
       HEADLESS: true
+      BROWSER: ${{ vars.BROWSER || 'chrome' }}
+    outputs:
+      test_outcome: ${{ steps.playwright.outcome }}
+      pages_ready: ${{ steps.pages_upload.outcome == 'success' }}
+      has_allure: ${{ steps.portal.outputs.has_allure }}
+      has_playwright: ${{ steps.portal.outputs.has_playwright }}
 
     steps:
-      # 1. Checkout and environment setup
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -39,10 +47,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Create Reports Directory
-        run: mkdir -p reports
+      - name: Prepare Report Directories
+        run: |
+          rm -rf reports allure-results allure-report playwright-report report-portal
+          mkdir -p reports
 
-      # 2. Playwright browser setup
       - name: Cache Playwright Browsers
         uses: actions/cache@v4
         with:
@@ -50,9 +59,16 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
 
       - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+        shell: bash
+        run: |
+          case "$BROWSER" in
+            chrome) npx playwright install --with-deps chrome ;;
+            edge) npx playwright install --with-deps msedge ;;
+            chromium|firefox|webkit) npx playwright install --with-deps "$BROWSER" ;;
+            all) npx playwright install --with-deps && npx playwright install chrome msedge ;;
+            *) echo "::error::Invalid BROWSER selection: $BROWSER"; exit 1 ;;
+          esac
 
-      # 3. Test execution
       - name: Run Playwright Tests
         id: playwright
         run: npx playwright test --workers=1
@@ -63,56 +79,61 @@ jobs:
           SF_URL: ${{ vars.SF_URL }}
           SF_PRIVATE_KEY_PATH: ${{ secrets.SF_PRIVATE_KEY_PATH }}
 
-      # 4. Generate Allure report
+      # Generate reports even when tests fail. No continue-on-error on tests.
       - name: Generate Allure Report
+        id: allure
         if: ${{ !cancelled() && hashFiles('allure-results/**') != '' }}
-        run: npx allure generate allure-results --clean -o allure-report
+        shell: bash
+        run: |
+          help="$(npx --no-install allure generate --help 2>&1)"
+          if grep -q -- '--single-file' <<< "$help"; then
+            npx --no-install allure generate allure-results --clean --single-file -o allure-report
+            echo "single_file=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Allure CLI does not support single-file reports; generating multi-file report."
+            npx --no-install allure generate allure-results --clean -o allure-report
+            echo "single_file=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      # 5. Optional GitHub Pages publication
-      - name: Deploy Allure Report
-        id: publish
-        if: >-
-          ${{
-            !cancelled() &&
-            github.event_name != 'pull_request' &&
-            hashFiles('allure-report/index.html') != '' &&
-            vars.PUBLISH_ALLURE_REPORT == 'true'
-          }}
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./allure-report
-          destination_dir: runs/${{ github.run_id }}
-
-      # 6. Generate CSV instead of ZIP attachments
       - name: Generate CSV Report
         if: ${{ !cancelled() }}
         run: node reporting/generateCSVReport.cjs
 
-      # 7. Upload complete test artifacts
-      - name: Upload Playwright Report
+      - name: Generate Execution Summary
         if: ${{ !cancelled() }}
+        env:
+          TEST_OUTCOME: ${{ steps.playwright.outcome }}
+          REPORT_MODE: summary
+        run: node reporting/generateEmailReport.cjs
+
+      - name: Build Centralized Report Portal
+        id: portal
+        if: ${{ !cancelled() }}
+        env:
+          TEST_OUTCOME: ${{ steps.playwright.outcome }}
+        run: node reporting/generateReportPortal.cjs
+
+      - name: Upload Playwright Report
+        if: ${{ !cancelled() && hashFiles('playwright-report/index.html') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ github.run_number }}
+          name: playwright-report-${{ github.run_number }}-attempt-${{ github.run_attempt }}
           path: playwright-report/
           retention-days: 30
-          if-no-files-found: warn
 
       - name: Upload Allure Report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('allure-report/index.html') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: allure-report-${{ github.run_number }}
+          name: allure-report-${{ github.run_number }}-attempt-${{ github.run_attempt }}
           path: allure-report/
           retention-days: 30
-          if-no-files-found: warn
 
       - name: Upload Raw Test Results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: test-results-${{ github.run_number }}
+          name: test-results-${{ github.run_number }}-attempt-${{ github.run_attempt }}
           path: |
             reports/results.json
             reports/results.xml
@@ -121,51 +142,165 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-      # 8. Prepare CSV attachment only
-      - name: Prepare Email Attachments
-        id: attachments
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          file=reports/Test-Execution-Report.csv
-          if [ -f "$file" ] && [ "$(stat -c%s "$file")" -le $((17 * 1024 * 1024)) ]; then
-            echo "files=$file" >> "$GITHUB_OUTPUT"
-          else
-            echo "files=" >> "$GITHUB_OUTPUT"
-            echo "::warning::CSV missing or too large for email. Check execution artifacts."
-          fi
+      - name: Upload Report Portal
+        if: ${{ !cancelled() && steps.portal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-portal-${{ github.run_number }}-attempt-${{ github.run_attempt }}
+          path: report-portal/
+          retention-days: 30
+          if-no-files-found: error
 
-      # 9. Generate professional HTML email
-      - name: Generate Email Report
-        id: email_report
+      # Store report attachments separately for the email job.
+      # CSV and XML are always eligible. HTML attachments are optional.
+      - name: Prepare Email Files
         if: ${{ !cancelled() }}
         env:
-          TEST_OUTCOME: ${{ steps.playwright.outcome }}
-          ALLURE_REPORT_URL: ${{ steps.publish.outcome == 'success' && vars.ALLURE_PAGES_URL != '' && format('{0}/runs/{1}/', vars.ALLURE_PAGES_URL, github.run_id) || '' }}
-        run: node reporting/generateEmailReport.cjs
+          ALLURE_SINGLE_FILE: ${{ steps.allure.outputs.single_file }}
+          INCLUDE_HTML: ${{ vars.EMAIL_HTML_ATTACHMENTS }}
+        run: |
+          mkdir -p reports/attachments
+          [ ! -f reports/Test-Execution-Report.csv ] || cp reports/Test-Execution-Report.csv reports/attachments/
+          [ ! -f reports/results.xml ] || cp reports/results.xml reports/attachments/Test-Execution-Report.xml
+          if [ "$INCLUDE_HTML" = "true" ]; then
+            [ ! -f reports/email-report.html ] || cp reports/email-report.html reports/attachments/Execution-Summary.html
+            if [ "$ALLURE_SINGLE_FILE" = "true" ] && [ -f allure-report/index.html ]; then
+              cp allure-report/index.html reports/attachments/Allure-Report.html
+            fi
+            if [ -f playwright-report/index.html ]; then
+              cp playwright-report/index.html reports/attachments/Playwright-Report.html
+            fi
+          fi
 
-      - name: Upload Execution Summary
+      - name: Upload Execution Summary and Email Files
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: execution-summary-${{ github.run_number }}
-          path: |
-            reports/email-report.html
-            reports/Test-Execution-Report.csv
+          name: execution-summary-${{ github.run_number }}-attempt-${{ github.run_attempt }}
+          path: reports/
           retention-days: 30
           if-no-files-found: warn
 
-      # 10. Send HTML email with CSV attachment only
-      - name: Send Email Report
+      # Publish only when explicitly enabled and running on the default branch.
+      # GitHub Pages source must be set to GitHub Actions (not gh-pages branch).
+      - name: Upload GitHub Pages Site
+        id: pages_upload
         if: >-
           ${{
             !cancelled() &&
-            steps.email_report.outcome == 'success' &&
-            (
-              github.event_name != 'pull_request' ||
-              github.event.pull_request.head.repo.full_name == github.repository
-            )
+            steps.portal.outcome == 'success' &&
+            vars.PUBLISH_ALLURE_REPORT == 'true' &&
+            github.event_name != 'pull_request' &&
+            github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
           }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: report-portal/
+          retention-days: 1
+
+  deploy:
+    name: Publish Report Portal
+    needs: test
+    if: ${{ always() && !cancelled() && needs.test.outputs.pages_ready == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: salesforce-report-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      portal_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    name: Send Execution Email
+    needs: [test, deploy]
+    # The notification job still runs when tests fail or Pages is disabled.
+    # No mail secrets are used for fork pull requests.
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        (github.event_name != 'pull_request' ||
+         github.event.pull_request.head.repo.full_name == github.repository)
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_ENV: dev
+      TEST_OUTCOME: ${{ needs.test.outputs.test_outcome || 'unknown' }}
+      REPORT_PORTAL_URL: ${{ needs.deploy.result == 'success' && needs.deploy.outputs.portal_url || '' }}
+      PORTAL_HAS_ALLURE: ${{ needs.test.outputs.has_allure }}
+      PORTAL_HAS_PLAYWRIGHT: ${{ needs.test.outputs.has_playwright }}
+      REPORT_MODE: email
+
+    steps:
+      - name: Checkout Reporting Scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download Execution Summary
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: execution-summary-${{ github.run_number }}-attempt-${{ github.run_attempt }}
+          path: reports/
+
+      - name: Select Email Attachments
+        id: attachments
+        shell: bash
+        env:
+          INCLUDE_HTML: ${{ vars.EMAIL_HTML_ATTACHMENTS }}
+        run: |
+          # Use a conservative limit for MIME encoding overhead. Larger files stay in artifacts.
+          max_size=$((17 * 1024 * 1024))
+          total=0
+          safe=""
+          primary=""
+          has_html=false
+          for name in Test-Execution-Report.csv Test-Execution-Report.xml Execution-Summary.html Allure-Report.html Playwright-Report.html; do
+            file="reports/attachments/$name"
+            [[ -f "$file" ]] || continue
+            [[ "$name" != *.html || "$INCLUDE_HTML" == "true" ]] || continue
+            size=$(stat -c%s "$file")
+            if (( total + size > max_size )); then
+              echo "::warning::Attachment exceeds combined email size limit: $name. Use artifacts."
+              continue
+            fi
+            total=$((total + size))
+            primary="${primary:+$primary,}$file"
+            if [[ "$name" == *.html ]]; then
+              has_html=true
+            else
+              safe="${safe:+$safe,}$file"
+            fi
+          done
+          echo "primary=$primary" >> "$GITHUB_OUTPUT"
+          echo "safe=$safe" >> "$GITHUB_OUTPUT"
+          echo "has_html=$has_html" >> "$GITHUB_OUTPUT"
+
+      - name: Generate HTML Email
+        id: email
+        env:
+          EMAIL_ATTACHMENT_FILES: ${{ steps.attachments.outputs.primary }}
+        run: node reporting/generateEmailReport.cjs
+
+      - name: Send Email Report
+        id: send
         continue-on-error: true
         uses: dawidd6/action-send-mail@v3
         with:
@@ -174,12 +309,46 @@ jobs:
           secure: true
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: ${{ steps.email_report.outputs.subject }}
-          to: jitenk169@gmail.com
+          subject: ${{ steps.email.outputs.subject }}
+          to: ${{ vars.EMAIL_TO || 'jitenk169@gmail.com' }}
           from: Salesforce Automation <${{ secrets.EMAIL_USERNAME }}>
           body: |
             Salesforce automation execution completed.
-            View complete reports and artifacts:
-            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Report portal: ${{ env.REPORT_PORTAL_URL }}
+            This exact execution: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           html_body: file://reports/email-report.html
-          attachments: ${{ steps.attachments.outputs.files }}
+          attachments: ${{ steps.attachments.outputs.primary }}
+
+      # If HTML was included and Gmail rejects the email, retry without HTML.
+      # This is a fallback to permitted files, not a change to file extensions.
+      - name: Generate Fallback Email
+        id: fallback
+        if: ${{ !cancelled() && steps.send.outcome == 'failure' && steps.attachments.outputs.has_html == 'true' }}
+        env:
+          EMAIL_ATTACHMENT_FILES: ${{ steps.attachments.outputs.safe }}
+        run: node reporting/generateEmailReport.cjs
+
+      - name: Send CSV and XML Fallback Email
+        id: fallback_send
+        if: ${{ !cancelled() && steps.fallback.outcome == 'success' }}
+        continue-on-error: true
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: ${{ steps.fallback.outputs.subject }}
+          to: ${{ vars.EMAIL_TO || 'jitenk169@gmail.com' }}
+          from: Salesforce Automation <${{ secrets.EMAIL_USERNAME }}>
+          body: |
+            Interactive HTML attachments could not be delivered in the first attempt.
+            View the report portal: ${{ env.REPORT_PORTAL_URL }}
+            This exact execution: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          html_body: file://reports/email-report.html
+          attachments: ${{ steps.attachments.outputs.safe }}
+
+      - name: Check Notification Result
+        if: ${{ !cancelled() && steps.send.outcome == 'failure' && steps.fallback_send.outcome != 'success' }}
+        run: echo "::warning::Email delivery failed. Check SMTP logs; reports remain available in GitHub Artifacts."

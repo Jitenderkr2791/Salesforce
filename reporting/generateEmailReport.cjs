@@ -1,89 +1,42 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const reportDir = path.resolve('reports');
-fs.mkdirSync(reportDir, { recursive: true });
-const resultsPath = path.join(reportDir, 'results.json');
-let report = {};
-let reportAvailable = false;
-try {
-    report = JSON.parse(fs.readFileSync(resultsPath, 'utf8'));
-    reportAvailable = !!report.stats;
-} catch (error) {
-    console.warn('Playwright JSON report unavailable:', error.message);
-}
-const stats = report.stats || {};
-const passed = stats.expected || 0;
-const failed = stats.unexpected || 0;
-const skipped = stats.skipped || 0;
-const flaky = stats.flaky || 0;
-const total = passed + failed + skipped + flaky;
-const passPercentage = total ? ((passed / total) * 100).toFixed(2) : '0.00';
-const seconds = Math.round((stats.duration || 0) / 1000);
-const duration = `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
-const outcome = process.env.TEST_OUTCOME || 'unknown';
-const status = failed > 0 || outcome === 'failure' ? 'FAILED'
-    : !reportAvailable ? 'REPORT UNAVAILABLE'
-    : outcome !== 'success' || total === 0 || skipped === total ? 'INCOMPLETE'
-    : flaky > 0 ? 'PASSED WITH FLAKY TESTS' : 'PASSED';
-const statusColor = status === 'PASSED' ? '#16a34a' : status === 'FAILED' ? '#dc2626' : '#d97706';
-const repository = process.env.GITHUB_REPOSITORY || 'Local';
-const runId = process.env.GITHUB_RUN_ID || '';
-const runNumber = process.env.GITHUB_RUN_NUMBER || 'Local';
-const executionUrl = runId ? `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${repository}/actions/runs/${runId}` : '';
-const allureUrl = process.env.ALLURE_REPORT_URL || '';
-const csvAvailable = fs.existsSync(path.join(reportDir, 'Test-Execution-Report.csv'));
-const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const { fs, path, reportDir, escape: e, colors, readExecution, output, safeHttp } = require('./reportUtils.cjs');
+const r = readExecution();
+const portal = safeHttp(process.env.REPORT_PORTAL_URL || '');
+const base = portal ? portal.replace(/\/+$/, '') + '/' : '';
+const mode = process.env.REPORT_MODE || 'summary';
+const attached = (process.env.EMAIL_ATTACHMENT_FILES || '').split(',').filter(Boolean).map(f => path.basename(f));
+const display = value => r.available ? value : '—';
+const td = (v, css = '') => '<td style="padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px;' + css + '">' + e(v) + '</td>';
+const th = v => '<th style="background:#173551;color:#fff;text-align:left;padding:10px;font-size:12px">' + e(v) + '</th>';
+const btn = (url, label) => '<a href="' + e(url) + '" style="background:#173551;color:#fff;padding:12px 15px;text-decoration:none;border-radius:5px;display:inline-block;margin:4px 4px 4px 0">' + e(label) + '</a>';
+const metrics = [['Total',r.total,'#1d4ed8'],['Passed',r.passed,colors.PASSED],['Failed',r.failed,colors.FAILED],['Skipped',r.skipped,colors.SKIPPED],['Flaky',r.flaky,colors.FLAKY]];
 const details = {
-    Repository: repository,
-    Environment: (process.env.NODE_ENV || 'dev').toUpperCase(),
-    Branch: process.env.GITHUB_REF_NAME || 'Local',
-    'Execution ID': `#${runNumber}`,
-    'Triggered By': process.env.GITHUB_ACTOR || 'Local',
-    'Trigger Event': process.env.GITHUB_EVENT_NAME || 'Manual',
-    'Execution Date (IST)': new Date(stats.startTime || Date.now()).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-    Duration: duration,
-    Framework: 'Playwright + JavaScript'
+    Repository: r.repository, Environment: r.environment, Branch: r.branch,
+    'Execution ID': '#' + r.runNumber + ' (attempt ' + r.runAttempt + ')',
+    'Triggered by': r.actor, Event: r.event, 'Execution date (IST)': r.date, Duration: r.duration
 };
-const labels = { expected: 'PASSED', unexpected: 'FAILED', skipped: 'SKIPPED', flaky: 'FLAKY' };
-const colors = { expected: '#16a34a', unexpected: '#dc2626', skipped: '#64748b', flaky: '#d97706' };
-const cell = (value, style = '') => `<td style="padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px;${style}">${escape(value)}</td>`;
-const testRows = [];
-function collectTests(suites = []) {
-    for (const suite of suites) {
-        for (const spec of suite.specs || []) {
-            for (const test of spec.tests || []) {
-                const duration = (test.results || []).reduce((sum, result) => sum + (result.duration || 0), 0);
-                testRows.push(`<tr>${cell(spec.title)}${cell(test.projectName || '-')}${cell(labels[test.status] || 'UNKNOWN', `color:${colors[test.status] || '#64748b'};font-weight:bold;`)}${cell(`${(duration / 1000).toFixed(2)}s`)}</tr>`);
-            }
-        }
-        collectTests(suite.suites || []);
-    }
-}
-collectTests(report.suites || []);
-const summaryCard = (label, value, color) => `<td style="padding:12px;text-align:center;background:#f1f5f9;border:3px solid white;"><div style="font-size:12px;color:#64748b;">${label}</div><div style="font-size:26px;font-weight:bold;color:${color};">${value}</div></td>`;
-const detailRows = Object.entries(details).map(([key, value]) => `<tr>${cell(key, 'font-weight:bold;')}${cell(value)}</tr>`).join('');
-const link = (url, label) => `<a href="${escape(url)}" style="background:#142c48;color:white;padding:12px 18px;text-decoration:none;border-radius:5px;display:inline-block;margin:4px;">${escape(label)}</a>`;
-const html = `<!DOCTYPE html>
-<html><head><meta charset="UTF-8"></head>
-<body style="font-family:Arial,sans-serif;background:#f1f5f9;color:#334155;">
-<div style="max-width:850px;margin:20px auto;background:white;padding:24px;">
-<div style="background:#142c48;color:white;padding:25px;border-radius:8px;">
-<h1 style="margin:0;font-size:24px;">Salesforce Automation Framework</h1>
-<p>Automated Test Execution Report</p><p>GitHub Actions | Playwright | CI/CD</p></div>
-<h2>Execution Summary</h2><p>Overall Status: <strong style="color:${statusColor};">${status}</strong></p>
-<table width="100%" style="border-collapse:collapse;"><tr>${summaryCard('Total',total,'#2563eb')}${summaryCard('Passed',passed,'#16a34a')}${summaryCard('Failed',failed,'#dc2626')}${summaryCard('Skipped',skipped,'#64748b')}${summaryCard('Flaky',flaky,'#d97706')}</tr></table>
-<h3>Pass Percentage: ${reportAvailable && total ? `${passPercentage}%` : 'N/A'}</h3>
-<p style="font-size:12px;">Passed without retries classified as flaky / total reported tests (including skipped).</p>
-<h2>Execution Details</h2><table width="100%" style="border-collapse:collapse;">${detailRows}</table>
-<h2>Detailed Test Results</h2><table width="100%" style="border-collapse:collapse;"><tr>${['Test Case','Browser / Project','Status','Duration'].map(label => `<th style="background:#142c48;color:white;padding:10px;text-align:left;">${label}</th>`).join('')}</tr>${testRows.length ? testRows.join('') : '<tr><td colspan="4">No test results available.</td></tr>'}</table>
-<h2>Report Downloads</h2>
-<p>${csvAvailable ? 'The detailed CSV execution summary is available for attachment to this email.' : 'CSV execution summary is not available for this run.'}</p>
-<p>Complete Allure and Playwright reports are available through GitHub Artifacts when successfully uploaded. Sign in to GitHub if required.</p>
-<p>${allureUrl ? link(allureUrl, 'View Allure Report') : ''}${executionUrl ? link(executionUrl, 'View GitHub Execution & Download Reports') : 'Reports are available in the local output folders.'}</p>
-<hr style="border:0;border-top:1px solid #e2e8f0;"><p style="font-size:12px;color:#64748b;">This is an automated email generated by the Salesforce Automation Framework. Please do not reply.</p>
-</div></body></html>`;
-fs.writeFileSync(path.join(reportDir, 'email-report.html'), html);
-console.log('HTML email report generated successfully.', { total, passed, failed, skipped, flaky, passPercentage, status, duration });
-if (process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `subject=Salesforce Automation | ${status} | Run #${runNumber} | ${passed}/${total} Passed\n`);
-}
+const detailRows = Object.entries(details).map(([k,v]) => '<tr>' + td(k,'font-weight:bold;') + td(v) + '</tr>').join('');
+const maxRows = mode === 'email' ? 100 : Infinity;
+const rows = r.rows.slice(0, maxRows).map(t => '<tr>' + td(t.title) + td(t.project) + td(t.status,'font-weight:bold;color:' + (colors[t.status] || colors.UNKNOWN) + ';') + td(t.duration + 's') + td(t.retries) + '</tr>').join('');
+const reportLinks = [
+    base && btn(base,'Open All Reports Portal'),
+    base && process.env.PORTAL_HAS_ALLURE === 'true' && btn(base + 'allure/','Allure Dashboard'),
+    base && process.env.PORTAL_HAS_PLAYWRIGHT === 'true' && btn(base + 'playwright/','Playwright Report'),
+    r.executionUrl && btn(r.executionUrl + '#artifacts','This Run & Artifacts')
+].filter(Boolean).join('');
+const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salesforce Automation Execution Summary</title></head>' +
+'<body style="margin:0;background:#eef2f7;color:#26384a;font-family:Arial,sans-serif"><div style="max-width:850px;margin:16px auto;background:#fff;padding:20px">' +
+'<div style="padding:24px;background:#173551;color:#fff;border-radius:8px"><h1 style="font-size:24px;margin:0">Salesforce Automation Framework</h1><p style="margin:8px 0">Automated Test Execution Report</p><div style="font-size:13px">GitHub Actions · Playwright · ' + e(r.environment) + '</div></div>' +
+'<h2 style="font-size:19px">Execution Summary</h2><p>Overall status: <strong style="color:' + r.statusColor + '">' + e(r.status) + '</strong></p>' +
+'<table width="100%" style="border-collapse:collapse"><tr>' + metrics.map(([l,v,c]) => '<td style="background:#f1f5f9;border:3px solid white;padding:10px;text-align:center"><div style="font-size:12px">' + l + '</div><div style="font-size:25px;font-weight:bold;color:' + c + '">' + display(v) + '</div></td>').join('') + '</tr></table>' +
+'<p><strong>Pass percentage: ' + r.passPercentage + '</strong> <span style="font-size:12px;color:#64748b">(expected outcomes / total, including skipped and flaky)</span></p>' +
+'<h2 style="font-size:19px">Execution Details</h2><table width="100%" style="border-collapse:collapse">' + detailRows + '</table>' +
+'<h2 style="font-size:19px">Detailed Test Results</h2><table width="100%" style="border-collapse:collapse"><tr>' + ['Test case','Project','Status','Duration','Retries'].map(th).join('') + '</tr>' + (rows || '<tr><td colspan="5" style="padding:12px">No test results available.</td></tr>') + '</table>' +
+(r.rows.length > maxRows ? '<p>Showing the first ' + maxRows + ' results. Use the full CSV or interactive report for all results.</p>' : '') +
+'<h2 style="font-size:19px">Report Downloads</h2><p>' + (reportLinks || 'Reports can be opened from the local portal folder.') + '</p>' +
+(base ? '<p>The hosted portal shows the latest published execution. Use the run-specific GitHub link for this exact execution.</p>' : (mode === 'email' ? '<p>Online portal is unavailable for this run. Download its report-portal artifact and serve it locally.</p>' : '<p>Use the report portal homepage or this execution’s artifacts to access complete reports.</p>')) +
+(mode === 'email' ? '<p><strong>Attachments:</strong> ' + (attached.length ? attached.map(e).join(', ') : 'None available for this message; use the artifact link.') + '.</p><p style="font-size:12px">Full interactive evidence, including external screenshots and traces, is available in the portal or complete artifacts. HTML mail attachments may be rejected by your provider.</p>' : '') +
+'<hr style="border:0;border-top:1px solid #e2e8f0"><p style="color:#64748b;font-size:12px">Automatically generated by Salesforce Automation Framework.</p></div></body></html>';
+const file = path.join(reportDir, 'email-report.html');
+fs.writeFileSync(file, html);
+output('subject', 'Salesforce Automation | ' + r.status + ' | Run #' + r.runNumber + ' | ' + (r.available ? r.passed + '/' + r.total + ' Passed' : 'No test results'));
+console.log('HTML generated:', file, r.status);
