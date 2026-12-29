@@ -3,33 +3,24 @@ name: Salesforce Tests
 on:
   push:
     branches: [main, master]
-
   pull_request:
     branches: [main, master]
-
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-
   test:
-
     runs-on: ubuntu-latest
     timeout-minutes: 60
-
     env:
       CI: true
       NODE_ENV: dev
       HEADLESS: true
 
     steps:
-
-      # ----------------------------------------
       # 1. Checkout and environment setup
-      # ----------------------------------------
-
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -51,10 +42,7 @@ jobs:
       - name: Create Reports Directory
         run: mkdir -p reports
 
-      # ----------------------------------------
       # 2. Playwright browser setup
-      # ----------------------------------------
-
       - name: Cache Playwright Browsers
         uses: actions/cache@v4
         with:
@@ -64,14 +52,10 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      # ----------------------------------------
       # 3. Test execution
-      # ----------------------------------------
-
       - name: Run Playwright Tests
         id: playwright
         run: npx playwright test --workers=1
-
         env:
           SF_USERNAME: ${{ vars.SF_USERNAME }}
           SF_CLIENT_ID: ${{ vars.SF_CLIENT_ID }}
@@ -79,21 +63,12 @@ jobs:
           SF_URL: ${{ vars.SF_URL }}
           SF_PRIVATE_KEY_PATH: ${{ secrets.SF_PRIVATE_KEY_PATH }}
 
-      # ----------------------------------------
       # 4. Generate Allure report
-      # ----------------------------------------
-
       - name: Generate Allure Report
         if: ${{ !cancelled() && hashFiles('allure-results/**') != '' }}
-        run: |
-          npx allure generate allure-results \
-            --clean \
-            -o allure-report
+        run: npx allure generate allure-results --clean -o allure-report
 
-      # ----------------------------------------
-      # 5. Publish report to GitHub Pages
-      # ----------------------------------------
-
+      # 5. Optional GitHub Pages publication
       - name: Deploy Allure Report
         id: publish
         if: >-
@@ -103,43 +78,21 @@ jobs:
             hashFiles('allure-report/index.html') != '' &&
             vars.PUBLISH_ALLURE_REPORT == 'true'
           }}
-
         uses: peaceiris/actions-gh-pages@v4
-
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./allure-report
           destination_dir: runs/${{ github.run_id }}
 
-      # ----------------------------------------
-      # 6. Create ZIP report attachments
-      # ----------------------------------------
-
-      - name: Compress Test Reports
+      # 6. Generate CSV instead of ZIP attachments
+      - name: Generate CSV Report
         if: ${{ !cancelled() }}
+        run: node reporting/generateCSVReport.cjs
 
-        run: |
-          mkdir -p reports
-
-          if [ -d "allure-report" ]; then
-            zip -qr reports/Allure-Report.zip allure-report/
-          fi
-
-          if [ -d "playwright-report" ]; then
-            zip -qr reports/Playwright-Report.zip playwright-report/
-          fi
-
-          ls -lh reports/
-
-      # ----------------------------------------
       # 7. Upload complete test artifacts
-      # ----------------------------------------
-
       - name: Upload Playwright Report
         if: ${{ !cancelled() }}
-
         uses: actions/upload-artifact@v4
-
         with:
           name: playwright-report-${{ github.run_number }}
           path: playwright-report/
@@ -148,9 +101,7 @@ jobs:
 
       - name: Upload Allure Report
         if: ${{ !cancelled() }}
-
         uses: actions/upload-artifact@v4
-
         with:
           name: allure-report-${{ github.run_number }}
           path: allure-report/
@@ -159,9 +110,7 @@ jobs:
 
       - name: Upload Raw Test Results
         if: ${{ !cancelled() }}
-
         uses: actions/upload-artifact@v4
-
         with:
           name: test-results-${{ github.run_number }}
           path: |
@@ -172,64 +121,41 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-      # ----------------------------------------
-      # 8. Generate professional HTML email
-      # ----------------------------------------
-
-      - name: Generate Email Report
-        id: email_report
-        if: ${{ !cancelled() }}
-
-        env:
-          TEST_OUTCOME: ${{ steps.playwright.outcome }}
-          ALLURE_REPORT_URL: ${{ steps.publish.outcome == 'success' && format('{0}/runs/{1}/', vars.ALLURE_PAGES_URL, github.run_id) || '' }}
-
-        run: node reporting/generateEmailReport.cjs
-
-      # ----------------------------------------
-      # 9. Validate email attachment size
-      # ----------------------------------------
-
+      # 8. Prepare CSV attachment only
       - name: Prepare Email Attachments
         id: attachments
         if: ${{ !cancelled() }}
-
         shell: bash
-
         run: |
-          mkdir -p reports
+          file=reports/Test-Execution-Report.csv
+          if [ -f "$file" ] && [ "$(stat -c%s "$file")" -le $((17 * 1024 * 1024)) ]; then
+            echo "files=$file" >> "$GITHUB_OUTPUT"
+          else
+            echo "files=" >> "$GITHUB_OUTPUT"
+            echo "::warning::CSV missing or too large for email. Check execution artifacts."
+          fi
 
-          attachments=""
-          total_size=0
-          max_size=$((17 * 1024 * 1024))
+      # 9. Generate professional HTML email
+      - name: Generate Email Report
+        id: email_report
+        if: ${{ !cancelled() }}
+        env:
+          TEST_OUTCOME: ${{ steps.playwright.outcome }}
+          ALLURE_REPORT_URL: ${{ steps.publish.outcome == 'success' && vars.ALLURE_PAGES_URL != '' && format('{0}/runs/{1}/', vars.ALLURE_PAGES_URL, github.run_id) || '' }}
+        run: node reporting/generateEmailReport.cjs
 
-          for file in reports/Allure-Report.zip \
-                      reports/Playwright-Report.zip
-          do
-            if [ -f "$file" ]; then
+      - name: Upload Execution Summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: execution-summary-${{ github.run_number }}
+          path: |
+            reports/email-report.html
+            reports/Test-Execution-Report.csv
+          retention-days: 30
+          if-no-files-found: warn
 
-              size=$(stat -c%s "$file")
-
-              if [ $((total_size + size)) -le "$max_size" ]; then
-
-                attachments="${attachments:+$attachments,}$file"
-                total_size=$((total_size + size))
-
-              else
-
-                echo "Attachment too large: $file"
-                echo "Available through GitHub Artifacts."
-
-              fi
-            fi
-          done
-
-          echo "files=$attachments" >> "$GITHUB_OUTPUT"
-
-      # ----------------------------------------
-      # 10. Send HTML email with attachments
-      # ----------------------------------------
-
+      # 10. Send HTML email with CSV attachment only
       - name: Send Email Report
         if: >-
           ${{
@@ -240,27 +166,20 @@ jobs:
               github.event.pull_request.head.repo.full_name == github.repository
             )
           }}
-
+        continue-on-error: true
         uses: dawidd6/action-send-mail@v3
-
         with:
           server_address: smtp.gmail.com
           server_port: 465
           secure: true
-
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-
           subject: ${{ steps.email_report.outputs.subject }}
-
           to: jitenk169@gmail.com
-
           from: Salesforce Automation <${{ secrets.EMAIL_USERNAME }}>
-
           body: |
             Salesforce automation execution completed.
-            Please refer to the HTML report and attachments.
-
+            View complete reports and artifacts:
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           html_body: file://reports/email-report.html
-
           attachments: ${{ steps.attachments.outputs.files }}
