@@ -22,11 +22,19 @@ jobs:
       BROWSER: ${{ vars.BROWSER || 'chrome' }}
     outputs:
       test_outcome: ${{ steps.playwright.outcome }}
+      build_attempt: ${{ steps.build_meta.outputs.attempt }}
+      pages_name: ${{ steps.build_meta.outputs.pages_name }}
       pages_ready: ${{ steps.pages_upload.outcome == 'success' }}
       has_allure: ${{ steps.portal.outputs.has_allure }}
       has_playwright: ${{ steps.portal.outputs.has_playwright }}
 
     steps:
+      - name: Identify artifacts for this build
+        id: build_meta
+        run: |
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "pages_name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
@@ -195,6 +203,7 @@ jobs:
           }}
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.build_meta.outputs.pages_name }}
           path: report-portal/
           retention-days: 1
 
@@ -219,6 +228,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.test.outputs.pages_name }}
 
   notify:
     name: Send Execution Email
@@ -257,7 +268,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: execution-summary-${{ github.run_number }}-attempt-${{ github.run_attempt }}
+          name: execution-summary-${{ github.run_number }}-attempt-${{ needs.test.outputs.build_attempt }}
           path: reports/
 
       - name: Select Email Attachments
